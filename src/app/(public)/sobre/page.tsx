@@ -26,8 +26,13 @@ const groups = [
   ],
 ] as const
 
+import { connection } from 'next/server'
 export default async function Page() {
-  const { players, references, events } = await creditSources()
+  if (process.env.CS_DATA_SOURCE === 'database') await connection()
+  const [{ players, references, events }, photos] = await Promise.all([
+    creditSources(),
+    photoCredits(),
+  ])
   return (
     <Container className="temporary credits">
       <div className="eyebrow">CS Legacy</div>
@@ -46,7 +51,7 @@ export default async function Page() {
           <h3>{label}</h3>
           <p>{note}</p>
           <ul>
-            {photoCredits()
+            {photos
               .filter((m) => dirs.some((d) => m.path.startsWith('/images/' + d + '/')))
               .map((m) => (
                 <li key={m.id}>

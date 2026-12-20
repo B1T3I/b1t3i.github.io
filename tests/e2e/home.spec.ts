@@ -71,6 +71,12 @@ for (const [width, height] of [
       return problems
     })
     mkdirSync(captureDir, { recursive: true })
+    await page.evaluate(async () => {
+      await Promise.all(Array.from(document.images, (image) => image.decode()))
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      )
+    })
     await page.screenshot({ path: captureDir + '/home-' + width + '.png', fullPage: true })
     if (width === 1366 || width === 390)
       await page.screenshot({ path: captureDir + '/dobra-' + width + '.png' })
@@ -215,6 +221,8 @@ for (const width of [390, 1366]) {
   test('Créditos e fontes ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 768 })
     await page.goto('/sobre')
+    await expect(page.locator('#fontes')).toBeVisible()
+    await expect(page.locator('.credits section').last()).toBeVisible()
     await expect(page.locator('#fontes')).toHaveText('Créditos e fontes')
     await expect(page.locator('.credits section')).toHaveCount(7)
     await expect(page.locator('.credits a[href*="creativecommons.org"]')).toHaveCount(16)

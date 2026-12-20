@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.2.0 · 20/12/2026
+
+- PostgreSQL e Prisma 6 com duas migrações, validação Zod, seed transacional e consultas históricas. O catálogo inclui 25 Majors, finalistas e MVPs.
+- A Home, a pesquisa, o especial Brasil e os créditos usam a origem selecionada. A exportação local continua independente de credenciais.
+- Perfis, validação de sessão Supabase Auth, proteção de futuros handlers e RLS. Integração externa pendente.
+- Testes de integridade, permissões e paridade entre os adaptadores. [Resultados](docs/TESTING.md).
+
 ## Publicação da versão 0.1.2
 
 - Apresentação do CS Legacy 2.0 no README e integração do histórico acadêmico com o acervo atual.

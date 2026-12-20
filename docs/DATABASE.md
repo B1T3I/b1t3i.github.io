@@ -1,26 +1,90 @@
-# Modelo de dados
+# Banco histórico · Etapa 03
 
-PostgreSQL é o destino planejado, com opção de hospedagem no Supabase. A aplicação usa o acervo local. `npm run db:validate` injeta URLs descartáveis somente no processo de validação. O seed é uma prévia de contagens sem cliente ou gravações.
+O ID textual é o slug nas entidades navegáveis. [Schema completo](../prisma/schema.prisma) · [Migrações](../prisma/migrations) · [Consultas](../src/repositories/history.ts).
 
-| Entidade                       | Responsabilidade                                                                   |
-| ------------------------------ | ---------------------------------------------------------------------------------- |
-| Player                         | Pessoa, apelido, aliases e país                                                    |
-| Team e TeamIdentity            | Organização, país de origem e intervalos de nome, escudo e cor                     |
-| Roster e RosterMember          | Elenco por jogo e intervalos de vínculo individual com uma ou mais funções         |
-| Tournament e TournamentEdition | Série e realização concreta com organizador, datas, jogo, cidade e elenco vencedor |
-| Major                          | Extensão 1 para 1 de uma edição, com a mesma chave e ordinal único                 |
-| Match e MatchMap               | Dois elencos, fase, melhor de N e resultado por mapa em ordem                      |
-| PlayerStat                     | Valores por mapa e vínculo de elenco, com versão do rating                         |
-| Achievement                    | Distinções pessoais ou coletivas associadas opcionalmente a uma edição             |
-| HistoricalEvent e Article      | Registro datado e narrativa editorial, com relação muitos para muitos              |
-| MediaAsset e Source            | Caminho, crédito, autorização e fontes consultadas em cada registro                |
+## Diagrama de relações principais
 
-## Invariantes
+```mermaid
+erDiagram
+ GameVersion ||--o{ Roster : jogo
+ Organization ||--o{ OrganizationIdentity : identidade
+ Organization ||--o{ Roster : representa
+ Roster ||--o{ RosterMember : inclui
+ Player ||--o{ RosterMember : integra
+ TournamentSeries ||--o{ TournamentEdition : edicoes
+ GameVersion ||--o{ TournamentEdition : jogo
+ TournamentEdition ||--o{ TournamentParticipant : recebe
+ Organization ||--o{ TournamentParticipant : representa
+ Roster o|--o{ TournamentParticipant : base
+ TournamentParticipant ||--o{ Registration : inscreve
+ Player ||--o{ Registration : disputa
+ TournamentEdition ||--o{ Match : agenda
+ TournamentParticipant }|--o{ Match : lados_A_B
+ GameVersion ||--o{ GameMap : versao
+ Match ||--o{ MatchMap : ordem
+ GameMap ||--o{ MatchMap : mapa
+ Registration ||--o{ PlayerStat : desempenho
+ Match o|--o{ PlayerStat : partida
+ MatchMap o|--o{ PlayerStat : por_mapa
+ Source ||--o{ PlayerStat : metodologia
+ Player o|--o{ Achievement : recebe
+ Organization o|--o{ Achievement : recebe
+ TournamentEdition o|--o{ Achievement : premio
+ HistoricalEvent }o--o{ Match : documenta
+ HistoricalEvent }o--o{ Player : cita
+ Article o|--o{ HistoricalEvent : narra
+ Article }o--o{ Source : fundamenta
+ MediaAsset }o--o{ Source : origem
+ MediaAsset o|--o{ FeaturedContent : ilustra
+ Article o|--o{ FeaturedContent : promove
+ Player o|--o{ FeaturedContent : promove
+ Organization o|--o{ FeaturedContent : promove
+ TournamentEdition o|--o{ FeaturedContent : promove
+ HistoricalEvent o|--o{ FeaturedContent : promove
+```
 
-Use datas de início inclusivas e término exclusivo. Término ausente significa período aberto. Para mudança de clube, encerre o vínculo anterior e crie outro. Uma transferência do grupo inteiro preserva pessoas e gera um novo elenco. Mudanças de marca na mesma organização criam outra TeamIdentity. Os títulos são derivados das edições com Major, agrupados pela equipe do elenco vencedor. A Home local usa uma contagem editorial com corte em Austin 2025 enquanto a base é parcial.
+Profile é isolado do acervo. O UUID vem do Supabase Auth. O schema detalha as junções adicionais de evidências, retratos, escudos e referências editoriais.
 
-Antes de migrar, preparar validações de sobreposição temporal, ordem das datas, consistência entre jogadores e lados do confronto, e titular de conquista. As chaves e índices já estão no esquema. Essas regras adicionais ainda não foram testadas no PostgreSQL. Definir políticas de acesso, segredos, backups e revisão em ambiente descartável. Não usar o seed de prévia para popular produção.
+## Inicialização em desenvolvimento
 
-## Revisão 0.1.1
+1. Com Node 22.14 ou superior, use `npm ci`. O postinstall gera o cliente Prisma 6.19.3. Se necessário execute `npm run db:generate`.
+2. Use PostgreSQL 17 vazio ou projeto Supabase de desenvolvimento autorizado. Copie .env.example para .env somente se ainda não existir. Use o mesmo banco e o esquema privado cs_legacy nas duas URLs. Não exponha esse esquema pela Data API.
+3. Localmente, ambas podem usar `postgresql://USER:PASSWORD@127.0.0.1:5432/DB?schema=cs_legacy&connection_limit=4`. Codifique caracteres especiais. No Supabase use as strings de Connect. DIRECT_URL aponta para conexão direta na porta 5432 ou Supavisor em modo sessão em redes somente IPv4. DATABASE_URL pode usar o pool transacional na 6543 com pgbouncer=true e limite ajustado ao número de processos. Para seed remoto configure CS_DEV_HOST com o hostname de desenvolvimento e confira também o identificador do projeto, pois o pooler pode ser compartilhado.
+4. Confira o destino. O validador usa URLs de teste. A migração usa DIRECT_URL. O seed e os testes de integração usam DATABASE_URL com escrita em desenvolvimento.
+5. Defina CS_DATA_SOURCE=database antes de iniciar ou construir. Sem banco use CS_DATA_SOURCE=local ou omita a variável. Reinicie e reconstrua ao trocar de modo.
 
-O catálogo JSON documenta a procedência local antes de qualquer importação para MediaAsset e Source. A data da foto é distinta da data da edição e da data de obtenção. O recorte exibido segue em memória. Nenhuma migração ou conexão de produção foi executada.
+```sh
+npm run db:validate
+npm run db:migrate
+npm run db:seed
+npm run test:db
+npm run dev
+```
+
+Na estação de validação, o cluster fica em work/pgdata, porta 55439, com SCRAM em loopback. O .env está fora do Git. O servidor é um processo sem inicialização automática. Se estiver parado, execute na raiz em PowerShell.
+
+```powershell
+Start-Process -WindowStyle Hidden -FilePath 'work/pg17/package/native/bin/postgres.exe' -ArgumentList '-D work/pgdata -h 127.0.0.1 -p 55439' -RedirectStandardError "$PWD/work/pg.log"
+```
+
+## Escrita, revisão e migrações
+
+A migração 001 cria tabelas, chaves compostas, índices, verificações e RLS. A 002 protege lados e inscrições já usados por estatísticas e restringe papéis, destaques e moeda. SQL adicional valida placares, percentuais, datas, valores não negativos e campeão único. Para evoluir o schema, crie uma migração com `npx prisma migrate dev --create-only` em ambiente descartável com shadow database própria. Revise o SQL e as dependências manuais. Teste em base vazia e cópia com dados, faça backup e aplique com `npm run db:migrate`. Recuse resets. Bancos legados preenchidos exigem reconciliação e baseline antes de adotar o histórico.
+
+O seed é transacional. O upsert cria o que falta por ID e preserva registros existentes. Correções de conteúdo já importado exigem atualização explícita e revisada. Antes de importar, conferir fontes, slugs, período e créditos. Incluir a edição em [majors.json](../prisma/majors.json), com país ISO, datas ISO e premiação integral em USD. Registrar organizações, inscrições e partidas verificadas em [catalog.ts](../prisma/catalog.ts). Para prévias navegáveis, acrescentar dados ao recorte local com imagens e fontes. Validar novamente os dois modos. As posições públicas determinam a ordem do catálogo. FeaturedContent controla ativação, posição e janela de exibição com fim exclusivo. Os banners aceitam três linhas de título separadas por quebra de linha. Manter ao menos um banner ativo.
+
+## Leitura histórica
+
+- `history().career('fallen')` retorna vínculos documentados. CURRENT aponta para a equipe observada na última checagem. Player.teamId identifica o recorte visual. Datas ausentes ficam nulas. O campo observed é uma observação pontual. A consulta por período considera observações e intervalos conhecidos.
+- `rosters('sk', de, ate)` em julho de 2016 preserva os cinco integrantes. `titles('br-2016')` agrupa as duas conquistas do núcleo. Uma transferência cria outra formação com o mesmo core. Uma substituição usa Registration, independente da formação de base. Mudanças de função podem ser documentadas em novos recortes.
+- `participants('columbus-2016')` dá 16 equipes e inscrições conhecidas. `matches('columbus-2016','Final')` identifica lados e placar. `nationality('Brasil')` inclui segunda nacionalidade. `leaders()` conta apenas place igual a 1 em Major. A marca Outsiders é mantida conforme a participação no Rio.
+- `identity('astralis', data)` distingue observação editorial de período oficial. As cores são as da interface. O escudo de arquivo de 2016 não prova o intervalo de uso. As datas desconhecidas não são extrapoladas.
+- Resultados por mapa usam scoreA + scoreB para rounds e winner para o vencedor. PlayerStat pode ser agregado da edição, partida ou mapa. Selecionar explicitamente período, nível e ratingVersion antes de comparar. A cobertura parcial impede calcular rankings de carreira confiáveis.
+
+## Segurança
+
+As credenciais são exclusivas do servidor. Proprietários e papéis BYPASSRLS podem ignorar RLS. A migração habilita RLS inclusive nas junções, sem políticas para visitantes. Não conceder acesso ao esquema para anon ou authenticated. Separar a conta de migração da aplicação em hospedagem. Provisionar papel de leitura específico com USAGE no esquema, SELECT nas tabelas necessárias e políticas SELECT limitadas ao papel para as linhas permitidas. Testar com o usuário real antes de liberar. A validação local foi feita pelo proprietário.
+
+Em futuras rotas, envolver o manipulador com `protect('edit', handler)` ou `protect('manage', handler)`. A função usa SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY para validar o token Bearer em /auth/v1/user. Consulta o perfil habilitado pelo UUID no servidor. READER não escreve, EDITOR edita e ADMIN pode administrar. O perfil nasce desabilitado. Não usar metadados enviados pelo visitante para conceder função. Nenhuma rota pública de alteração foi criada. Instância remota, sessões reais e políticas do papel hospedado ainda requerem validação.
+
+Referências técnicas incluem [Prisma Migrate 6](https://www.prisma.io/docs/orm/v6/prisma-migrate/getting-started), [Supabase com Prisma](https://supabase.com/docs/guides/database/prisma), [validação de usuário](https://supabase.com/docs/reference/javascript/auth-getuser) e [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security).

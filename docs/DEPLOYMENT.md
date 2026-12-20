@@ -20,3 +20,7 @@ Remove-Item Env:GITHUB_PAGES,Env:SITE_URL
 ```
 
 O script pages.mjs cria os nomes de segmentos esperados pelo navegador quando o Windows exporta subpastas. Para testar a exportação, sirva out por HTTP. Para usar npm start, faça um novo build sem GITHUB_PAGES. A versão acadêmica permanece no histórico em 18bc417.
+
+## Etapa 03 · servidor com PostgreSQL
+
+O fluxo Pages permanece em CS_DATA_SOURCE=local. Nunca enviar .env, cluster, credenciais ou artefatos de auditoria. A origem database requer servidor Node e acesso privado ao banco durante o build e a execução. Seguir [DATABASE](DATABASE.md), separar pool da aplicação e conexão de migração, conferir o destino e validar o papel de aplicação. Não executar o seed de desenvolvimento em produção. Antes de qualquer mudança de ambiente, testar backup e restauração. Esta etapa não publicou uma nova versão.

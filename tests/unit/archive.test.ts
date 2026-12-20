@@ -59,7 +59,7 @@ test('as fotografias licenciadas têm crédito, termos e uso no acervo', async (
     ...data.players.map((p) => p.image),
     ...data.slides.map((s) => s.image),
   ]
-  const credits = photoCredits()
+  const credits = await photoCredits()
   expect(new Set(credits.map((c) => c.id)).size).toBe(credits.length)
   for (const c of credits) {
     expect(paths).toContain(c.path)

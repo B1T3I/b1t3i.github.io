@@ -1,4 +1,16 @@
 import type { Category, Slide, Tool } from '@/types/archive'
+export const brazil = {
+  image: '/images/brazil/torcida.webp',
+  alt: 'Torcida com bandeiras brasileiras na arena de Counter-Strike.',
+  label: 'Especial Brasil',
+  title: 'O coração do',
+  subtitle: 'CS',
+  accent: 'brasileiro',
+  description:
+    'Do MIBR na ESWC de 2006 à FURIA em Singapura, vinte anos de história entre o 1.6 e o CS2.',
+  href: '/brasil',
+  cta: 'Explorar nossa história',
+}
 export const slides: Slide[] = [
   {
     label: 'Especial',

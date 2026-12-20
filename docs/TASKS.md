@@ -1,4 +1,6 @@
-# Controle da etapa 02
+# Controle do CS Legacy
+
+## Etapa 02
 
 - Verificado na revisão inicial da etapa 02 — HTTP local, oito tamanhos, navegação, foco, busca, carrossel, gesto, menu em paisagem, imagem inválida e 404. O [relatório](AUDIT-0.1.1.md) registra a última execução.
 - Implementado — dez novas fotos, créditos, otimização do menu e atualização dos caminhos.
@@ -40,3 +42,9 @@ Estados adotados: Pendente, Em andamento, Bloqueado, Implementado e Verificado. 
 
 - Verificado localmente — exportação estática de 47 páginas, robots.txt, sitemap e 404.
 - Configurado — publicação do conteúdo de out pelo GitHub Actions na branch test. Ver [procedimento](DEPLOYMENT.md).
+
+## Etapa 03 · 0.2.0
+
+- Verificado em PostgreSQL 17 local — duas migrações, reexecução do seed, 25 edições, integridade de inscrições e placares, continuidade LG/SK, pesquisa, créditos, Home e modo local. [Testes](TESTING.md) e [diagrama](DATABASE.md).
+- Preparado — integração Supabase via conexão PostgreSQL, perfil, validação de sessão e proteção de escrita futura.
+- Pendente — validar ambiente hospedado, papel de leitura e sessões reais. Completar escalações, períodos e ativos históricos. A galeria permanece na etapa seguinte.

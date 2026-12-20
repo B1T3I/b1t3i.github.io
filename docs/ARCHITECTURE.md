@@ -4,7 +4,9 @@
 
 O layout raiz aplica fontes locais, idioma e metadados. O grupo público mantém o cabeçalho e o rodapé entre rotas. A página inicial é um Server Component. Ela pede o catálogo a `homeData`, que resolve jogadores, campeões e equipes por ID com um mapa em memória. Uma relação ausente interrompe a composição com erro identificável.
 
-A interface depende dos dados resolvidos. Os serviços dependem de `Archive` e dos contratos de jogador, equipe, Major, artigo e evento em `src/repositories/contracts.ts`. O adaptador em `local.ts` é o único consumidor das fixtures. O próximo adaptador pode implementar os mesmos métodos assíncronos e montar as projeções por período. Não há consultas ao banco no build atual.
+Componentes chamam serviços em src/services. Archive define os contratos de leitura em src/repositories/contracts.ts. O adaptador local e o seed consomem fixtures. O adaptador PostgreSQL agrega as projeções do catálogo público com select, contagem relacional de títulos e relações em lote. A escolha de origem e os créditos usam cache por renderização React. O cliente Prisma é único por processo, inclusive durante recarga. Os blocos editoriais e os créditos são validados com Zod. As consultas paginadas em history.ts trazem até 50 registros. A projeção pública tem limite de 200 por coleção, suficiente para as prévias. Migrar a busca para paginação antes de atingir esse limite.
+
+Em modo banco, Home, Sobre, Brasil e Busca são dinâmicas. As prévias de slugs continuam geradas no build para preservar o 404 HTTP. Reconstruir para publicar alterações nessas fichas e no índice das rotas estáticas. Uma falha interrompe o build ou aciona a tela de erro, sem troca automática de origem. O [diagrama](DATABASE.md) cobre o modelo persistente.
 
 O índice da busca contém apenas categoria, rótulo, detalhe e destino. O cabeçalho o entrega ao diálogo. O cliente normaliza acentos e caixa e filtra até 80 caracteres. A rota /busca compartilha o painel. Quando o catálogo crescer, trocar a pesquisa em memória por uma consulta limitada em Route Handler, mantendo o mesmo formato de resultado.
 
@@ -18,4 +20,4 @@ O índice da busca contém apenas categoria, rótulo, detalhe e destino. O cabe�
 
 ## Mídia em 0.1.1
 
-Os contratos Player.image e Major.art contêm caminhos relativos à origem do site. Os cards recebem esses caminhos pelo serviço de acervo. A função `photoCredits()` expõe o catálogo local para o Server Component de Sobre. Nenhuma requisição ao Commons ocorre na renderização. Um teste cruza os créditos com os caminhos de uso. O componente de imagem associa a falha ao caminho afetado e prioriza apenas a primeira foto do carrossel.
+Os contratos Player.image e Major.art contêm caminhos relativos à origem do site. Os cards recebem esses caminhos pelo serviço de acervo. A função `photoCredits()` expõe os créditos da origem selecionada para o Server Component de Sobre. Nenhuma requisição ao Commons ocorre na renderização. Um teste cruza os créditos com os caminhos de uso. O componente de imagem associa a falha ao caminho afetado e prioriza apenas a primeira foto do carrossel.

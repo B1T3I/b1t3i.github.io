@@ -1,4 +1,6 @@
-# Verificação da versão 0.1.0
+# Verificação
+
+## Histórico da versão 0.1.0
 
 ## Reprodução convencional
 
@@ -35,3 +37,45 @@ npm.cmd run check
 Usamos o Edge com Playwright e o Next em HTTP sem CS_STATIC_TEST. As capturas anteriores foram copiadas de outputs para `artifacts/audit/before/`. Com CS_AUDIT=after, a suíte grava diretamente em `artifacts/audit/after/` e captura também os outros três destaques em 390 e 1366 px. Sem essa variável continua gravando em outputs. Os diretórios de evidência local são ignorados pelo Git.
 
 Lighthouse 13.9.1 foi executado separadamente com o perfil móvel padrão sobre o build local em 127.0.0.1:3221, em uma instância headless de Edge iniciada pelo Playwright. Relatórios JSON e capturas ficam nas respectivas pastas. Ver [resultados e limites](AUDIT-0.1.1.md).
+
+## Etapa 03 · evidências de 20/12/2026
+
+A base inicial f902cbe usava a versão 0.1.2, sem migrações. O seed antigo apenas contava itens. Antes das mudanças, npm run check passou com 10 testes unitários e 20 de navegador. A etapa editorial estava registrada com pendências de imagens e aparelhos físicos.
+
+| Verificação                  | Evidência local                                                                                                                                    |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL 17.12 em loopback | Prisma 6.19.3 validou o schema. Duas migrações aplicadas. migrate status atualizado                                                                |
+| Seed                         | Duas execuções finais, contagens idênticas nas 21 entidades                                                                                        |
+| Integração                   | 7 de 7 em cada execução. RLS ativo, conexão inválida, proteção de escrita, inscrições e transferências, campeões, busca, restrições SQL e paridade |
+| Vitest                       | 15 de 15, incluindo cinco casos com Auth simulado                                                                                                  |
+| Build 0.2.0                  | local com 47 páginas, database com Home, Busca, Brasil e Sobre dinâmicos e prévias geradas no build                                                |
+| Playwright com Edge          | 20 de 20 em cada modo. Oito larguras de 360 a 2560, teclado, toque, movimento reduzido, console, links, 404, fotos, busca e créditos               |
+| Indisponibilidade            | Servidor isolado com URL local sem serviço exibiu “Falha ao abrir o acervo” e “Tentar novamente”                                                   |
+
+O primeiro ensaio dinâmico retornou 200 para slugs inexistentes. Mover a chamada connection do layout para as quatro páginas corrigiu a regressão. A comparação de dados usa igualdade profunda de Home, busca e créditos. A comparação visual usa as capturas em artifacts/db/local e artifacts/db/sql, ignoradas no Git. Repetir com o mesmo navegador. A renderização de página inteira pode apresentar variações de rasterização. O teste de Sobre exige visibilidade dos créditos antes de fotografar, pois os elementos podiam existir ainda ocultos durante o carregamento.
+
+Para reproduzir use `npm run check` em modo local. Em desenvolvimento siga [DATABASE](DATABASE.md), rode o seed e `npm run test:db` duas vezes. Com CS_DATA_SOURCE=database no ambiente, execute `npm run build` e `npm run test:e2e`. Os testes de escrita usam transações revertidas. O browser da estação foi selecionado via PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH. Sem verificação remota de Supabase, CI ou aparelhos físicos.
+
+### Contagens do seed
+
+| Entidade              | Registros | Entidade             | Registros |
+| --------------------- | --------: | -------------------- | --------: |
+| GameVersion           |         4 | Player               |        30 |
+| Organization          |        31 | OrganizationIdentity |        12 |
+| Roster                |         9 | RosterMember         |        21 |
+| TournamentSeries      |        11 | TournamentEdition    |        25 |
+| TournamentParticipant |        65 | Registration         |        17 |
+| Match                 |         7 | GameMap              |         1 |
+| MatchMap              |         1 | PlayerStat           |         3 |
+| Achievement           |        25 | HistoricalEvent      |         7 |
+| Article               |         7 | MediaAsset           |        32 |
+| Source                |        78 | FeaturedContent      |        43 |
+| Profile               |         0 |                      |           |
+
+Os 30 jogadores incluem fichas mínimas de MVPs e participantes. O catálogo mantém oito perfis públicos, 11 equipes, sete prévias de Majors e sete artigos. Os 65 participantes são registros por edição. Há três formações campeãs completas no recorte e seis observações de equipe atual. Não extrapolar os 17 registros de jogadores inscritos para todos os Majors.
+
+### Conferência final da versão 0.2.0
+
+O SQL final foi reaplicado em banco vazio cslegacy_dev, com duas execuções do seed e 7/7 testes de integração por rodada. Nenhuma diferença nas 21 contagens. Prisma migrate status atualizado. Lint, typecheck e Prettier passaram. O servidor local em modo database retornou HTTP 200 com quatro cards de Majors na Home e sete seções de créditos em Sobre.
+
+As capturas completas da Home coincidiram byte a byte em sete das oito larguras, inclusive 390 e 1366. Em 2560 houve variação de pixels com dimensões e distribuição das seções preservadas. A captura de Sobre a 390 registrou inicialmente o estado de carregamento. Depois da verificação de visibilidade, os três casos repetidos passaram e os dois arquivos de Sobre coincidiram com as versões locais. Evidências em artifacts/db, sem incluir credenciais ou o cluster no repositório.

@@ -22,3 +22,10 @@
 - Os quatro marcos de 2013, 2016, 2024 e 2026 coexistem com o índice preparatório. Preservar os slugs anteriores, inclusive device para dev1ce.
 - Vínculo atual e equipe do recorte histórico são campos distintos. Reservar as fotos de arquivo para ilustrar as trajetórias, sempre identificadas. A seleção não tem ordem de mérito.
 - Manter os créditos centralizados em Sobre. A permissão comunicada pelo diretor aplica-se ao acervo anterior no contexto educacional informado.
+
+## Etapa 03 · 0.2.0
+
+- Major é uma propriedade da edição. A classificação da participação define o campeão. A contagem local permanece como referência de paridade. Os MVPs são conquistas separadas.
+- Uma formação tem organização e jogo fixos. O núcleo une formações históricas. Inscrições por edição preservam os atletas mesmo depois de uma transferência. A data de observação não substitui a de contrato.
+- Prisma 6.19.3 acompanha a CLI. tsx executa seed e testes em TypeScript. A API de usuário do Supabase é consumida com fetch no servidor. Os assets permanecem locais.
+- O servidor dinâmico atende as quatro páginas com leitura atualizada. Restringir a renderização dinâmica a essas páginas preservou o status HTTP 404 das prévias. O GitHub Pages usa o adaptador local.

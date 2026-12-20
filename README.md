@@ -1,6 +1,6 @@
 # CS Legacy
 
-Acervo em português sobre a história competitiva do Counter-Strike. A versão 0.1.2 abre com o primeiro Major da FURIA e reúne Majors, perfis, dinastias e a memória do cenário brasileiro. A Home é o foco da primeira etapa.
+Acervo em português sobre a história competitiva do Counter-Strike. A versão 0.2.0 abre com o primeiro Major da FURIA e reúne Majors, perfis, dinastias e a memória do cenário brasileiro. A Home é o foco da primeira etapa.
 
 [Tarefas](docs/TASKS.md) · [Roadmap](docs/ROADMAP.md) · [Decisões](docs/DECISIONS.md)
 
@@ -12,7 +12,7 @@ O CS Legacy nasceu na disciplina de Introdução à Tecnologia Web do curso de S
 
 Uma pergunta orienta a seleção da Home. Como o mesmo quinteto brasileiro venceu dois Majors em 2016 por organizações diferentes? A resposta passa pelas trajetórias dos jogadores, pelas mudanças de equipe e pelas partidas que marcaram cada época. O acervo conecta essas histórias e identifica a edição de cada campeonato, o contexto das fotografias e as fontes dos resultados.
 
-Na versão 0.1.2, a Home reúne quatro Majors históricos, oito perfis de jogadores, seis eras competitivas, seis momentos e um especial brasileiro. A busca funciona pelo teclado e o carrossel aceita toque e redução de movimento. As fichas são prévias. A galeria completa e as novas ferramentas interativas estão no [roadmap](docs/ROADMAP.md).
+Na versão 0.2.0, a Home reúne quatro Majors históricos, oito perfis de jogadores, seis eras competitivas, seis momentos e um especial brasileiro. A busca funciona pelo teclado e o carrossel aceita toque e redução de movimento. As fichas são prévias. A galeria completa e as novas ferramentas interativas estão no [roadmap](docs/ROADMAP.md).
 
 O projeto é independente, educacional e sem fins comerciais. A interface usa Next.js e TypeScript, com dados locais e exportação estática para [GitHub Pages](docs/DEPLOYMENT.md).
 
@@ -49,7 +49,7 @@ Antes do primeiro teste de navegador, instale o Chromium com `npx playwright ins
 
 ## Configuração e estrutura
 
-A Home usa dados locais, sem credenciais. `.env.example` lista as variáveis opcionais. `SITE_URL` recebe a origem confirmada para SEO. Sem ela a indexação fica bloqueada. `DATABASE_URL` e `DIRECT_URL` ficam reservadas para PostgreSQL. `SUPABASE_URL` e `SUPABASE_SECRET_KEY` são exclusivas do servidor e ainda não são consumidas. Nunca versione `.env.local`.
+A Home inicia em modo local, sem credenciais. Para PostgreSQL 17 ou Supabase de desenvolvimento, consulte o [diagrama e o guia de configuração](docs/DATABASE.md). Configure o .env privado, execute `npm run db:migrate`, `npm run db:seed` e `npm run test:db`. Use `CS_DATA_SOURCE=database` no build e no servidor. SITE_URL controla a origem para SEO. Sem ela a indexação fica bloqueada.
 
 | Diretório                                               | Conteúdo                                       |
 | ------------------------------------------------------- | ---------------------------------------------- |
@@ -58,11 +58,11 @@ A Home usa dados locais, sem credenciais. `.env.example` lista as variáveis opc
 | `src/data/fixtures`, `src/repositories`, `src/services` | Acervo, contratos e composição por ID          |
 | `src/types`, `src/validations`, `src/lib`               | Tipos, Zod, SEO e funções compartilhadas       |
 | `public`, `references`                                  | Mídia local e espaços para conceitos aprovados |
-| `prisma`, `scripts`                                     | Esquema e verificação sem escrita no banco     |
+| `prisma`, `scripts`                                     | Schema, migrações, seed e validação            |
 | `tests`, `.github/workflows`                            | Testes, CI e geração de capturas em `outputs/` |
 | `docs`                                                  | Evidências, decisões, fontes e pendências      |
 
-Stack principal em 0.1.2: Next.js 16.5.3, React e React DOM 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5, Embla 8.6.0, Lucide React 0.562.0, clsx 2.1.1, tailwind-merge 3.7.3 e Zod 4.6.7. Ferramentas: Prisma CLI 6.19.3, ESLint 9.39.5, Prettier 3.10.3, Vitest 4.1.12, React Testing Library 16.3.3 e Playwright 1.66.1. Consulte o lockfile para o grafo completo.
+Stack principal em 0.2.0: Next.js 16.5.3, React e React DOM 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5, Embla 8.6.0, Lucide React 0.562.0, clsx 2.1.1, tailwind-merge 3.7.3 e Zod 4.6.7. Ferramentas: Prisma CLI 6.19.3, ESLint 9.39.5, Prettier 3.10.3, Vitest 4.1.12, React Testing Library 16.3.3 e Playwright 1.66.1. Consulte o lockfile para o grafo completo.
 
 ## Revisão editorial
 
