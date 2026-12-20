@@ -4,6 +4,18 @@ Acervo em português sobre a história competitiva do Counter-Strike. A versão 
 
 [Tarefas](docs/TASKS.md) · [Roadmap](docs/ROADMAP.md) · [Decisões](docs/DECISIONS.md)
 
+## A proposta do CS Legacy 2.0
+
+[Visite o CS Legacy](https://b1t3i.github.io/) · [Créditos e fontes](https://b1t3i.github.io/sobre/#fontes)
+
+O CS Legacy nasceu na disciplina de Introdução à Tecnologia Web do curso de Sistemas de Informação da UniRios. A [versão acadêmica](https://github.com/B1T3I/b1t3i.github.io/tree/18bc417dfa5a8c3c518f9c78767231fc2ee08700) reunia equipes, jogadores e ferramentas de CS2. A nova fase acompanha a história competitiva do jogo desde as lan houses do 1.6 até as arenas de CS2.
+
+Uma pergunta orienta a seleção da Home. Como o mesmo quinteto brasileiro venceu dois Majors em 2016 por organizações diferentes? A resposta passa pelas trajetórias dos jogadores, pelas mudanças de equipe e pelas partidas que marcaram cada época. O acervo conecta essas histórias e identifica a edição de cada campeonato, o contexto das fotografias e as fontes dos resultados.
+
+Na versão 0.1.2, a Home reúne quatro Majors históricos, oito perfis de jogadores, seis eras competitivas, seis momentos e um especial brasileiro. A busca funciona pelo teclado e o carrossel aceita toque e redução de movimento. As fichas são prévias. A galeria completa e as novas ferramentas interativas estão no [roadmap](docs/ROADMAP.md).
+
+O projeto é independente, educacional e sem fins comerciais. A interface usa Next.js e TypeScript, com dados locais e exportação estática para [GitHub Pages](docs/DEPLOYMENT.md).
+
 ## Rodar no computador
 
 No PowerShell, abra a raiz que contém `package.json`, `src` e `public`. Execute todos os comandos do projeto nessa pasta.

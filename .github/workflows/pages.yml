@@ -1,0 +1,43 @@
+name: Publicar CS Legacy no GitHub Pages
+on:
+  push:
+    branches: [test]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/test'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pages
+        env:
+          GITHUB_PAGES: 'true'
+          SITE_URL: https://b1t3i.github.io
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: test -f out/index.html && test -f out/sobre/index.html && test -f out/404.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: publish
+        uses: actions/deploy-pages@v4

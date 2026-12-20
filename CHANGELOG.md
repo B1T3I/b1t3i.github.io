@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## Publicação da versão 0.1.2
+
+- Apresentação do CS Legacy 2.0 no README e integração do histórico acadêmico com o acervo atual.
+- Exportação estática pelo GitHub Actions com caminhos de diretório, imagens locais, sitemap e página 404.
+
 ## 0.1.2 — 20 de dezembro de 2026
 
 - Seleção histórica de Majors de 2013 a 2026 e cobertura do primeiro Major da FURIA, com ranking de 2025 preservado em artigo próprio.
