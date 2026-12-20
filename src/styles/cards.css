@@ -1,0 +1,665 @@
+.section {
+  margin-top: clamp(52px, 5vw, 88px);
+}
+.majors {
+  margin-top: clamp(16px, 1.6vw, 30px);
+}
+@supports (animation-timeline: view()) {
+  .section:not(.majors) {
+    animation: appear linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 15%;
+  }
+}
+.section-heading,
+.section-heading a,
+.poster-top,
+.champion,
+.tool,
+.profile small,
+.team small,
+.country,
+.category h3,
+.article h3,
+.organizer {
+  display: flex;
+  align-items: center;
+}
+.section-heading,
+.poster-top,
+.category h3,
+.article h3 {
+  justify-content: space-between;
+}
+.section-heading {
+  margin-bottom: clamp(17px, 1.5vw, 28px);
+  gap: 14px;
+}
+.section-heading h2 {
+  font: 800 clamp(31px, 2.45vw, 49px)/1.08 var(--sports);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.section-heading h2::before {
+  content: '';
+  width: 4px;
+  height: 0.82em;
+  background: var(--orange);
+  transform: skewX(-9deg);
+  flex: none;
+}
+.section-heading a {
+  min-height: 44px;
+  gap: 6px;
+  color: var(--orange);
+  font-weight: 650;
+  font-size: clamp(13px, 1vw, 17px);
+  text-align: right;
+  line-height: 1.3;
+}
+.section-heading svg,
+.card h3 svg {
+  flex: none;
+  transition: transform 0.2s;
+}
+.section-heading a:hover {
+  color: var(--hover);
+}
+.section-heading a:hover svg,
+.card:hover h3 svg {
+  transform: translateX(3px);
+}
+.cards {
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+.four {
+  --count: 4;
+}
+.five {
+  --count: 5;
+}
+.six {
+  --count: 6;
+}
+.three {
+  --count: 3;
+}
+.card,
+.tool {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+}
+.card:hover {
+  border-color: var(--tone, var(--orange));
+  transform: translateY(-3px);
+}
+.card img,
+.team .crest {
+  transition: transform 0.42s;
+}
+.card:hover img:not(.crest img),
+.team:hover .crest {
+  transform: scale(1.055);
+}
+.card h3 {
+  font: 800 clamp(24px, 2vw, 36px)/1.1 var(--sports);
+}
+.card p,
+.caption {
+  font-size: clamp(13px, 0.95vw, 16px);
+  color: #b2b2bb;
+  line-height: 1.55;
+}
+.caption {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.major {
+  border-color: #ffffff24;
+}
+.poster,
+.story-art,
+.portrait,
+.emblem {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.poster {
+  aspect-ratio: 1.14;
+  padding: clamp(13px, 1.23vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.poster > img,
+.category > img,
+.portrait > img,
+.brazil-feature > img {
+  z-index: -2;
+}
+.poster::before,
+.portrait::after,
+.category::before,
+.emblem::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.poster::before {
+  background: linear-gradient(180deg, #03030886, transparent 36%, #07070c24 54%, #101012 100%);
+}
+.organizer {
+  font: 800 clamp(15px, 1.32vw, 24px) var(--sports);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  gap: 5px;
+  text-shadow: 0 1px 7px #0006;
+}
+.organizer svg {
+  width: 1.15em;
+}
+.badge {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: white;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: #101012ba;
+  border: 1px solid #ffffff36;
+  font-weight: 750;
+}
+.poster h3 {
+  font: 400 clamp(27px, 2.64vw, 54px)/1.05 var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 8px #08080870;
+}
+.poster h3 span {
+  font: 700 clamp(16px, 1.35vw, 25px) var(--sports);
+  display: block;
+  color: var(--tone);
+  letter-spacing: 0.12em;
+  margin-top: 6px;
+}
+.champion {
+  padding: 15px clamp(14px, 1.35vw, 25px);
+  border-top: 1px solid #ffffff0f;
+  gap: 12px;
+}
+.crest {
+  display: block;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  color: var(--tone);
+  flex: none;
+}
+.crest img,
+.crest svg {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+.champion small,
+.story-copy small,
+.period,
+.profile small,
+.team small {
+  text-transform: uppercase;
+  font-weight: 750;
+  font-size: 11px;
+  letter-spacing: 0.075em;
+}
+.champion small {
+  display: block;
+  color: var(--secondary);
+}
+.champion b {
+  font: 750 21px/1 var(--sports);
+  text-transform: uppercase;
+}
+.champion > svg {
+  margin-left: auto;
+  color: #edba50;
+}
+.champion .crest {
+  color: #fff;
+}
+.category {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(175px, 15vw, 282px);
+  padding: clamp(14px, 1.3vw, 27px);
+}
+.category div {
+  width: 100%;
+}
+.category::before {
+  background:
+    linear-gradient(0deg, #08080afa 5%, #08080ac9 40%, transparent),
+    linear-gradient(120deg, color-mix(in srgb, var(--tone) 45%, transparent), #0003);
+}
+.category img {
+  opacity: 0.8;
+}
+.category div > svg {
+  color: var(--tone);
+  margin-bottom: 10px;
+}
+.category p,
+.profile p {
+  margin-top: 5px;
+  color: #d0d0d5;
+}
+.portrait {
+  aspect-ratio: 0.88;
+}
+.portrait img {
+  object-position: var(--focus) 36%;
+}
+.portrait::after {
+  background:
+    linear-gradient(0deg, var(--surface), transparent 50%),
+    linear-gradient(25deg, color-mix(in srgb, var(--tone) 22%, transparent), transparent 70%);
+}
+.period {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #08080ae0;
+  border-left: 3px solid var(--tone);
+  font-size: 10px;
+}
+.profile {
+  padding: 0 clamp(12px, 1.15vw, 22px) 20px;
+  margin-top: -18px;
+  position: relative;
+}
+.profile h3 {
+  font-size: clamp(28px, 2.2vw, 42px);
+}
+.country {
+  font-size: clamp(12px, 0.9vw, 15px);
+  gap: 7px;
+  color: #ceced5;
+  margin-top: 12px;
+}
+.flag {
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+  flex: none;
+  background: var(--muted);
+}
+.flag[data-country='Brasil'] {
+  position: relative;
+  background: #238f48;
+}
+.flag[data-country='Brasil']::before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 1px 2px;
+  background: radial-gradient(circle, #124698 28%, #fee022 30%);
+  clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%);
+}
+.flag[data-country='Alemanha'] {
+  background: linear-gradient(#080808 33%, #ed2626 33% 66%, #ffcf2f 66%);
+  border: 1px solid #ffffff25;
+}
+.flag[data-country='Dinamarca'] {
+  background:
+    linear-gradient(90deg, transparent 29%, white 29% 40%, transparent 40%),
+    linear-gradient(#ca2639 42%, white 42% 58%, #ca2639 58%);
+}
+.flag[data-country='Ucrânia'] {
+  background: linear-gradient(#286ad7 50%, #ffd936 50%);
+}
+.flag[data-country='Suécia'] {
+  background:
+    linear-gradient(90deg, transparent 29%, #ffe055 29% 40%, transparent 40%),
+    linear-gradient(#1466ab 42%, #ffe055 42% 58%, #1466ab 58%);
+}
+.flag[data-country='França'] {
+  background: linear-gradient(90deg, #144caf 33%, white 33% 66%, #ef3d45 66%);
+}
+.flag[data-country='Bósnia e Herzegovina'] {
+  background:
+    linear-gradient(90deg, transparent 76%, #194fa6 76%),
+    linear-gradient(45deg, #194fa6 47%, white 48% 51%, #ffdf38 52%);
+}
+.flag[data-country='Estados Unidos'] {
+  background:
+    linear-gradient(#304781, #304781) top left/45% 55% no-repeat,
+    repeating-linear-gradient(#f14c52 0 1px, #fff 1px 2px);
+}
+.flag[data-country='Reino Unido'] {
+  background:
+    linear-gradient(90deg, transparent 42%, #e7354b 42% 58%, transparent 58%),
+    linear-gradient(transparent 39%, #e7354b 39% 61%, transparent 61%),
+    linear-gradient(30deg, transparent 43%, white 43% 56%, transparent 56%),
+    linear-gradient(-30deg, #164799 43%, white 43% 56%, #164799 56%);
+}
+.profile small,
+.team small {
+  margin-top: 9px;
+  color: #eee;
+  gap: 7px;
+}
+.team {
+  text-align: center;
+  padding-bottom: 20px;
+}
+.emblem {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.35;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    color-mix(in srgb, var(--tone) 34%, transparent),
+    transparent 78%
+  );
+}
+.emblem::before {
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0 15px,
+    #ffffff0d 16px,
+    transparent 17px 35px
+  );
+  mask-image: linear-gradient(#000, transparent);
+}
+.emblem .crest {
+  width: 53%;
+  height: 68%;
+  filter: drop-shadow(0 4px 8px #0004);
+}
+.team .country,
+.team small {
+  justify-content: center;
+}
+.team h3 {
+  font-size: clamp(21px, 1.6vw, 30px);
+}
+.team small svg {
+  color: #edba50;
+}
+.brazil-feature {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  margin-top: clamp(56px, 6vw, 100px);
+  padding-block: clamp(58px, 5vw, 100px);
+  background: #071510;
+}
+.brazil-feature > img {
+  object-position: 60% 72%;
+  width: 77% !important;
+  left: auto !important;
+}
+.brazil-feature::after {
+  background:
+    linear-gradient(90deg, #08100d 23%, #082619b8 46%, #0d652e30 80%, #fcca3424),
+    linear-gradient(0deg, #070d0a, transparent 40%, #060f09a6);
+}
+.brazil-feature .container-frame h2 {
+  font-size: clamp(48px, 5.25vw, 98px);
+}
+.brazil-feature em {
+  color: #f9db42;
+}
+.brazil-feature .button {
+  margin-top: 28px;
+}
+.story-art {
+  aspect-ratio: 1.93;
+}
+.story-copy {
+  padding: clamp(16px, 1.6vw, 28px);
+}
+.story-copy small {
+  gap: 10px;
+  display: flex;
+}
+.story-copy i {
+  color: #aaa;
+}
+.article h3 {
+  margin: 10px 0;
+  gap: 12px;
+}
+.tool {
+  display: flex;
+  padding: 20px 16px;
+  gap: 12px;
+  min-height: 94px;
+}
+.tool > svg {
+  color: var(--orange);
+  flex: none;
+}
+.tool h3 {
+  font: 700 clamp(20px, 1.45vw, 29px)/1.1 var(--sports);
+}
+.tool .badge {
+  margin-left: auto;
+  font-size: 10px;
+  color: #c4c4cc;
+  white-space: nowrap;
+  padding: 4px 6px;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 1200px) {
+  .six {
+    --count: 3;
+  }
+  .portrait {
+    aspect-ratio: 1.15;
+  }
+  .emblem {
+    aspect-ratio: 1.9;
+  }
+  .tool {
+    flex-wrap: wrap;
+  }
+  .category h3 {
+    font-size: 22px;
+  }
+  .category p {
+    font-size: 12px;
+  }
+  .champion {
+    gap: 8px;
+  }
+  .champion .crest {
+    width: 32px;
+  }
+  .category {
+    padding: 13px;
+  }
+}
+@media (max-width: 960px) {
+  .four {
+    --count: 2;
+  }
+  .poster {
+    aspect-ratio: 1.4;
+    padding: 19px;
+  }
+  .poster h3 {
+    font-size: 36px;
+  }
+  .five {
+    --count: 3;
+  }
+  .category:nth-last-child(1) {
+    grid-column: span 2;
+  }
+  .three:has(.tool) {
+    --count: 2;
+  }
+  .article h3 {
+    font-size: 21px;
+  }
+  .article h3 svg {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .section {
+    margin-top: 44px;
+  }
+  .majors {
+    margin-top: 14px;
+  }
+  .section-heading {
+    margin-bottom: 13px;
+    gap: 8px;
+  }
+  .section-heading h2 {
+    font-size: clamp(23px, 5.9vw, 31px);
+    gap: 8px;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .section-heading a {
+    flex-shrink: 0;
+  }
+  .section-heading a {
+    font-size: 12px;
+    gap: 0;
+  }
+  .section-heading a svg {
+    width: 15px;
+  }
+  .section-heading h2::before {
+    width: 3px;
+  }
+  .five,
+  .six {
+    --count: 2;
+  }
+  .three,
+  .three:has(.tool) {
+    --count: 1;
+  }
+  .category {
+    min-height: 166px;
+  }
+  .category p {
+    min-height: 37px;
+  }
+  .poster {
+    aspect-ratio: 0.95;
+    padding: 11px;
+  }
+  .poster h3 {
+    font-size: clamp(23px, 5.5vw, 31px);
+  }
+  .organizer {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .organizer svg {
+    width: 14px;
+  }
+  .poster .badge {
+    font-size: 9px;
+    padding: 3px 5px;
+  }
+  .champion {
+    padding: 11px 9px;
+    gap: 6px;
+  }
+  .champion b {
+    font-size: 16px;
+  }
+  .champion small {
+    font-size: 9px;
+  }
+  .champion > svg {
+    width: 15px;
+  }
+  .champion .crest {
+    width: 26px;
+    height: 30px;
+  }
+  .portrait {
+    aspect-ratio: 0.85;
+  }
+  .emblem {
+    aspect-ratio: 1.36;
+  }
+  .team h3 {
+    font-size: 20px;
+  }
+  .brazil-feature {
+    padding: 152px 0 35px;
+  }
+  .brazil-feature > img {
+    width: 100% !important;
+    object-position: 68% 60%;
+  }
+  .brazil-feature::after {
+    background: linear-gradient(0deg, #08100d 10%, #062513c9 52%, transparent);
+  }
+  .brazil-feature .container-frame h2 {
+    font-size: clamp(36px, 9.8vw, 57px);
+  }
+  .brazil-feature p {
+    font-size: 15px;
+  }
+  .article h3 svg {
+    display: block;
+  }
+  .article h3 {
+    font-size: 26px;
+  }
+  .tool {
+    min-height: 74px;
+    gap: 9px;
+    padding: 15px 12px;
+  }
+  .caption {
+    font-size: 12px;
+  }
+  .profile .country {
+    min-height: 2.6em;
+  }
+  .profile p {
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .section-heading a {
+    max-width: 102px;
+  }
+  .majors .section-heading a {
+    max-width: none;
+    font-size: 11.5px;
+  }
+  .poster .organizer {
+    font-size: 12px;
+  }
+  .organizer svg {
+    width: 12px;
+  }
+  .tool h3 {
+    font-size: 18px;
+  }
+}

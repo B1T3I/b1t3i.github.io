@@ -1,0 +1,163 @@
+import { test, expect } from '@playwright/test'
+import { mkdirSync } from 'node:fs'
+import { searchIndex } from '../../src/services/archive'
+const errors: string[] = []
+test.beforeEach(async ({ page }) => {
+  errors.length = 0
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error' && !message.text().includes('404')) errors.push(message.text())
+  })
+  if (process.env.CS_STATIC_TEST) {
+    const helper = await import('./static')
+    await helper.useStaticBuild(page)
+  }
+})
+test.afterEach(() => {
+  expect(errors).toEqual([])
+})
+for (const [width, height] of [
+  [360, 800],
+  [390, 844],
+  [768, 1024],
+  [1024, 768],
+  [1366, 768],
+  [1536, 864],
+  [1920, 1080],
+  [2560, 1440],
+]) {
+  test('Home ' + width + ' × ' + height, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: 'Reproduzir carrossel' })).toBeVisible()
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await Promise.all(
+        Array.from(document.images, (img) => {
+          img.loading = 'eager'
+          return img.decode()
+        }),
+      )
+    })
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.locator('.fallback')).toHaveCount(0)
+    await expect(page.locator('.major')).toHaveCount(4)
+    await expect(page.locator('.tool')).toHaveCount(6)
+    const issues = await page.evaluate(() => {
+      const problems: string[] = []
+      if (document.documentElement.scrollWidth > window.innerWidth)
+        problems.push('overflow horizontal')
+      for (const el of document.querySelectorAll<HTMLElement>(
+        'h2,h3,.card,.button,.section-heading,.champion,.poster,.tool,.ctas,.profile,.country,.legal',
+      )) {
+        if (
+          el.scrollWidth > el.clientWidth + 2 ||
+          (getComputedStyle(el).overflowY !== 'visible' && el.scrollHeight > el.clientHeight + 2)
+        )
+          problems.push(el.className + ': ' + el.innerText)
+      }
+      for (const el of document.querySelectorAll<HTMLElement>(
+        '.hero-slide h2,.brazil-feature h2',
+      )) {
+        const lines = Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight))
+        if (lines !== 2) problems.push(el.textContent + ' em ' + lines + ' linhas')
+      }
+      return problems
+    })
+    mkdirSync('outputs', { recursive: true })
+    await page.screenshot({ path: 'outputs/home-' + width + '.png', fullPage: true })
+    if (width === 1366 || width === 390)
+      await page.screenshot({ path: 'outputs/dobra-' + width + '.png' })
+    expect(issues).toEqual([])
+  })
+}
+test('pesquisa, foco, busca vazia, teclas e rota', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Reproduzir carrossel' }).waitFor()
+  await page.keyboard.press('Control+k')
+  const input = page.getByRole('searchbox')
+  await expect(input).toBeFocused()
+  await input.fill('zzz999')
+  await expect(page.getByText('Nenhum resultado encontrado')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await page.getByRole('button', { name: 'Abrir busca' }).click()
+  await input.fill('toledo')
+  await input.press('ArrowDown')
+  await expect(page.getByRole('dialog').getByRole('link')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/jogadores\/fallen$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('FalleN')
+})
+test('menu móvel abre, fecha e navega', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Reproduzir carrossel' }).waitFor()
+  const opener = page.getByRole('button', { name: 'Abrir menu' })
+  await opener.click()
+  await page.keyboard.press('Escape')
+  await expect(opener).toHaveAttribute('aria-expanded', 'false')
+  await opener.click()
+  await page.getByRole('navigation', { name: 'Principal móvel' }).getByText('Equipes').click()
+  await expect(page).toHaveURL(/equipes$/)
+  await expect(page.locator('h1')).toHaveText('Equipes')
+})
+test('carrossel respeita redução de movimento, setas, retorno e indicadores', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Reproduzir carrossel' })).toBeVisible()
+  const active = page.locator('.hero-slide:not([inert]) h2')
+  await expect(active).toContainText('Brasil')
+  await page.getByRole('button', { name: 'Próximo destaque' }).click()
+  await expect(active).toContainText('Astralis')
+  await page.getByRole('button', { name: 'Mostrar destaque 3' }).click()
+  await expect(active).toContainText('s1mple')
+  await page.keyboard.press('ArrowRight')
+  await expect(active).toContainText('CS2')
+  await page.getByRole('button', { name: 'Próximo destaque' }).click()
+  await expect(active).toContainText('Brasil')
+  await page.getByRole('button', { name: 'Destaque anterior' }).click()
+  await expect(active).toContainText('CS2')
+})
+test('reprodução automática e pausa', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Pausar carrossel' })).toBeVisible()
+  await expect(page.locator('.hero-slide:not([inert]) h2')).toContainText('Astralis', {
+    timeout: 16000,
+  })
+  await page.getByRole('button', { name: 'Pausar carrossel' }).click()
+  await expect(page.getByRole('button', { name: 'Reproduzir carrossel' })).toBeVisible()
+})
+test('links internos e slugs não encontrados', async ({ page }) => {
+  await page.goto('/')
+  const hrefs = await page
+    .locator('a[href^="/"]')
+    .evaluateAll((links) => links.map((l) => l.getAttribute('href')!.split('#')[0]))
+  const all = [...new Set([...hrefs, ...(await searchIndex()).map((x) => x.href)])]
+  for (const href of all)
+    expect(await page.evaluate(async (path) => (await fetch(path)).status, href), href).toBe(200)
+  for (const path of ['/equipes', '/jogadores', '/majors', '/artigos'])
+    expect(await page.evaluate(async (p) => (await fetch(p + '/inexistente')).status, path)).toBe(
+      404,
+    )
+  await page.goto('/majors/inexistente')
+  await expect(page.locator('h1')).toContainText('Página não encontrada')
+})
+test('gesto horizontal em tela tátil', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const touch = await context.newCDPSession(page)
+  await touch.send('Emulation.setTouchEmulationEnabled', { enabled: true })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Reproduzir carrossel' }).waitFor()
+  await touch.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: 334, y: 215 }],
+  })
+  for (let x = 308; x >= 36; x -= 24)
+    await touch.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: 215 }],
+    })
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await expect(page.locator('.hero-slide:not([inert]) h2')).toContainText('Astralis')
+})

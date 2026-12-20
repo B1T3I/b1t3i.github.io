@@ -1,0 +1,252 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Game {
+  CS16
+  CSGO
+  CS2
+}
+
+enum Role {
+  AWP
+  RIFLER
+  IGL
+  SUPPORT
+  ENTRY
+  LURKER
+  COACH
+}
+
+model Player {
+  id           String         @id @default(cuid())
+  slug         String         @unique
+  nickname     String
+  fullName     String
+  country      String         @db.Char(2)
+  aliases      String[]
+  memberships  RosterMember[]
+  achievements Achievement[]
+  portraits    MediaAsset[]
+  sources      Source[]
+}
+
+model Team {
+  id         String         @id @default(cuid())
+  slug       String         @unique
+  origin     String         @db.Char(2)
+  identities TeamIdentity[]
+  rosters    Roster[]
+  sources    Source[]
+}
+
+model TeamIdentity {
+  id      String      @id @default(cuid())
+  teamId  String
+  team    Team        @relation(fields: [teamId], references: [id])
+  name    String
+  logoId  String?
+  logo    MediaAsset? @relation(fields: [logoId], references: [id])
+  color   String?
+  from    DateTime    @db.Date
+  until   DateTime?   @db.Date
+  sources Source[]
+
+  @@unique([teamId, from])
+}
+
+model Roster {
+  id           String              @id @default(cuid())
+  teamId       String
+  team         Team                @relation(fields: [teamId], references: [id])
+  game         Game
+  from         DateTime            @db.Date
+  until        DateTime?           @db.Date
+  members      RosterMember[]
+  wins         TournamentEdition[]
+  matchesA     Match[]             @relation("SideA")
+  matchesB     Match[]             @relation("SideB")
+  achievements Achievement[]
+  sources      Source[]
+
+  @@index([teamId, game, from])
+}
+
+model RosterMember {
+  id       String       @id @default(cuid())
+  rosterId String
+  roster   Roster       @relation(fields: [rosterId], references: [id])
+  playerId String
+  player   Player       @relation(fields: [playerId], references: [id])
+  roles    Role[]
+  from     DateTime     @db.Date
+  until    DateTime?    @db.Date
+  stats    PlayerStat[]
+  sources  Source[]
+
+  @@unique([playerId, rosterId, from])
+  @@index([rosterId])
+}
+
+model Tournament {
+  id       String              @id @default(cuid())
+  slug     String              @unique
+  name     String
+  editions TournamentEdition[]
+}
+
+model TournamentEdition {
+  id           String            @id @default(cuid())
+  slug         String            @unique
+  tournamentId String
+  tournament   Tournament        @relation(fields: [tournamentId], references: [id])
+  game         Game
+  organizer    String
+  city         String?
+  country      String?           @db.Char(2)
+  start        DateTime          @db.Date
+  end          DateTime          @db.Date
+  winnerId     String?
+  winner       Roster?           @relation(fields: [winnerId], references: [id])
+  major        Major?
+  matches      Match[]
+  achievements Achievement[]
+  sources      Source[]
+  events       HistoricalEvent[]
+  media        MediaAsset[]
+
+  @@index([tournamentId, start])
+}
+
+model Major {
+  editionId String            @id
+  edition   TournamentEdition @relation(fields: [editionId], references: [id])
+  sequence  Int               @unique
+}
+
+model Match {
+  id          String            @id @default(cuid())
+  editionId   String
+  edition     TournamentEdition @relation(fields: [editionId], references: [id])
+  scheduledAt DateTime          @db.Timestamptz(3)
+  stage       String
+  bestOf      Int
+  rosterAId   String
+  rosterBId   String
+  rosterA     Roster            @relation("SideA", fields: [rosterAId], references: [id])
+  rosterB     Roster            @relation("SideB", fields: [rosterBId], references: [id])
+  maps        MatchMap[]
+  events      HistoricalEvent[]
+  sources     Source[]
+
+  @@index([editionId, scheduledAt])
+}
+
+model MatchMap {
+  id       String       @id @default(cuid())
+  matchId  String
+  match    Match        @relation(fields: [matchId], references: [id])
+  position Int
+  name     String
+  scoreA   Int?
+  scoreB   Int?
+  stats    PlayerStat[]
+
+  @@unique([matchId, position])
+}
+
+model PlayerStat {
+  mapId         String
+  map           MatchMap     @relation(fields: [mapId], references: [id])
+  memberId      String
+  member        RosterMember @relation(fields: [memberId], references: [id])
+  kills         Int
+  deaths        Int
+  assists       Int
+  rating        Decimal?     @db.Decimal(5, 2)
+  ratingVersion String?
+  sources       Source[]
+  id            String       @id @default(cuid())
+
+  @@unique([mapId, memberId])
+}
+
+model Achievement {
+  id        String             @id @default(cuid())
+  title     String
+  date      DateTime           @db.Date
+  playerId  String?
+  player    Player?            @relation(fields: [playerId], references: [id])
+  rosterId  String?
+  roster    Roster?            @relation(fields: [rosterId], references: [id])
+  editionId String?
+  edition   TournamentEdition? @relation(fields: [editionId], references: [id])
+  sources   Source[]
+}
+
+model Article {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  title       String
+  summary     String
+  body        Json?
+  publishedAt DateTime?         @db.Timestamptz(3)
+  events      HistoricalEvent[]
+  media       MediaAsset[]
+  sources     Source[]
+}
+
+model HistoricalEvent {
+  id        String             @id @default(cuid())
+  title     String
+  date      DateTime           @db.Date
+  editionId String?
+  edition   TournamentEdition? @relation(fields: [editionId], references: [id])
+  matchId   String?
+  match     Match?             @relation(fields: [matchId], references: [id])
+  articles  Article[]
+  media     MediaAsset[]
+  sources   Source[]
+
+  @@index([date])
+}
+
+model MediaAsset {
+  id             String              @id @default(cuid())
+  path           String              @unique
+  alt            String
+  author         String?
+  usageTerms     String
+  approvedAt     DateTime?
+  portraits      Player[]
+  teamIdentities TeamIdentity[]
+  articles       Article[]
+  events         HistoricalEvent[]
+  editions       TournamentEdition[]
+  sources        Source[]
+}
+
+model Source {
+  id           String              @id @default(cuid())
+  url          String              @unique
+  title        String
+  consultedAt  DateTime            @default(now())
+  players      Player[]
+  teams        Team[]
+  identities   TeamIdentity[]
+  rosters      Roster[]
+  memberships  RosterMember[]
+  editions     TournamentEdition[]
+  matches      Match[]
+  stats        PlayerStat[]
+  achievements Achievement[]
+  articles     Article[]
+  events       HistoricalEvent[]
+  assets       MediaAsset[]
+}
