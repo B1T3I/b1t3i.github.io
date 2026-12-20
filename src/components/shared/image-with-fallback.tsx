@@ -14,8 +14,8 @@ export function ImageWithFallback({
   className?: string
   priority?: boolean
 }) {
-  const [failed, setFailed] = useState(false)
-  if (failed)
+  const [failed, setFailed] = useState<string | null>(null)
+  if (failed === src)
     return (
       <span role={alt ? 'img' : undefined} aria-label={alt || undefined} className="fallback" />
     )
@@ -26,8 +26,9 @@ export function ImageWithFallback({
       className={className}
       fill
       sizes={sizes}
-      preload={priority}
-      onError={() => setFailed(true)}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      onError={() => setFailed(src)}
     />
   )
 }

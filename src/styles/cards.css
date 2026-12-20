@@ -140,6 +140,10 @@
   flex-direction: column;
   justify-content: space-between;
 }
+.poster > .fallback,
+.portrait > .fallback,
+.category > .fallback,
+.brazil-feature > .fallback,
 .poster > img,
 .category > img,
 .portrait > img,
@@ -156,7 +160,12 @@
   z-index: -1;
 }
 .poster::before {
-  background: linear-gradient(180deg, #03030886, transparent 36%, #07070c24 54%, #101012 100%);
+  background:
+    linear-gradient(180deg, #030308df, #03030815 35%, #07070c26 49%, #08080bc9 78%, #101012 100%),
+    linear-gradient(140deg, color-mix(in srgb, var(--tone) 64%, transparent), transparent 91%);
+}
+.poster > img {
+  filter: contrast(1.22) saturate(1.32) brightness(0.86);
 }
 .organizer {
   font: 800 clamp(15px, 1.32vw, 24px) var(--sports);
@@ -277,7 +286,7 @@
 .period {
   position: absolute;
   left: 12px;
-  top: 12px;
+  bottom: 10px;
   padding: 4px 7px;
   border-radius: 4px;
   background: #08080ae0;

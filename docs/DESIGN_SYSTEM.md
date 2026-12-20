@@ -9,12 +9,16 @@ As variáveis globais ficam em `src/app/globals.css`. Os estilos específicos de
 | Texto                        | --fg #FFFFFF, --secondary #A1A1AA, --muted #71717A  |
 | Borda e estados              | --line #27272A, --success #22C55E, --error #EF4444  |
 
-Anton assina os títulos de impacto, Barlow Condensed os títulos de seção, cards e placares, Inter a navegação e a leitura. O logotipo vetorial é inclinado. As imagens dos destaques têm gradientes de proteção e o texto continua selecionável. A Home começa com a foto de FalleN e a taça, o título em duas linhas e as duas chamadas do conceito. O destaque explica o ranking de 2025. As cidades dos Majors aparecem em ilustrações independentes de texto e escudos.
+Anton assina os títulos de impacto, Barlow Condensed os títulos de seção, cards e placares, Inter a navegação e a leitura. O logotipo vetorial é inclinado. As imagens dos destaques têm gradientes de proteção e o texto continua selecionável. A Home começa com a foto de FalleN e a taça, o título em duas linhas e as duas chamadas do conceito. O destaque explica o ranking de 2025. As cidades dos Majors aparecem em fotografias independentes de texto e escudos.
 
 ## Medidas e interação
 
 A área útil ocupa 87,5% da tela até 1660 px, 91% em tablet e 90% em telas pequenas. Grades usam intervalos de 12 a 26 px e cantos de 11 px. Botões têm raio de 6 px. O cabeçalho varia de 61 a 90 px. As grades passam de seis para três em 1200 px e para duas em 700 px. Os Majors passam a duas colunas em 960 px. Em 900 px surge o menu móvel. Até 700 px o texto do hero fica sob o foco da foto. Acima de 2050 px a foto tem máscara lateral.
 
-O carrossel troca a cada 11 s. Aceita swipe, setas, indicadores e pausa explícita. O foco de teclado, toque e navegação manual interrompem a rotação. O ponteiro sobre o banner, diálogos e abas ocultas suspendem o avanço. A preferência de movimento reduzido desliga o início automático e encurta as transições. O menu usa Motion. Entradas de seção são progressivas com CSS. Foco laranja visível e link para pular a navegação.
+O carrossel troca a cada 11 s. Aceita swipe, setas, indicadores e pausa explícita. O foco de teclado, toque e navegação manual interrompem a rotação. O ponteiro sobre o banner, diálogos e abas ocultas suspendem o avanço. A preferência de movimento reduzido desliga o início automático e encurta as transições. O menu usa CSS, fecha imediatamente e permite rolagem interna em paisagem. Entradas de seção são progressivas com CSS. Foco laranja visível e link para pular a navegação.
 
 Componentes principais incluem Logo, Header, Footer, DesktopNavigation, MobileNavigation, SearchDialog, SearchPanel, HeroCarousel, HeroSlide, CarouselControls, SectionHeader, CategoryCard, MajorCard, TeamCard, PlayerCard, ArticleCard, ToolCard, BrazilFeature, ImageWithFallback, Crest, CountryFlag, Badge, Button, Container, Skeleton, EmptyState, ErrorState, CollectionPreview e ComingSoon.
+
+## Fotografia
+
+O pôster recorta as cidades em 1,14:1. Uma camada tonal distingue as sedes e os gradientes escurecem as áreas do organizador e do título. A etiqueta de equipe e ano fica no rodapé do retrato, longe dos olhos. O palco de Copenhague e a foto de s1mple em Katowice são imagens de contexto. A cor, hierarquia, tipografia, ordem das seções e chamadas originais foram preservadas, com ajuste de texto para identificar a liderança da FURIA.

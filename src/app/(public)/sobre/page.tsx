@@ -1,3 +1,4 @@
+import { photoCredits } from '@/services/archive'
 import { temporary } from '@/lib/seo/site'
 import { ComingSoon } from '@/components/ui/primitives'
 export const metadata = temporary('Sobre o projeto')
@@ -15,10 +16,17 @@ export default function Page() {
         acervo apontam para os registros de cada evento.
       </p>
       <p>
-        O protótipo usa imagens do acervo do projeto, com registros da HLTV, ESL, BLAST e PGL. Os
-        cenários das cidades são ilustrações geradas por IA. Marcas e fotos pertencem a seus
-        titulares.
+        As fotos das cidades ilustram as sedes em diferentes anos. As demais imagens do acervo local
+        e as marcas ainda aguardam revisão de direitos para publicação.
       </p>
+      {photoCredits().map((m) => (
+        <p key={m.id}>
+          <a href={m.page}>{m.title}</a> ({m.date.slice(0, 4)}) · {m.author} ·{' '}
+          <a href={m.terms}>{m.license}</a>
+          <br />
+          {m.changes}. Versão adaptada sob a mesma licença.
+        </p>
+      ))}
     </ComingSoon>
   )
 }

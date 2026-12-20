@@ -36,7 +36,7 @@ export function HeroSlide({
         <ImageWithFallback
           src={slide.image}
           alt={slide.alt}
-          sizes="(max-width:700px) 100vw, 76vw"
+          sizes="(max-width:900px) 100vw, (min-width:2050px) 1580px, 78vw"
           priority={index === 0}
         />
       </div>
@@ -159,6 +159,13 @@ export function HeroCarousel({ slides }: { slides: Slide[] }) {
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           e.preventDefault()
+          if (e.target instanceof Element && e.target.closest('.hero-slide')) {
+            e.currentTarget
+              .querySelector<HTMLButtonElement>(
+                e.key === 'ArrowRight' ? '.arrows button:last-child' : '.arrows button:first-child',
+              )
+              ?.focus({ preventScroll: true })
+          }
           select(index + (e.key === 'ArrowRight' ? 1 : -1))
         }
       }}

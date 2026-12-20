@@ -197,12 +197,13 @@ main:focus {
 }
 .simple .hero-picture {
   width: min(66%, 1300px);
+  mask-image: linear-gradient(90deg, transparent, #000 26%, #000 65%, transparent);
 }
 .simple .hero-picture img {
-  object-position: 22% 20%;
+  object-position: 26% 48%;
 }
 .astralis .hero-picture img {
-  object-position: 50% 28%;
+  object-position: 50% 54%;
 }
 .hero-slide::before,
 .hero-slide::after,
@@ -364,6 +365,7 @@ main:focus {
   border-color: var(--orange);
 }
 .fallback {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(115deg, #252528, #252528 1px, #151517 1px, #151517 16px);
@@ -401,7 +403,16 @@ main:focus {
   .mobile-nav {
     display: block;
   }
+  @keyframes menu-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
   .mobile-nav nav {
+    animation: menu-enter 0.16s ease-out;
+    max-height: calc(100dvh - var(--header));
+    overflow-y: auto;
     position: absolute;
     top: 100%;
     inset-inline: calc((var(--wide) - 100vw) / 2);
@@ -470,7 +481,7 @@ main:focus {
     object-position: 60% 8%;
   }
   .simple .hero-picture img {
-    object-position: 32% 12%;
+    object-position: 18% 40%;
   }
   .hero-slide {
     min-height: 0;

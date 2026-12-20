@@ -1,4 +1,14 @@
-# Controle da etapa 01
+# Controle da etapa 02
+
+- Verificado na revisão inicial da etapa 02 — HTTP local, oito tamanhos, navegação, foco, busca, carrossel, gesto, menu em paisagem, imagem inválida e 404. O [relatório](AUDIT-0.1.1.md) registra a última execução.
+- Implementado — dez novas fotos, créditos, otimização do menu e atualização dos caminhos.
+- Em andamento — autorizações do acervo herdado, identificação de uniformes e escudos por temporada.
+- Bloqueado — comparação direta com os seis conceitos ausentes.
+- Pendente — CI remoto, Safari, Android e aparelhos reais.
+
+## Histórico da etapa 01
+
+Os resultados da etapa 01 foram registrados no ambiente original. Consulte o [README](../README.md) para executar o projeto extraído e o [roadmap](ROADMAP.md) para planejar as próximas entregas.
 
 Estados adotados: Pendente, Em andamento, Bloqueado, Implementado e Verificado. A evidência delimita o alcance de cada estado.
 

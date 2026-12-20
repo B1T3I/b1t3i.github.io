@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { searchIndex } from '../../src/services/archive'
+const captureDir = process.env.CS_AUDIT === 'after' ? 'artifacts/audit/after' : 'outputs'
 const errors: string[] = []
 test.beforeEach(async ({ page }) => {
   errors.length = 0
@@ -64,11 +65,21 @@ for (const [width, height] of [
       }
       return problems
     })
-    mkdirSync('outputs', { recursive: true })
-    await page.screenshot({ path: 'outputs/home-' + width + '.png', fullPage: true })
+    mkdirSync(captureDir, { recursive: true })
+    await page.screenshot({ path: captureDir + '/home-' + width + '.png', fullPage: true })
     if (width === 1366 || width === 390)
-      await page.screenshot({ path: 'outputs/dobra-' + width + '.png' })
+      await page.screenshot({ path: captureDir + '/dobra-' + width + '.png' })
     expect(issues).toEqual([])
+    if (process.env.CS_AUDIT === 'after' && (width === 390 || width === 1366)) {
+      for (const index of [2, 3, 4]) {
+        await page.getByRole('button', { name: 'Mostrar destaque ' + index }).click()
+        const slide = page.locator('.hero-slide:not([inert])')
+        await expect(slide).toHaveAttribute('aria-label', 'Destaque ' + index)
+        await page
+          .locator('.hero')
+          .screenshot({ path: captureDir + '/hero-' + width + '-' + index + '.png' })
+      }
+    }
   })
 }
 test('pesquisa, foco, busca vazia, teclas e rota', async ({ page }) => {
@@ -160,4 +171,37 @@ test('gesto horizontal em tela tátil', async ({ page, context }) => {
     })
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   await expect(page.locator('.hero-slide:not([inert]) h2')).toContainText('Astralis')
+})
+
+test('foco permanece nos controles ao trocar de slide a partir de um link', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Reproduzir carrossel' }).waitFor()
+  await page.locator('.hero-slide:not([inert]) a').first().focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('button', { name: 'Próximo destaque' })).toBeFocused()
+  await expect(page.locator('.hero-slide:not([inert]) h2')).toContainText('Astralis')
+})
+
+test('menu em paisagem permite alcançar a última opção', async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 320 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Reproduzir carrossel' }).waitFor()
+  await page.getByRole('button', { name: 'Abrir menu' }).click()
+  const menu = page.locator('#menu-mobile')
+  await expect(menu).toBeVisible()
+  expect(await menu.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(321)
+  await menu.getByText('Ferramentas').click()
+  await expect(page).toHaveURL(/ferramentas$/)
+})
+
+test('foto inválida mantém título e navegação do pôster', async ({ page }) => {
+  await page.route('**/*austin-zilker*', (route) =>
+    route.fulfill({ contentType: 'image/webp', body: 'invalid' }),
+  )
+  await page.goto('/')
+  const card = page.locator('.major').first()
+  await expect(card.locator('.fallback')).toBeVisible()
+  await expect(card.getByRole('heading')).toContainText('Austin')
+  await card.click()
+  await expect(page).toHaveURL(/majors\/austin-2025$/)
 })

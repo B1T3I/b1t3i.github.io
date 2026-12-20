@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { useEffect, useState, useRef } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { navigation } from '@/config/navigation'
 function NavLinks({ close }: { close?: () => void }) {
   const path = usePathname()
@@ -28,7 +27,6 @@ export function DesktopNavigation() {
 }
 export function MobileNavigation() {
   const [open, setOpen] = useState(false)
-  const reduce = useReducedMotion()
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!open) return
@@ -67,20 +65,11 @@ export function MobileNavigation() {
       >
         {open ? <X /> : <Menu />}
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            aria-label="Principal móvel"
-            id="menu-mobile"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: reduce ? 0 : 0.16 }}
-          >
-            <NavLinks close={() => setOpen(false)} />
-          </motion.nav>
-        )}
-      </AnimatePresence>
+      {open && (
+        <nav aria-label="Principal móvel" id="menu-mobile">
+          <NavLinks close={() => setOpen(false)} />
+        </nav>
+      )}
     </div>
   )
 }

@@ -20,3 +20,7 @@ PostgreSQL é o destino planejado, com opção de hospedagem no Supabase. A apli
 Use datas de início inclusivas e término exclusivo. Término ausente significa período aberto. Para mudança de clube, encerre o vínculo anterior e crie outro. Uma transferência do grupo inteiro preserva pessoas e gera um novo elenco. Mudanças de marca na mesma organização criam outra TeamIdentity. Os títulos são derivados das edições com Major, agrupados pela equipe do elenco vencedor. A Home local usa uma contagem editorial com corte em Austin 2025 enquanto a base é parcial.
 
 Antes de migrar, preparar validações de sobreposição temporal, ordem das datas, consistência entre jogadores e lados do confronto, e titular de conquista. As chaves e índices já estão no esquema. Essas regras adicionais ainda não foram testadas no PostgreSQL. Definir políticas de acesso, segredos, backups e revisão em ambiente descartável. Não usar o seed de prévia para popular produção.
+
+## Revisão 0.1.1
+
+O catálogo JSON documenta a procedência local antes de qualquer importação para MediaAsset e Source. A data da foto é distinta da data da edição e da data de obtenção. O recorte exibido segue em memória. Nenhuma migração ou conexão de produção foi executada.

@@ -1,7 +1,11 @@
+import media from '@/data/media.json'
 import { archive } from '@/repositories/local'
 import type { Archive } from '@/repositories/contracts'
 import type { Collection, SearchEntry } from '@/types/archive'
 import { navigation } from '@/config/navigation'
+export function photoCredits() {
+  return media
+}
 export async function homeData(db: Archive = archive) {
   const [teams, players, majors, articles, editorial] = await Promise.all([
     db.teams.list(),

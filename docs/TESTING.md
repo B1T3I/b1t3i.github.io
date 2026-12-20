@@ -20,4 +20,18 @@ Os códigos de resposta foram conferidos separadamente com o manipulador de requ
 - Inspeção visual considerou o conceito textual disponível, proporções do cabeçalho, hierarquia, recortes, espaçamento, visibilidade das legendas e contraste. Corrigidos hidratação com movimento reduzido, ESC no campo preenchido, quebra do especial Brasil e rolagem lateral em 360 px. As métricas de altura distinguem elementos que recortam de títulos com overflow visível.
 - Não houve medição Lighthouse, conferência pixel a pixel das referências originais ou aparelho físico. Os testes em Chromium emulado não substituem Safari e Android reais.
 
-No ambiente original, consulte o estado com `git --git-dir=work/repository --work-tree=. status`. Em um clone do bundle use Git normalmente.
+Na cópia extraída do ZIP, execute os comandos na [raiz do projeto](../README.md). As evidências acima são do ambiente original. O histórico foi recuperado na etapa 02. Use `git status` na raiz.
+
+## Auditoria 0.1.1 no Windows
+
+Na raiz indicada pelo README, após instalar dependências, execute no PowerShell:
+
+```powershell
+$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+$env:CS_AUDIT = 'after'
+npm.cmd run check
+```
+
+Usamos o Edge com Playwright e o Next em HTTP sem CS_STATIC_TEST. As capturas anteriores foram copiadas de outputs para `artifacts/audit/before/`. Com CS_AUDIT=after, a suíte grava diretamente em `artifacts/audit/after/` e captura também os outros três destaques em 390 e 1366 px. Sem essa variável continua gravando em outputs. Os diretórios de evidência local são ignorados pelo Git.
+
+Lighthouse 13.9.1 foi executado separadamente com o perfil móvel padrão sobre o build local em 127.0.0.1:3221, em uma instância headless de Edge iniciada pelo Playwright. Relatórios JSON e capturas ficam nas respectivas pastas. Ver [resultados e limites](AUDIT-0.1.1.md).

@@ -38,7 +38,7 @@ export function MajorCard({ item: m }: { item: Major & { champion: Team } }) {
   return (
     <Link href={'/majors/' + m.id} className="card major" style={tone(m.color)}>
       <div className="poster">
-        <Photo src={'/images/majors/' + m.art + '.webp'} sizes="(max-width: 900px) 50vw, 23vw" />
+        <Photo src={m.art} sizes="(max-width: 960px) 46vw, (min-width:1900px) 400px, 22vw" />
         <div className="poster-top">
           <Organizer name={m.organizer} />
           <Badge>{m.game}</Badge>
@@ -68,9 +68,9 @@ export function PlayerCard({ item: p }: { item: Player & { team: Team } }) {
     >
       <div className="portrait">
         <Photo
-          src={'/images/players/' + p.id + '.webp'}
+          src={p.image}
           alt={'Retrato de ' + p.nick}
-          sizes="(max-width:640px) 48vw,(max-width:1200px) 30vw,16vw"
+          sizes="(max-width:700px) 45vw,(max-width:1200px) 30vw,16vw"
         />
         <span className="period">
           {p.team.code} · {p.period}

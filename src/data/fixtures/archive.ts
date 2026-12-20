@@ -90,6 +90,7 @@ export const players: Player[] = [
   {
     id: 'fallen',
     nick: 'FalleN',
+    image: '/images/players/fallen.webp',
     name: 'Gabriel Toledo',
     country: 'Brasil',
     role: 'IGL',
@@ -100,6 +101,7 @@ export const players: Player[] = [
   {
     id: 'coldzera',
     nick: 'coldzera',
+    image: '/images/players/coldzera.webp',
     name: 'Marcelo David',
     country: 'Brasil',
     role: 'Rifler',
@@ -110,6 +112,7 @@ export const players: Player[] = [
   {
     id: 's1mple',
     nick: 's1mple',
+    image: '/images/players/s1mple.webp',
     name: 'Oleksandr Kostyliev',
     country: 'Ucrânia',
     role: 'AWP',
@@ -120,6 +123,7 @@ export const players: Player[] = [
   {
     id: 'zywoo',
     nick: 'ZywOo',
+    image: '/images/players/zywoo-vitality-2023.webp',
     name: 'Mathieu Herbaut',
     country: 'França',
     role: 'AWP',
@@ -130,6 +134,7 @@ export const players: Player[] = [
   {
     id: 'niko',
     nick: 'NiKo',
+    image: '/images/players/niko.webp',
     name: 'Nikola Kovač',
     country: 'Bósnia e Herzegovina',
     role: 'Rifler',
@@ -140,6 +145,7 @@ export const players: Player[] = [
   {
     id: 'device',
     nick: 'device',
+    image: '/images/players/device.webp',
     name: 'Nicolai Reedtz',
     country: 'Dinamarca',
     role: 'AWP',
@@ -156,7 +162,7 @@ export const majors: Major[] = [
     organizer: 'BLAST.tv',
     game: 'CS2',
     championId: 'vitality',
-    art: 'austin',
+    art: '/images/cities/austin-zilker.webp',
     color: '#ff953b',
   },
   {
@@ -166,7 +172,7 @@ export const majors: Major[] = [
     organizer: 'Perfect World',
     game: 'CS2',
     championId: 'spirit',
-    art: 'shanghai',
+    art: '/images/cities/shanghai-pudong.webp',
     color: '#ff4a49',
   },
   {
@@ -176,7 +182,7 @@ export const majors: Major[] = [
     organizer: 'PGL',
     game: 'CS2',
     championId: 'navi',
-    art: 'copenhagen',
+    art: '/images/cities/copenhagen-nyhavn.webp',
     color: '#72cef9',
   },
   {
@@ -186,7 +192,7 @@ export const majors: Major[] = [
     organizer: 'BLAST.tv',
     game: 'CS:GO',
     championId: 'vitality',
-    art: 'paris',
+    art: '/images/cities/paris-pompidou.webp',
     color: '#f99ddd',
   },
 ]
@@ -207,7 +213,7 @@ export const articles: Article[] = [
     year: 2016,
     image: '/images/players/s1mple.webp',
     summary:
-      'Na semifinal de Colônia, s1mple saltou da plataforma do B e venceu sozinho o round contra dois jogadores da Fnatic.',
+      'Pela Liquid na semifinal de Colônia, s1mple saltou da plataforma do B e venceu sozinho o round contra dois jogadores da Fnatic.',
   },
   {
     id: 'brasil-2016',

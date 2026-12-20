@@ -45,7 +45,7 @@ export default async function Home() {
             ))}
           </div>
           <p className="caption">
-            Equipe e ano indicam a fase em destaque. Os retratos podem ser de outras temporadas.
+            Equipe e ano indicam a fase em destaque. Alguns retratos são de outras temporadas.
           </p>
         </section>
         <section className="section">
@@ -69,6 +69,9 @@ export default async function Home() {
               <ArticleCard key={a.id} item={a} />
             ))}
           </div>
+          <p className="caption">
+            As fotos ilustram os protagonistas. As jogadas de 2016 aconteceram no CS:GO.
+          </p>
         </section>
         <section className="section">
           <SectionHeader title="Ferramentas" />

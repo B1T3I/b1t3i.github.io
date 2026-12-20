@@ -6,3 +6,7 @@
 4. **Persistência.** Adaptador PostgreSQL com Supabase, migrações revisadas, testes de contrato e política de acesso. Reconciliar as contagens com o acervo completo.
 5. **Interatividade.** Começar pela calculadora de eDPI e pelo quiz. Comparadores, Dream Team e simulação dependem da cobertura estatística.
 6. **Preparação pública.** Licenças, acessibilidade, medição de desempenho, domínio e aprovação editorial.
+
+## Após a auditoria 0.1.1
+
+Começar pela edição de Austin em ambiente local. Antes de ampliar as fichas, conferir o dossiê da final, o período do elenco e as permissões de logos e fotografias. Para publicação continuam pendentes a substituição do material herdado sem autorização, testes em aparelhos físicos e revisão do domínio. Consultar [auditoria](AUDIT-0.1.1.md).

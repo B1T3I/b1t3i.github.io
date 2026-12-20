@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { matches } from '@/validations/search'
 import { archive } from '@/repositories/local'
-import { homeData, searchIndex, collectionEntries } from '@/services/archive'
+import { photoCredits, homeData, searchIndex, collectionEntries } from '@/services/archive'
 import { existsSync } from 'node:fs'
 test('normaliza acentos e rejeita consultas longas', () => {
   expect(matches('Nikola Kovač', '  koVac  ')).toBe(true)
@@ -39,10 +39,7 @@ test('slugs únicos e destaques navegáveis', async () => {
 test('todas as imagens internas estão presentes', async () => {
   const { slides, categories, players, articles, majors } = await homeData()
   const images = [...slides, ...categories, ...articles].map((a) => a.image)
-  images.push(
-    ...players.map((p) => '/images/players/' + p.id + '.webp'),
-    ...majors.map((m) => '/images/majors/' + m.art + '.webp'),
-  )
+  images.push(...players.map((p) => p.image), ...majors.map((m) => m.art))
   for (const team of await archive.teams.list())
     if (team.logo) images.push('/logos/teams/' + team.logo + '.webp')
   for (const src of images) expect(existsSync('public' + src), src).toBe(true)
@@ -51,5 +48,23 @@ test('cada evento corresponde a um artigo e a uma fonte', async () => {
   for (const event of await archive.events.list()) {
     expect((await archive.articles.find(event.articleId))?.year).toEqual(event.year)
     expect(new URL(event.source).protocol).toBe('https:')
+  }
+})
+
+test('as fotografias licenciadas têm crédito, termos e uso na Home', async () => {
+  const data = await homeData()
+  const paths = [
+    ...data.categories.map((c) => c.image),
+    ...data.majors.map((m) => m.art),
+    ...data.players.map((p) => p.image),
+    ...data.slides.map((s) => s.image),
+  ]
+  const credits = photoCredits()
+  expect(new Set(credits.map((c) => c.id)).size).toBe(credits.length)
+  for (const c of credits) {
+    expect(paths).toContain(c.path)
+    expect(c.author).toBeTruthy()
+    expect(new URL(c.terms).hostname).toBe('creativecommons.org')
+    expect(new URL(c.page).hostname).toBe('commons.wikimedia.org')
   }
 })

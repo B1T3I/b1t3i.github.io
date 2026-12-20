@@ -21,3 +21,5 @@ Thumbs.db
 /outputs/
 *.local
 *.tmp
+
+/artifacts/audit/

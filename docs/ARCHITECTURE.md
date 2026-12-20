@@ -15,3 +15,7 @@ O índice da busca contém apenas categoria, rótulo, detalhe e destino. O cabe�
 - `Article.videoId` reserva o identificador de um vídeo. Uma futura reprodução exigirá interação. Não há iframes na Home.
 - As pastas de funcionalidades, filtros, administração e integrações estão reservadas. Nenhuma rota administrativa ou de API é exposta nesta entrega.
 - Recursos pesados de comparação, edição, gráficos e autenticação serão incluídos conforme as funcionalidades correspondentes.
+
+## Mídia em 0.1.1
+
+Os contratos Player.image e Major.art contêm caminhos relativos à origem do site. Os cards recebem esses caminhos pelo serviço de acervo. A função `photoCredits()` expõe o catálogo local para o Server Component de Sobre. Nenhuma requisição ao Commons ocorre na renderização. Um teste cruza os créditos com os caminhos de uso. O componente de imagem associa a falha ao caminho afetado e prioriza apenas a primeira foto do carrossel.

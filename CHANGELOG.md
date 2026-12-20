@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 0.1.1 — 20 de dezembro de 2026
+
+- Dez fotografias com licença e créditos, incluindo as quatro cidades, dois registros de Katowice, dois de Copenhague e dois de Paris.
+- Priorização da foto inicial, navegação móvel em paisagem, foco do carrossel e fallback dos cards. Removida a dependência Motion.
+- Novos testes de mídia, foco, menu e falha de imagem. Ver [auditoria](docs/AUDIT-0.1.1.md).
+
+- Adicionados links para tarefas e roadmap na raiz. Corrigidos os caminhos do README e as orientações sobre o Git na cópia extraída.
+
 ## 0.1.0 — 20 de dezembro de 2026
 
 - Fundação em Next.js App Router, React, TypeScript estrito e Tailwind CSS.

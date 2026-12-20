@@ -16,6 +16,7 @@ export type Player = Entity & {
   teamId: string
   period: string
   focus: string
+  image: string
 }
 export type Major = Entity & {
   city: string

@@ -7,3 +7,6 @@
 5. Nunca exponha credenciais no cliente, commit ou log. Não publique, não crie remotos e não execute migrações destrutivas sem autorização específica.
 6. Atualize a documentação, tarefas e changelog. Execute testes relevantes e registre evidências e limitações. Não marque conclusões sem comprovação.
 7. Compare a interface em telas pequenas e grandes. Verifique foco, movimento reduzido, erros no console e alterações de layout. Mantenha o acervo utilizável sem Supabase enquanto a transição não estiver concluída.
+
+8. Trabalhe na raiz `C:\Users\migue\Desktop\faculdade\Projetos\Projeto 2 Rank teams`. Use o Git dessa pasta. As tarefas e o roadmap são mantidos em `docs/`.
+9. Registre novas fotos em `src/data/media.json`, confira os créditos em `/sobre#fontes` e separe as evidências locais de auditoria em `artifacts/audit/`.
