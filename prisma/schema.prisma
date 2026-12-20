@@ -8,245 +8,535 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-enum Game {
-  CS16
-  CSGO
-  CS2
+enum Publication {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
 }
 
-enum Role {
-  AWP
-  RIFLER
-  IGL
-  SUPPORT
-  ENTRY
-  LURKER
-  COACH
+enum AccessRole {
+  READER
+  EDITOR
+  ADMIN
+}
+
+enum Side {
+  A
+  B
+}
+
+enum MatchStatus {
+  SCHEDULED
+  LIVE
+  FINISHED
+  CANCELLED
+}
+
+model GameVersion {
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  name     String              @unique
+  rosters  Roster[]
+  editions TournamentEdition[]
+  maps     GameMap[]
+  evidence Source[]            @relation("GameVersionEvidence")
 }
 
 model Player {
-  id           String         @id @default(cuid())
-  slug         String         @unique
-  nickname     String
-  fullName     String
-  country      String         @db.Char(2)
-  aliases      String[]
-  memberships  RosterMember[]
-  achievements Achievement[]
-  portraits    MediaAsset[]
-  sources      Source[]
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  nick                   String
+  name                   String?
+  fullName               String?
+  country                String?
+  secondCountry          String?
+  born                   DateTime?         @db.Date
+  status                 String?
+  bio                    String?
+  externalId             String?           @unique
+  verifiedAt             DateTime?         @db.Date
+  portraitId             String?
+  portrait               MediaAsset?       @relation(fields: [portraitId], onDelete: Restrict, references: [id])
+  role                   String?
+  period                 String?
+  focus                  String?
+  teamId                 String?
+  team                   Organization?     @relation(fields: [teamId], onDelete: Restrict, references: [id])
+  profileUrl             String?
+  profile                Source?           @relation(fields: [profileUrl], onDelete: Restrict, references: [url])
+  position               Int?              @unique
+  members                RosterMember[]
+  entries                Registration[]
+  awards                 Achievement[]
+  features               FeaturedContent[]
+  evidence               Source[]          @relation("PlayerEvidence")
+  relatedArticle         Article[]
+  relatedHistoricalEvent HistoricalEvent[]
+
+  @@index([country])
 }
 
-model Team {
-  id         String         @id @default(cuid())
-  slug       String         @unique
-  origin     String         @db.Char(2)
-  identities TeamIdentity[]
-  rosters    Roster[]
-  sources    Source[]
+model Organization {
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  name                   String                  @unique
+  country                String?
+  founded                DateTime?               @db.Date
+  closed                 DateTime?               @db.Date
+  status                 String?
+  history                String?
+  externalId             String?                 @unique
+  code                   String?
+  shortName              String?
+  color                  String?
+  era                    String?
+  logo                   String?
+  position               Int?                    @unique
+  profiles               Player[]
+  identities             OrganizationIdentity[]
+  rosters                Roster[]
+  participants           TournamentParticipant[]
+  awards                 Achievement[]
+  features               FeaturedContent[]
+  evidence               Source[]                @relation("OrganizationEvidence")
+  relatedArticle         Article[]
+  relatedHistoricalEvent HistoricalEvent[]
 }
 
-model TeamIdentity {
-  id      String      @id @default(cuid())
-  teamId  String
-  team    Team        @relation(fields: [teamId], references: [id])
-  name    String
-  logoId  String?
-  logo    MediaAsset? @relation(fields: [logoId], references: [id])
-  color   String?
-  from    DateTime    @db.Date
-  until   DateTime?   @db.Date
-  sources Source[]
+model OrganizationIdentity {
+  id           String       @id
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  start        DateTime?    @db.Date
+  end          DateTime?    @db.Date
+  orgId        String
+  organization Organization @relation(fields: [orgId], onDelete: Restrict, references: [id])
+  name         String
+  logoId       String?
+  logo         MediaAsset?  @relation(fields: [logoId], onDelete: Restrict, references: [id])
+  colors       String[]
+  observed     DateTime?    @db.Date
+  evidence     Source[]     @relation("OrganizationIdentityEvidence")
 
-  @@unique([teamId, from])
+  @@unique([orgId, start])
+  @@unique([id, orgId])
 }
 
 model Roster {
-  id           String              @id @default(cuid())
-  teamId       String
-  team         Team                @relation(fields: [teamId], references: [id])
-  game         Game
-  from         DateTime            @db.Date
-  until        DateTime?           @db.Date
+  id           String                  @id
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+  start        DateTime?               @db.Date
+  end          DateTime?               @db.Date
+  orgId        String
+  organization Organization            @relation(fields: [orgId], onDelete: Restrict, references: [id])
+  gameId       String
+  game         GameVersion             @relation(fields: [gameId], onDelete: Restrict, references: [id])
+  core         String?
+  name         String
+  observed     DateTime?               @db.Date
   members      RosterMember[]
-  wins         TournamentEdition[]
-  matchesA     Match[]             @relation("SideA")
-  matchesB     Match[]             @relation("SideB")
-  achievements Achievement[]
-  sources      Source[]
+  participants TournamentParticipant[]
+  evidence     Source[]                @relation("RosterEvidence")
 
-  @@index([teamId, game, from])
+  @@unique([id, orgId, gameId])
+  @@index([orgId, start])
+  @@index([core])
 }
 
 model RosterMember {
-  id       String       @id @default(cuid())
-  rosterId String
-  roster   Roster       @relation(fields: [rosterId], references: [id])
-  playerId String
-  player   Player       @relation(fields: [playerId], references: [id])
-  roles    Role[]
-  from     DateTime     @db.Date
-  until    DateTime?    @db.Date
-  stats    PlayerStat[]
-  sources  Source[]
+  id        String    @id
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  start     DateTime? @db.Date
+  end       DateTime? @db.Date
+  playerId  String
+  player    Player    @relation(fields: [playerId], onDelete: Restrict, references: [id])
+  rosterId  String
+  roster    Roster    @relation(fields: [rosterId], onDelete: Restrict, references: [id])
+  role      String?
+  status    String
+  captain   Boolean?
+  position  String?
+  evidence  Source[]  @relation("RosterMemberEvidence")
 
-  @@unique([playerId, rosterId, from])
-  @@index([rosterId])
+  @@unique([rosterId, playerId])
+  @@index([playerId, start])
 }
 
-model Tournament {
-  id       String              @id @default(cuid())
-  slug     String              @unique
-  name     String
+model TournamentSeries {
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  name     String              @unique
   editions TournamentEdition[]
+  evidence Source[]            @relation("TournamentSeriesEvidence")
 }
 
 model TournamentEdition {
-  id           String            @id @default(cuid())
-  slug         String            @unique
-  tournamentId String
-  tournament   Tournament        @relation(fields: [tournamentId], references: [id])
-  game         Game
-  organizer    String
-  city         String?
-  country      String?           @db.Char(2)
-  start        DateTime          @db.Date
-  end          DateTime          @db.Date
-  winnerId     String?
-  winner       Roster?           @relation(fields: [winnerId], references: [id])
-  major        Major?
-  matches      Match[]
-  achievements Achievement[]
-  sources      Source[]
-  events       HistoricalEvent[]
-  media        MediaAsset[]
+  eventLogo              String?
+  id                     String                  @id
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  start                  DateTime?               @db.Date
+  end                    DateTime?               @db.Date
+  name                   String                  @unique
+  seriesId               String
+  series                 TournamentSeries        @relation(fields: [seriesId], onDelete: Restrict, references: [id])
+  organizer              String
+  city                   String?
+  country                String?
+  venue                  String?
+  gameId                 String
+  game                   GameVersion             @relation(fields: [gameId], onDelete: Restrict, references: [id])
+  prize                  Decimal?                @db.Decimal(16, 2)
+  currency               String?
+  format                 String?
+  teamCount              Int?
+  tier                   String?
+  major                  Boolean                 @default(false)
+  artId                  String?
+  art                    MediaAsset?             @relation(fields: [artId], onDelete: Restrict, references: [id])
+  color                  String?
+  milestone              String?
+  summary                String?
+  resultUrl              String?
+  resultSource           Source?                 @relation(fields: [resultUrl], onDelete: Restrict, references: [url])
+  position               Int?                    @unique
+  participants           TournamentParticipant[]
+  matches                Match[]
+  awards                 Achievement[]
+  features               FeaturedContent[]
+  evidence               Source[]                @relation("TournamentEditionEvidence")
+  relatedArticle         Article[]
+  relatedHistoricalEvent HistoricalEvent[]
 
-  @@index([tournamentId, start])
+  @@unique([id, gameId])
+  @@index([major, start])
+  @@index([seriesId])
 }
 
-model Major {
-  editionId String            @id
-  edition   TournamentEdition @relation(fields: [editionId], references: [id])
-  sequence  Int               @unique
+model TournamentParticipant {
+  representation String?
+  badge          String?
+  id             String   @id
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  editionId    String
+  gameId       String
+  edition      TournamentEdition @relation(fields: [editionId, gameId], onDelete: Restrict, references: [id, gameId])
+  orgId        String
+  organization Organization      @relation(fields: [orgId], onDelete: Restrict, references: [id])
+  rosterId     String?
+  roster       Roster?           @relation(fields: [rosterId, orgId, gameId], onDelete: Restrict, references: [id, orgId, gameId])
+  place        Int?
+  prize        Decimal?          @db.Decimal(16, 2)
+  entries      Registration[]
+  asA          Match[]           @relation("A")
+  asB          Match[]           @relation("B")
+  evidence     Source[]          @relation("TournamentParticipantEvidence")
+
+  @@unique([editionId, orgId])
+  @@unique([id, editionId])
+  @@index([orgId, place])
+}
+
+model Registration {
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  participantId String
+  editionId     String
+  participant   TournamentParticipant @relation(fields: [participantId, editionId], onDelete: Restrict, references: [id, editionId])
+  playerId      String
+  player        Player                @relation(fields: [playerId], onDelete: Restrict, references: [id])
+  role          String?
+  position      String?
+  stats         PlayerStat[]
+  evidence      Source[]              @relation("RegistrationEvidence")
+
+  @@unique([participantId, playerId])
+  @@unique([id, editionId])
+  @@index([playerId])
 }
 
 model Match {
-  id          String            @id @default(cuid())
-  editionId   String
-  edition     TournamentEdition @relation(fields: [editionId], references: [id])
-  scheduledAt DateTime          @db.Timestamptz(3)
-  stage       String
-  bestOf      Int
-  rosterAId   String
-  rosterBId   String
-  rosterA     Roster            @relation("SideA", fields: [rosterAId], references: [id])
-  rosterB     Roster            @relation("SideB", fields: [rosterBId], references: [id])
-  maps        MatchMap[]
-  events      HistoricalEvent[]
-  sources     Source[]
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  @@index([editionId, scheduledAt])
+  editionId              String
+  gameId                 String
+  edition                TournamentEdition     @relation(fields: [editionId, gameId], onDelete: Restrict, references: [id, gameId])
+  stage                  String
+  date                   DateTime?             @db.Date
+  aId                    String
+  bId                    String
+  a                      TournamentParticipant @relation("A", fields: [aId, editionId], onDelete: Restrict, references: [id, editionId])
+  b                      TournamentParticipant @relation("B", fields: [bId, editionId], onDelete: Restrict, references: [id, editionId])
+  bestOf                 Int
+  scoreA                 Int?
+  scoreB                 Int?
+  winner                 Side?
+  status                 MatchStatus
+  maps                   MatchMap[]
+  stats                  PlayerStat[]
+  evidence               Source[]              @relation("MatchEvidence")
+  relatedArticle         Article[]
+  relatedHistoricalEvent HistoricalEvent[]
+
+  @@unique([id, gameId])
+  @@unique([id, editionId])
+  @@index([editionId, date])
+}
+
+model GameMap {
+  id        String      @id
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  start     DateTime?   @db.Date
+  end       DateTime?   @db.Date
+  name      String
+  gameId    String
+  game      GameVersion @relation(fields: [gameId], onDelete: Restrict, references: [id])
+  imageId   String?
+  image     MediaAsset? @relation(fields: [imageId], onDelete: Restrict, references: [id])
+  history   String?
+  maps      MatchMap[]
+  evidence  Source[]    @relation("GameMapEvidence")
+
+  @@unique([id, gameId])
+  @@unique([name, gameId, start])
 }
 
 model MatchMap {
-  id       String       @id @default(cuid())
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
   matchId  String
-  match    Match        @relation(fields: [matchId], references: [id])
-  position Int
-  name     String
+  gameId   String
+  match    Match        @relation(fields: [matchId, gameId], onDelete: Restrict, references: [id, gameId])
+  mapId    String
+  map      GameMap      @relation(fields: [mapId, gameId], onDelete: Restrict, references: [id, gameId])
+  order    Int
   scoreA   Int?
   scoreB   Int?
+  overtime Boolean?
+  winner   Side?
   stats    PlayerStat[]
+  evidence Source[]     @relation("MatchMapEvidence")
 
-  @@unique([matchId, position])
+  @@unique([matchId, order])
+  @@unique([id, matchId])
 }
 
 model PlayerStat {
-  mapId         String
-  map           MatchMap     @relation(fields: [mapId], references: [id])
-  memberId      String
-  member        RosterMember @relation(fields: [memberId], references: [id])
-  kills         Int
-  deaths        Int
-  assists       Int
-  rating        Decimal?     @db.Decimal(5, 2)
-  ratingVersion String?
-  sources       Source[]
-  id            String       @id @default(cuid())
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  @@unique([mapId, memberId])
+  registrationId String
+  editionId      String
+  registration   Registration @relation(fields: [registrationId, editionId], onDelete: Restrict, references: [id, editionId])
+  matchId        String?
+  match          Match?       @relation(fields: [matchId, editionId], onDelete: Restrict, references: [id, editionId])
+  matchMapId     String?
+  map            MatchMap?    @relation(fields: [matchMapId, matchId], onDelete: Restrict, references: [id, matchId])
+  kills          Int?
+  deaths         Int?
+  assists        Int?
+  adr            Float?
+  kast           Float?
+  rating         Float?
+  ratingVersion  String?
+  headshot       Float?
+  openingKills   Int?
+  openingDeaths  Int?
+  sourceUrl      String
+  source         Source       @relation(fields: [sourceUrl], onDelete: Restrict, references: [url])
+
+  @@index([editionId, matchId])
 }
 
 model Achievement {
-  id        String             @id @default(cuid())
-  title     String
-  date      DateTime           @db.Date
-  playerId  String?
-  player    Player?            @relation(fields: [playerId], references: [id])
-  rosterId  String?
-  roster    Roster?            @relation(fields: [rosterId], references: [id])
-  editionId String?
-  edition   TournamentEdition? @relation(fields: [editionId], references: [id])
-  sources   Source[]
-}
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-model Article {
-  id          String            @id @default(cuid())
-  slug        String            @unique
-  title       String
-  summary     String
-  body        Json?
-  publishedAt DateTime?         @db.Timestamptz(3)
-  events      HistoricalEvent[]
-  media       MediaAsset[]
-  sources     Source[]
+  type         String
+  name         String
+  description  String?
+  date         DateTime?          @db.Date
+  playerId     String?
+  player       Player?            @relation(fields: [playerId], onDelete: Restrict, references: [id])
+  orgId        String?
+  organization Organization?      @relation(fields: [orgId], onDelete: Restrict, references: [id])
+  editionId    String?
+  edition      TournamentEdition? @relation(fields: [editionId], onDelete: Restrict, references: [id])
+  evidence     Source[]           @relation("AchievementEvidence")
+
+  @@index([playerId, type])
 }
 
 model HistoricalEvent {
-  id        String             @id @default(cuid())
-  title     String
-  date      DateTime           @db.Date
-  editionId String?
-  edition   TournamentEdition? @relation(fields: [editionId], references: [id])
-  matchId   String?
-  match     Match?             @relation(fields: [matchId], references: [id])
-  articles  Article[]
-  media     MediaAsset[]
-  sources   Source[]
+  id                       String              @id
+  createdAt                DateTime            @default(now())
+  updatedAt                DateTime            @updatedAt
+  start                    DateTime?           @db.Date
+  end                      DateTime?           @db.Date
+  title                    String
+  category                 String
+  description              String
+  articleId                String?
+  article                  Article?            @relation(fields: [articleId], onDelete: Restrict, references: [id])
+  imageId                  String?
+  image                    MediaAsset?         @relation(fields: [imageId], onDelete: Restrict, references: [id])
+  video                    String?
+  sourceUrl                String
+  primarySource            Source              @relation(fields: [sourceUrl], onDelete: Restrict, references: [url])
+  features                 FeaturedContent[]
+  relatedPlayer            Player[]
+  relatedOrganization      Organization[]
+  relatedTournamentEdition TournamentEdition[]
+  relatedMatch             Match[]
+  evidence                 Source[]            @relation("HistoricalEventEvidence")
+}
 
-  @@index([date])
+model Article {
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  title                    String
+  summary                  String
+  content                  String?
+  category                 String
+  author                   String?
+  status                   Publication         @default(DRAFT)
+  publishedAt              DateTime?
+  imageId                  String?
+  image                    MediaAsset?         @relation(fields: [imageId], onDelete: Restrict, references: [id])
+  when                     String
+  year                     Int
+  event                    String
+  videoId                  String?
+  position                 Int?                @unique
+  events                   HistoricalEvent[]
+  features                 FeaturedContent[]
+  relatedPlayer            Player[]
+  relatedOrganization      Organization[]
+  relatedTournamentEdition TournamentEdition[]
+  relatedMatch             Match[]
+  evidence                 Source[]            @relation("ArticleEvidence")
+
+  @@index([status, publishedAt])
 }
 
 model MediaAsset {
-  id             String              @id @default(cuid())
-  path           String              @unique
-  alt            String
-  author         String?
-  usageTerms     String
-  approvedAt     DateTime?
-  portraits      Player[]
-  teamIdentities TeamIdentity[]
-  articles       Article[]
-  events         HistoricalEvent[]
-  editions       TournamentEdition[]
-  sources        Source[]
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  type       String
+  path       String                 @unique
+  title      String
+  alt        String?
+  author     String?
+  period     String?
+  width      Int?
+  height     Int?
+  status     String
+  credit     Json?
+  position   Int?                   @unique
+  portraits  Player[]
+  identities OrganizationIdentity[]
+  editions   TournamentEdition[]
+  maps       GameMap[]
+  events     HistoricalEvent[]
+  articles   Article[]
+  features   FeaturedContent[]
+  evidence   Source[]               @relation("MediaAssetEvidence")
 }
 
 model Source {
-  id           String              @id @default(cuid())
-  url          String              @unique
-  title        String
-  consultedAt  DateTime            @default(now())
-  players      Player[]
-  teams        Team[]
-  identities   TeamIdentity[]
-  rosters      Roster[]
-  memberships  RosterMember[]
-  editions     TournamentEdition[]
-  matches      Match[]
-  stats        PlayerStat[]
-  achievements Achievement[]
-  articles     Article[]
-  events       HistoricalEvent[]
-  assets       MediaAsset[]
+  id        String   @id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  url                      String                  @unique
+  name                     String
+  organization             String?
+  type                     String
+  consulted                DateTime?               @db.Date
+  notes                    String?
+  status                   String
+  position                 Int?                    @unique
+  profiles                 Player[]
+  results                  TournamentEdition[]
+  stats                    PlayerStat[]
+  events                   HistoricalEvent[]
+  forGameVersion           GameVersion[]           @relation("GameVersionEvidence")
+  forPlayer                Player[]                @relation("PlayerEvidence")
+  forOrganization          Organization[]          @relation("OrganizationEvidence")
+  forOrganizationIdentity  OrganizationIdentity[]  @relation("OrganizationIdentityEvidence")
+  forRoster                Roster[]                @relation("RosterEvidence")
+  forRosterMember          RosterMember[]          @relation("RosterMemberEvidence")
+  forTournamentSeries      TournamentSeries[]      @relation("TournamentSeriesEvidence")
+  forTournamentEdition     TournamentEdition[]     @relation("TournamentEditionEvidence")
+  forTournamentParticipant TournamentParticipant[] @relation("TournamentParticipantEvidence")
+  forRegistration          Registration[]          @relation("RegistrationEvidence")
+  forMatch                 Match[]                 @relation("MatchEvidence")
+  forGameMap               GameMap[]               @relation("GameMapEvidence")
+  forMatchMap              MatchMap[]              @relation("MatchMapEvidence")
+  forAchievement           Achievement[]           @relation("AchievementEvidence")
+  forHistoricalEvent       HistoricalEvent[]       @relation("HistoricalEventEvidence")
+  forArticle               Article[]               @relation("ArticleEvidence")
+  forMediaAsset            MediaAsset[]            @relation("MediaAssetEvidence")
+}
+
+model FeaturedContent {
+  id           String             @id
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  start        DateTime?
+  end          DateTime?
+  kind         String
+  position     Int
+  active       Boolean            @default(true)
+  title        String?
+  description  String?
+  payload      Json?
+  imageId      String?
+  image        MediaAsset?        @relation(fields: [imageId], onDelete: Restrict, references: [id])
+  playerId     String?
+  player       Player?            @relation(fields: [playerId], onDelete: Restrict, references: [id])
+  orgId        String?
+  organization Organization?      @relation(fields: [orgId], onDelete: Restrict, references: [id])
+  editionId    String?
+  edition      TournamentEdition? @relation(fields: [editionId], onDelete: Restrict, references: [id])
+  eventId      String?
+  event        HistoricalEvent?   @relation(fields: [eventId], onDelete: Restrict, references: [id])
+  articleId    String?
+  article      Article?           @relation(fields: [articleId], onDelete: Restrict, references: [id])
+
+  @@unique([kind, position])
+}
+
+model Profile {
+  id        String   @id @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  role    AccessRole @default(READER)
+  enabled Boolean    @default(false)
 }

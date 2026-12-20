@@ -10,7 +10,9 @@ import {
 } from '@/components/cards/archive-cards'
 import { Container } from '@/components/ui/primitives'
 import { homeData } from '@/services/archive'
+import { connection } from 'next/server'
 export default async function Home() {
+  if (process.env.CS_DATA_SOURCE === 'database') await connection()
   const data = await homeData()
   return (
     <>
@@ -62,7 +64,7 @@ export default async function Home() {
           </p>
         </section>
       </Container>
-      <BrazilFeature />
+      {data.brazil && <BrazilFeature data={data.brazil} />}
       <Container>
         <section className="section">
           <SectionHeader title="Momentos inesquecíveis" href="/artigos" link="Todos os artigos" />

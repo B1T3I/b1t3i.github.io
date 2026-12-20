@@ -18,11 +18,34 @@ export type TeamRepository = Repository<Team>
 export type ArticleRepository = Repository<Article>
 export type MajorRepository = Repository<Major>
 export type HistoricalEventRepository = Repository<HistoricalEvent>
+export type Brazil = {
+  image: string
+  alt: string
+  label: string
+  title: string
+  subtitle: string
+  accent: string
+  description: string
+  href: string
+  cta: string
+}
+export type Picks = { players: string[]; teams: string[]; articles: string[]; majors: string[] }
 export interface Archive {
   players: PlayerRepository
   teams: TeamRepository
   articles: ArticleRepository
   majors: MajorRepository
   events: HistoricalEventRepository
-  editorial(): Promise<{ slides: Slide[]; categories: Category[]; tools: Tool[] }>
+  credits(): Promise<{
+    references: typeof import('@/data/sources.json')
+    media: typeof import('@/data/media.json')
+  }>
+  editorial(): Promise<{
+    slides: Slide[]
+    categories: Category[]
+    tools: Tool[]
+    brazil: Brazil | null
+    paragraphs: string[]
+    picks?: Picks
+  }>
 }

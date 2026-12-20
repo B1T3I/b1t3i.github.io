@@ -1,15 +1,25 @@
-export { default as brazilStory } from '@/data/brazil.json'
-import references from '@/data/sources.json'
-import media from '@/data/media.json'
-import { archive } from '@/repositories/local'
+import { gallery } from './majors'
+import { cache } from 'react'
 import type { Archive } from '@/repositories/contracts'
 import type { Collection, SearchEntry } from '@/types/archive'
 import { navigation } from '@/config/navigation'
+const selected = cache(async (): Promise<Archive> => {
+  const mode = process.env.CS_DATA_SOURCE ?? 'local'
+  if (mode === 'local') return (await import('@/repositories/local')).archive
+  if (mode !== 'database') throw Error('Origem de dados inválida')
+  return (await import('@/repositories/postgres')).databaseArchive()
+})
+export async function brazilStory() {
+  return (await (await selected()).editorial()).paragraphs
+}
+const credits = cache(async () => (await selected()).credits())
 export async function creditSources() {
-  const [players, records, articles] = await Promise.all([
+  const archive = await selected()
+  const [players, records, articles, { references }] = await Promise.all([
     archive.players.list(),
     archive.events.list(),
     archive.articles.list(),
+    credits(),
   ])
   const events = records.map((e) => ({
     ...e,
@@ -17,10 +27,11 @@ export async function creditSources() {
   }))
   return { players, events, references }
 }
-export function photoCredits() {
-  return media
+export async function photoCredits() {
+  return (await credits()).media
 }
-export async function homeData(db: Archive = archive) {
+export async function homeData(source?: Archive) {
+  const db = source ?? (await selected())
   const [teams, players, majors, articles, editorial] = await Promise.all([
     db.teams.list(),
     db.players.list(),
@@ -34,19 +45,35 @@ export async function homeData(db: Archive = archive) {
     if (!result) throw new Error('Equipe ausente: ' + id)
     return result
   }
+  function pick<T extends { id: string }>(all: readonly T[], ids?: string[]) {
+    if (!ids) return all
+    const index = new Map(all.map((x) => [x.id, x]))
+    return ids.flatMap((id) => index.get(id) ?? [])
+  }
+  const picks = editorial.picks
   return {
-    ...editorial,
-    teams: teams.filter((t) => t.era).sort((a, b) => (a.era ?? '').localeCompare(b.era ?? '')),
-    players: players.map((p) => ({ ...p, team: team(p.teamId) })),
-    majors: majors.filter((m) => m.milestone).map((m) => ({ ...m, champion: team(m.championId) })),
-    articles: articles.filter((a) => a.category !== 'Especial'),
+    slides: editorial.slides,
+    categories: editorial.categories,
+    tools: editorial.tools,
+    brazil: editorial.brazil,
+    teams: picks
+      ? pick(teams, picks.teams)
+      : teams.filter((t) => t.era).sort((a, b) => (a.era ?? '').localeCompare(b.era ?? '')),
+    players: pick(players, picks?.players).map((p) => ({ ...p, team: team(p.teamId) })),
+    majors: pick(majors, picks?.majors)
+      .filter((m) => picks || m.milestone)
+      .map((m) => ({ ...m, champion: team(m.championId) })),
+    articles: picks
+      ? pick(articles, picks.articles)
+      : articles.filter((a) => a.category !== 'Especial'),
   }
 }
-export async function searchIndex(db: Archive = archive): Promise<SearchEntry[]> {
+export async function searchIndex(source?: Archive): Promise<SearchEntry[]> {
+  const db = source ?? (await selected())
   const [teams, players, majors, articles] = await Promise.all([
     db.teams.list(),
     db.players.list(),
-    db.majors.list(),
+    gallery(),
     db.articles.list(),
   ])
   return [
@@ -87,14 +114,16 @@ export async function collectionEntries(collection: Collection) {
     .map((x) => ({ ...x, slug: x.href.split('/')[2] }))
 }
 export async function getStory(slug: string) {
+  const archive = await selected()
   const [article, events] = await Promise.all([archive.articles.find(slug), archive.events.list()])
   return { article, event: events.find((e) => e.articleId === slug) }
 }
 export async function getTools() {
-  return (await archive.editorial()).tools
+  return (await (await selected()).editorial()).tools
 }
 
 export async function editorialNote(collection: Collection, slug: string) {
+  const archive = await selected()
   if (collection === 'jogadores') {
     const p = await archive.players.find(slug)
     if (p)

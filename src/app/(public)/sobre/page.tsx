@@ -1,3 +1,4 @@
+import { galleryCredits } from '@/services/majors'
 import { creditSources, photoCredits } from '@/services/archive'
 import { temporary } from '@/lib/seo/site'
 import { Container } from '@/components/ui/primitives'
@@ -26,8 +27,13 @@ const groups = [
   ],
 ] as const
 
+import { connection } from 'next/server'
 export default async function Page() {
-  const { players, references, events } = await creditSources()
+  if (process.env.CS_DATA_SOURCE === 'database') await connection()
+  const [{ players, references, events }, photos] = await Promise.all([
+    creditSources(),
+    photoCredits(),
+  ])
   return (
     <Container className="temporary credits">
       <div className="eyebrow">CS Legacy</div>
@@ -46,13 +52,14 @@ export default async function Page() {
           <h3>{label}</h3>
           <p>{note}</p>
           <ul>
-            {photoCredits()
+            {photos
               .filter((m) => dirs.some((d) => m.path.startsWith('/images/' + d + '/')))
               .map((m) => (
                 <li key={m.id}>
                   <a href={m.page}>{m.title}</a>
                   <span>
-                    {m.author} · {m.date.split('-').reverse().join('/')}
+                    {m.author}
+                    {m.date && ' · ' + m.date.split('-').reverse().join('/')}
                   </span>
                   <span>
                     {m.changes} · <a href={m.terms}>{m.license}</a>
@@ -65,6 +72,20 @@ export default async function Page() {
       ))}
       <section>
         <h3>Escudos e identidades visuais</h3>
+        <details>
+          <summary>Galeria de Majors · marcas</summary>
+          <p>
+            Marcas de equipes, séries e eventos consultadas na HLTV para identificação editorial. A
+            versão disponível pode diferir da usada na edição. Direitos dos respectivos titulares.
+          </p>
+          <ul>
+            {Object.entries(galleryCredits.logos).map(([name, url]) => (
+              <li key={name}>
+                <a href={url}>{name} · HLTV</a>
+              </li>
+            ))}
+          </ul>
+        </details>
         <p>
           <a href="https://commons.wikimedia.org/wiki/File:Astralis_logo.svg">
             Astralis · símbolo de 2016

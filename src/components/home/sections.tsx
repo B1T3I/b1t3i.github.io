@@ -26,25 +26,19 @@ export function SectionHeader({
     </div>
   )
 }
-export function BrazilFeature() {
+export function BrazilFeature({ data }: { data: import('@/repositories/contracts').Brazil }) {
   return (
     <section className="brazil-feature">
-      <ImageWithFallback
-        src="/images/brazil/torcida.webp"
-        alt="Torcida com bandeiras brasileiras na arena de Counter-Strike."
-        sizes="100vw"
-      />
+      <ImageWithFallback src={data.image} alt={data.alt} sizes="100vw" />
       <Container>
-        <div className="eyebrow">Especial Brasil</div>
+        <div className="eyebrow">{data.label}</div>
         <h2>
-          O coração do
+          {data.title}
           <br />
-          CS <em>brasileiro</em>
+          {data.subtitle} <em>{data.accent}</em>
         </h2>
-        <p>
-          Do MIBR na ESWC de 2006 à FURIA em Singapura, vinte anos de história entre o 1.6 e o CS2.
-        </p>
-        <Button href="/brasil">Explorar nossa história</Button>
+        <p>{data.description}</p>
+        <Button href={data.href}>{data.cta}</Button>
       </Container>
     </section>
   )
