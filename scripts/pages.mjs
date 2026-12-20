@@ -11,3 +11,14 @@ for (const file of readdirSync('out', { recursive: true })) {
   const target = join('out', ...parts.slice(0, start), parts.slice(start).join('.'))
   if (!existsSync(target)) copyFileSync(join('out', file), target)
 }
+
+// Fail closed if a private file is copied from public into the Pages artifact.
+for (const entry of readdirSync('out', { recursive: true, withFileTypes: true })) {
+  if (entry.isDirectory()) continue
+  const name = entry.name
+  const asset = /\.(?:webp|svg|woff2|png|ico|css|js|html|xml)$/i.test(name)
+  const text = /^(?:robots|OFL-Barlow|index|__PAGE__|__next\..+)\.txt$/.test(name)
+  if (!entry.isFile() || name.startsWith('.') || !(asset || text)) {
+    throw new Error('Arquivo inesperado na exportação do Pages: ' + name)
+  }
+}

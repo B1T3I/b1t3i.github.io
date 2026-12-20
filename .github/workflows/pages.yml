@@ -22,9 +22,10 @@ jobs:
       - run: npm run build:pages
         env:
           GITHUB_PAGES: 'true'
+          CS_DATA_SOURCE: local
           SITE_URL: https://b1t3i.github.io
           NEXT_TELEMETRY_DISABLED: '1'
-      - run: test -f out/index.html && test -f out/sobre/index.html && test -f out/404.html
+      - run: test -f out/index.html && test -f out/majors/index.html && test -f out/sobre/index.html && test -f out/404.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out
