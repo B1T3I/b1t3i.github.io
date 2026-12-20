@@ -11,10 +11,10 @@ test('normaliza acentos e rejeita consultas longas', () => {
 test('campeãs e versões são relacionadas por ID', async () => {
   const { majors } = await homeData()
   expect(majors.map((m) => [m.champion.id, m.game])).toEqual([
-    ['vitality', 'CS2'],
-    ['spirit', 'CS2'],
+    ['fnatic', 'CS:GO'],
+    ['luminosity', 'CS:GO'],
     ['navi', 'CS2'],
-    ['vitality', 'CS:GO'],
+    ['furia', 'CS2'],
   ])
   expect(await archive.majors.find('inexistente')).toBeNull()
 })
@@ -34,14 +34,14 @@ test('slugs únicos e destaques navegáveis', async () => {
   expect(new Set(paths).size).toBe(paths.length)
   for (const item of slides) expect(paths).toContain(item.href)
   for (const c of categories) expect(paths).toContain('/' + c.slug)
-  expect(await collectionEntries('jogadores')).toHaveLength(6)
+  expect(await collectionEntries('jogadores')).toHaveLength(8)
 })
 test('todas as imagens internas estão presentes', async () => {
   const { slides, categories, players, articles, majors } = await homeData()
   const images = [...slides, ...categories, ...articles].map((a) => a.image)
   images.push(...players.map((p) => p.image), ...majors.map((m) => m.art))
   for (const team of await archive.teams.list())
-    if (team.logo) images.push('/logos/teams/' + team.logo + '.webp')
+    if (team.logo) images.push('/logos/teams/' + team.logo)
   for (const src of images) expect(existsSync('public' + src), src).toBe(true)
 })
 test('cada evento corresponde a um artigo e a uma fonte', async () => {
@@ -51,11 +51,11 @@ test('cada evento corresponde a um artigo e a uma fonte', async () => {
   }
 })
 
-test('as fotografias licenciadas têm crédito, termos e uso na Home', async () => {
+test('as fotografias licenciadas têm crédito, termos e uso no acervo', async () => {
   const data = await homeData()
   const paths = [
     ...data.categories.map((c) => c.image),
-    ...data.majors.map((m) => m.art),
+    ...(await archive.majors.list()).map((m) => m.art),
     ...data.players.map((p) => p.image),
     ...data.slides.map((s) => s.image),
   ]
@@ -63,8 +63,22 @@ test('as fotografias licenciadas têm crédito, termos e uso na Home', async () 
   expect(new Set(credits.map((c) => c.id)).size).toBe(credits.length)
   for (const c of credits) {
     expect(paths).toContain(c.path)
+    expect(existsSync('public' + c.path)).toBe(true)
     expect(c.author).toBeTruthy()
     expect(new URL(c.terms).hostname).toBe('creativecommons.org')
     expect(new URL(c.page).hostname).toBe('commons.wikimedia.org')
   }
+})
+
+test('separa o elenco brasileiro de 2016 das três organizações campeãs', async () => {
+  const teams = await archive.teams.list()
+  for (const slug of ['luminosity', 'sk', 'furia'])
+    expect(teams.find((t) => t.id === slug)?.majors).toBe(1)
+  expect(teams.find((t) => t.id === 'vitality')?.majors).toBe(3)
+  expect(teams.find((t) => t.id === 'falcons')?.majors).toBe(1)
+  const home = await homeData()
+  expect(home.majors.map((m) => m.year)).toEqual([2013, 2016, 2024, 2026])
+  expect(home.players.find((p) => p.id === 's1mple')?.current).toBe('BC.Game')
+  expect(home.players.find((p) => p.id === 'coldzera')?.current).toBe('Sem equipe')
+  expect(home.players.find((p) => p.id === 'get-right')?.current).toBe('Aposentado')
 })

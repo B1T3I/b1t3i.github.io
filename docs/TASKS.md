@@ -29,3 +29,9 @@ Estados adotados: Pendente, Em andamento, Bloqueado, Implementado e Verificado. 
 | Pendente     | Lighthouse e aparelhos reais                    | Sem pontuações declaradas                                     |
 | Pendente     | Galerias, páginas detalhadas e ferramentas      | Planejadas para etapas posteriores                            |
 | Pendente     | Integração com Supabase                         | Depende de definição de ambiente e política de acesso         |
+
+## Etapa 02.1
+
+- Verificado — 25 edições conferidas, quatro destaques, oito jogadores, seis eras, seis momentos e sete categorias de créditos. 47 páginas no build, lint e tipos sem erros, 10 casos Vitest e 20 Playwright. [Evidências e limitações](EDITORIAL-REVIEW.md).
+- Implementado — três imagens de sedes, três retratos, dois banners em maior resolução e marca da Astralis de 2016.
+- Pendente — seis retratos recentes, maior resolução para ZywOo, fotografia da final de Singapura, autorias antigas incompletas, símbolos históricos e verificação direta da página de Majors da Liquipedia.

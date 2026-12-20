@@ -1,32 +1,116 @@
-import { photoCredits } from '@/services/archive'
+import { creditSources, photoCredits } from '@/services/archive'
 import { temporary } from '@/lib/seo/site'
-import { ComingSoon } from '@/components/ui/primitives'
+import { Container } from '@/components/ui/primitives'
+
 export const metadata = temporary('Sobre o projeto')
-export default function Page() {
+const groups = [
+  [
+    'Fotografias de jogadores',
+    ['players'],
+    'Também usamos retratos de arquivo de FalleN, coldzera, s1mple, NiKo e dev1ce. Os uniformes nas imagens de arquivo não indicam vínculo atual.',
+  ],
+  [
+    'Fotografias de equipes',
+    ['teams'],
+    'As fotos da FURIA, incluindo a de FalleN com a taça, pertencem ao acervo original. As datas não foram confirmadas.',
+  ],
+  [
+    'Campeonatos',
+    ['cities', 'majors'],
+    'As paisagens mostram as sedes. A data de cada fotografia pode ser diferente da data do torneio.',
+  ],
+  [
+    'Fotografias históricas',
+    ['banners'],
+    'O acervo original inclui fotos da torcida brasileira e dos campeões de 2016, Luminosity e SK. As imagens ilustram os artigos e não são quadros das jogadas.',
+  ],
+] as const
+
+export default async function Page() {
+  const { players, references, events } = await creditSources()
   return (
-    <ComingSoon title="Sobre o CS Legacy">
+    <Container className="temporary credits">
+      <div className="eyebrow">CS Legacy</div>
+      <h1>Sobre o projeto</h1>
       <p>
-        O CS Legacy é um projeto independente de memória do Counter-Strike competitivo, das
-        primeiras lan houses aos Majors de CS2.
+        O CS Legacy é um acervo independente, educacional e sem fins comerciais sobre a história do
+        Counter-Strike. Não há associação oficial com a Valve, equipes ou organizadoras.
       </p>
-      <h2 id="fontes">Fontes e créditos</h2>
+      <h2 id="fontes">Créditos e fontes</h2>
       <p>
-        Consultamos o <a href="https://www.hltv.org/major/">arquivo de Majors da HLTV</a> e os
-        registros da <a href="https://eslfaceitgroup.com/">ESL FACEIT Group</a>. Os artigos do
-        acervo apontam para os registros de cada evento.
+        O acervo original é usado com permissão informada pela direção do projeto. Algumas fotos
+        ainda não têm autoria identificada. As adaptações abaixo preservam as licenças indicadas.
       </p>
-      <p>
-        As fotos das cidades ilustram as sedes em diferentes anos. As demais imagens do acervo local
-        e as marcas ainda aguardam revisão de direitos para publicação.
-      </p>
-      {photoCredits().map((m) => (
-        <p key={m.id}>
-          <a href={m.page}>{m.title}</a> ({m.date.slice(0, 4)}) · {m.author} ·{' '}
-          <a href={m.terms}>{m.license}</a>
-          <br />
-          {m.changes}. Versão adaptada sob a mesma licença.
-        </p>
+      {groups.map(([label, dirs, note]) => (
+        <section key={label}>
+          <h3>{label}</h3>
+          <p>{note}</p>
+          <ul>
+            {photoCredits()
+              .filter((m) => dirs.some((d) => m.path.startsWith('/images/' + d + '/')))
+              .map((m) => (
+                <li key={m.id}>
+                  <a href={m.page}>{m.title}</a>
+                  <span>
+                    {m.author} · {m.date.split('-').reverse().join('/')}
+                  </span>
+                  <span>
+                    {m.changes} · <a href={m.terms}>{m.license}</a>
+                  </span>
+                  {m.source !== m.page && <a href={m.source}>Ver original no Flickr</a>}
+                </li>
+              ))}
+          </ul>
+        </section>
       ))}
-    </ComingSoon>
+      <section>
+        <h3>Escudos e identidades visuais</h3>
+        <p>
+          <a href="https://commons.wikimedia.org/wiki/File:Astralis_logo.svg">
+            Astralis · símbolo de 2016
+          </a>
+          . FURIA, NAVI, Falcons e Vitality vieram do acervo original. SK, NIP, Fnatic, FaZe e
+          Spirit têm símbolos editoriais provisórios. LG é uma abreviação. As marcas pertencem aos
+          respectivos titulares.
+        </p>
+      </section>
+      <section>
+        <h3>Fontes estatísticas</h3>
+        <p>
+          <a href="https://www.hltv.org/major/">Histórico de Majors da HLTV</a> ·{' '}
+          <a href="https://liquipedia.net/counterstrike/Majors">Edições na Liquipedia</a>
+        </p>
+        <ul>
+          {players.map((p) => (
+            <li key={p.id}>
+              <a href={p.source}>{p.nick} · HLTV</a>
+              <span>{p.fullName ?? p.name}</span>
+              <span>
+                {p.current} · {p.role}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h3>Fontes editoriais</h3>
+        <ul>
+          {references.map((r) => (
+            <li key={r.url}>
+              <a href={r.url}>{r.title}</a>
+              <span>{new URL(r.url).hostname}</span>
+            </li>
+          ))}
+          {events
+            .filter((e) => !references.some((r) => r.url === e.source))
+            .map((e) => (
+              <li key={e.id}>
+                <a href={e.source}>{e.title}</a>
+                <span>HLTV · {e.year}</span>
+              </li>
+            ))}
+        </ul>
+      </section>
+    </Container>
   )
 }

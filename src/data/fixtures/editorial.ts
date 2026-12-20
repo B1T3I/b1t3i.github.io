@@ -2,22 +2,23 @@ import type { Category, Slide, Tool } from '@/types/archive'
 export const slides: Slide[] = [
   {
     label: 'Especial',
-    tag: 'FURIA',
+    tag: 'Singapura · 2026',
     lines: ['O Brasil', 'voltou ao', 'topo'],
     description:
-      'Em novembro de 2025, a FURIA chegou ao primeiro lugar do ranking mundial da HLTV.',
-    cta: 'Entenda a liderança',
-    href: '/artigos/furia-no-topo',
+      'Em Singapura, a FURIA venceu a NAVI por 3 a 1 e conquistou seu primeiro Major. Foi o terceiro de FalleN.',
+    cta: 'Reviver a final',
+    href: '/artigos/singapura-2026',
     image: '/images/banners/furia.webp',
-    alt: 'FalleN ergue uma taça ao lado dos companheiros da FURIA sob uma chuva de confetes dourados.',
+    alt: 'Foto de arquivo da FURIA. FalleN ergue uma taça ao lado dos companheiros da FURIA sob uma chuva de confetes dourados.',
     style: 'furia',
+    caption: 'Foto de arquivo da FURIA · evento não identificado',
   },
   {
     label: 'Dinastias',
     tag: 'Dinamarca',
     lines: ['A era da', '', 'Astralis'],
     description:
-      'Quatro Majors e três títulos consecutivos. A dinastia dinamarquesa que redefiniu o Counter-Strike.',
+      'Quatro Majors, três deles consecutivos. A dinastia dinamarquesa que redefiniu o Counter-Strike.',
     cta: 'Conhecer a equipe',
     href: '/equipes/astralis',
     image: '/images/banners/astralis-katowice-2019.webp',
@@ -35,6 +36,7 @@ export const slides: Slide[] = [
     image: '/images/banners/s1mple-katowice-2019.webp',
     alt: 's1mple com a camisa da NAVI na IEM Katowice de 2019.',
     style: 'simple',
+    caption: 'Foto de arquivo · Katowice, 2019',
   },
   {
     label: 'Majors',
@@ -74,7 +76,7 @@ export const categories: Category[] = [
   {
     slug: 'brasil',
     label: 'Brasil',
-    caption: 'Dois títulos e uma paixão',
+    caption: 'De Columbus a Singapura',
     image: '/images/teams/furia.webp',
     color: '#20af71',
   },

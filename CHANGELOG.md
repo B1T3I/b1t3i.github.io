@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.1.2 — 20 de dezembro de 2026
+
+- Seleção histórica de Majors de 2013 a 2026 e cobertura do primeiro Major da FURIA, com ranking de 2025 preservado em artigo próprio.
+- Oito jogadores, seis eras e seis momentos contextualizados. Créditos organizados em sete categorias em Sobre.
+- Três imagens de cidades, três retratos, marca de época da Astralis e duas fotos de Katowice reprocessadas em 2048 px.
+- Índice de edições disponíveis e testes de navegação, vínculos e fontes. Ver [revisão editorial](docs/EDITORIAL-REVIEW.md).
+
 ## 0.1.1 — 20 de dezembro de 2026
 
 - Dez fotografias com licença e créditos, incluindo as quatro cidades, dois registros de Katowice, dois de Copenhague e dois de Paris.

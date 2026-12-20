@@ -1,6 +1,6 @@
 # CS Legacy
 
-Acervo em português sobre a história competitiva do Counter-Strike. A versão 0.1.1 abre com o especial da FURIA e reúne Majors, perfis, dinastias e a memória do cenário brasileiro. A Home é o foco da primeira etapa.
+Acervo em português sobre a história competitiva do Counter-Strike. A versão 0.1.2 abre com o primeiro Major da FURIA e reúne Majors, perfis, dinastias e a memória do cenário brasileiro. A Home é o foco da primeira etapa.
 
 [Tarefas](docs/TASKS.md) · [Roadmap](docs/ROADMAP.md) · [Decisões](docs/DECISIONS.md)
 
@@ -50,7 +50,11 @@ A Home usa dados locais, sem credenciais. `.env.example` lista as variáveis opc
 | `tests`, `.github/workflows`                            | Testes, CI e geração de capturas em `outputs/` |
 | `docs`                                                  | Evidências, decisões, fontes e pendências      |
 
-Stack principal em 0.1.1: Next.js 16.5.3, React e React DOM 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5, Embla 8.6.0, Lucide React 0.562.0, clsx 2.1.1, tailwind-merge 3.7.3 e Zod 4.6.7. Ferramentas: Prisma CLI 6.19.3, ESLint 9.39.5, Prettier 3.10.3, Vitest 4.1.12, React Testing Library 16.3.3 e Playwright 1.66.1. Consulte o lockfile para o grafo completo.
+Stack principal em 0.1.2: Next.js 16.5.3, React e React DOM 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5, Embla 8.6.0, Lucide React 0.562.0, clsx 2.1.1, tailwind-merge 3.7.3 e Zod 4.6.7. Ferramentas: Prisma CLI 6.19.3, ESLint 9.39.5, Prettier 3.10.3, Vitest 4.1.12, React Testing Library 16.3.3 e Playwright 1.66.1. Consulte o lockfile para o grafo completo.
+
+## Revisão editorial
+
+A [revisão 02.1](docs/EDITORIAL-REVIEW.md) cobre as 25 edições de Majors até Singapura, os oito jogadores e as seis eras. O índice de sete edições é preparatório. Os créditos e fontes estão em `/sobre#fontes`.
 
 ## Auditoria da Home
 

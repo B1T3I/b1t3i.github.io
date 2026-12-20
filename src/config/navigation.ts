@@ -8,7 +8,7 @@ export const navigation = [
 ]
 export const institution = [
   { name: 'Sobre o projeto', href: '/sobre' },
-  { name: 'Fontes e créditos', href: '/sobre#fontes' },
+  { name: 'Créditos e fontes', href: '/sobre#fontes' },
   { name: 'Buscar no acervo', href: '/busca' },
 ]
 export const carouselSettings = { autoplay: true, delay: 11000 }

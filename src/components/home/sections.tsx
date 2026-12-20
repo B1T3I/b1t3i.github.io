@@ -41,7 +41,9 @@ export function BrazilFeature() {
           <br />
           CS <em>brasileiro</em>
         </h2>
-        <p>Das lan houses aos maiores palcos do mundo.</p>
+        <p>
+          Do MIBR na ESWC de 2006 à FURIA em Singapura, vinte anos de história entre o 1.6 e o CS2.
+        </p>
         <Button href="/brasil">Explorar nossa história</Button>
       </Container>
     </section>

@@ -15,3 +15,10 @@
 - A licença CC BY-SA da fotografia de Paris também rege a versão adaptada. Os créditos são acessíveis pelo rodapé. Os arquivos de pesquisa permanecem fora da árvore publicada.
 - O menu era o único consumidor direto de Motion. A entrada em CSS e o fechamento imediato dispensam o pacote e respeitam movimento reduzido. O carrossel mantém Embla.
 - O protótipo continua local. Não remover o bloqueio de indexação para elevar a pontuação SEO.
+
+## Etapa 02.1 · decisões vigentes
+
+- O resultado confirmado em Singapura substitui o destaque de ranking. A liderança na HLTV mantém artigo próprio. A contagem abrange as 25 edições até 13/12/2026.
+- Os quatro marcos de 2013, 2016, 2024 e 2026 coexistem com o índice preparatório. Preservar os slugs anteriores, inclusive device para dev1ce.
+- Vínculo atual e equipe do recorte histórico são campos distintos. Reservar as fotos de arquivo para ilustrar as trajetórias, sempre identificadas. A seleção não tem ordem de mérito.
+- Manter os créditos centralizados em Sobre. A permissão comunicada pelo diretor aplica-se ao acervo anterior no contexto educacional informado.

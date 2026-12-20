@@ -48,3 +48,22 @@ O [catálogo de dez fotos](../src/data/media.json) registra identificador, camin
 Sharp gerou WebP com qualidade 86 e sem metadados EXIF. Para as fontes maiores, o download usou o original ou a prévia de 1280 px distribuída pelo Commons. Cidades com 900 × 790, retrato de ZywOo com 740 × 740, destaques com largura de 1280 e categorias com 800 px. As adaptações mantêm a licença indicada em cada registro, inclusive [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) para Paris. As condições referem-se à fotografia. Não há autorização implícita para endosso ou uso independente das marcas.
 
 Os caminhos antigos de ZywOo, NAVI em Copenhague, categoria Paris e equipe Vitality permanecem de reserva. Nos itens herdados sem autoria, URL ou data de obtenção comprovada, esses campos são desconhecidos. Os nomes dos arquivos funcionam como identificadores. As pendências da tabela abrangem verificação de origem e autorização. A data do ZIP não identifica a data das fotografias. Revisar também arquivos de reserva em public antes de publicar.
+
+## Revisão 02.1 · 20/12/2026
+
+O diretor confirmou permissão para usar o acervo antigo no projeto pessoal, educacional e não comercial. Esta informação substitui a pendência de autorização local da tabela de 0.1.0. Autoria desconhecida continua sem atribuição presumida. Não se estende essa declaração a usos comerciais, a terceiros ou a novas aquisições.
+
+O catálogo passou a 16 fotos com termos próprios. Ver [dados individuais](../src/data/media.json) e /sobre#fontes. As adaptações em WebP mantêm a licença de origem. Para os novos registros a qualidade foi 88. Sem ampliação para atingir metas de tamanho.
+
+| Arquivo                | Dimensões   | Uso e crédito                                                                                                                               |
+| ---------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| jonkoping-vaster       | 508 × 416   | Panorama de Kristofer2, CC BY 3.0                                                                                                           |
+| columbus-scioto        | 1100 × 825  | Reflexos no rio, puroticorico, CC BY 2.0                                                                                                    |
+| singapore-marina-bay   | 2200 × 1467 | Sede e artigo, Basile Morin, CC BY-SA 4.0                                                                                                   |
+| get-right-cologne-2016 | 517 × 654   | Recorte do entrevistado à direita no vídeo de VaKarM, CC BY 3.0. Foto histórica, não retrato recente                                        |
+| donk-spirit-2025       | 880 × 1020  | Dia de mídia da Spirit, TS.BigFARGO, CC BY-SA 4.0                                                                                           |
+| zywoo-medalha          | 340 × 400   | Recorte da publicação de Nicolas Twister, CC BY-SA 4.0. O arquivo original mede 600 × 400. Data de envio em vez de data presumida do evento |
+
+As imagens de Katowice de Esports Kingdom passaram de 1280 para 2048 px de largura por nova conversão dos originais. O [SVG da Astralis](https://commons.wikimedia.org/wiki/File:Astralis_logo.svg), de [autoria da organização](https://astralis.gg), foi obtido em 20/12/2026 e preservado em `public/logos/teams/astralis-2016.svg`. [Arquivo original](https://upload.wikimedia.org/wikipedia/commons/7/7d/Astralis_logo.svg). Ficha do Commons de junho de 2016 classificada como PD-textlogo. Uso identificativo, com direitos de marca preservados. LG é monograma editorial. Cinco símbolos provisórios continuam no código.
+
+A [sala de imprensa da ESL](https://photos.eslgaming.com/Press) restringe o material a veículos editoriais e de notícias. Não presumimos enquadramento automático do projeto. A [foto de Nohte em Singapura](https://www.hltv.org/gallery/view/289682) fica como referência sem cópia. A [HLTV](https://www.hltv.org/terms) restringe modificações. Os perfis oficiais e galerias foram pesquisados, sem autorização confirmada para adaptar cinco retratos atuais. Permanecem pendentes imagens recentes de FalleN, coldzera, s1mple, NiKo, dev1ce e GeT_RiGhT. As fotos herdadas e o retrato anterior de ZywOo permanecem preservados.

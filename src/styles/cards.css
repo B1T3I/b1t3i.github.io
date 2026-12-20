@@ -672,3 +672,134 @@
     font-size: 18px;
   }
 }
+
+.photo-note {
+  display: block;
+  font-size: 12px;
+  color: #d6d6dc;
+  margin-top: 8px;
+}
+.card .milestone {
+  border-top: 1px solid var(--line);
+  padding: 10px 14px;
+  color: #ddd;
+  font-size: 14px;
+}
+.champion .crest .monogram {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: 400 22px var(--display);
+  color: #8ee1ff;
+}
+.legends .portrait {
+  aspect-ratio: 1.12;
+}
+.legends .profile {
+  margin-top: 0;
+  padding-top: 6px;
+}
+.legends .period {
+  font-size: 10px;
+}
+.legends .player-status {
+  color: var(--hover);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.flag[data-country='Rússia'] {
+  background: linear-gradient(white 33%, #275ac7 33% 66%, #cb2632 66%);
+}
+.team .era {
+  padding: 8px 10px 0;
+  min-height: 5.3em;
+  font-size: 13px;
+}
+.story-copy small {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.credits h2#fontes {
+  font: 800 clamp(32px, 4vw, 56px) var(--sports);
+  margin-top: 45px;
+}
+.credits section {
+  padding-block: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.credits h3 {
+  font: 700 clamp(25px, 2.3vw, 38px) var(--sports);
+  margin-bottom: 12px;
+}
+.credits ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 12px;
+}
+.credits li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  font-size: 14px;
+  color: #c5c5cc;
+  overflow-wrap: anywhere;
+}
+.credits li a {
+  color: var(--hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.credits li > a:first-child {
+  font-weight: 700;
+  color: white;
+}
+@media (max-width: 700px) {
+  .card .milestone {
+    font-size: 12px;
+    padding: 9px;
+    min-height: 55px;
+  }
+  .legends .portrait {
+    aspect-ratio: 0.85;
+  }
+  .legends .profile h3 {
+    font-size: clamp(23px, 5.8vw, 29px);
+  }
+  .legends .period {
+    left: 6px;
+    bottom: 6px;
+    font-size: 9px;
+  }
+  .team .era {
+    min-height: 5.3em;
+  }
+  .legends .profile p {
+    min-height: 3em;
+  }
+  .champion .crest .monogram {
+    font-size: 17px;
+  }
+}
+
+.champion .crest[data-team='furia'] {
+  background: #f2f2f2;
+  border-radius: 50%;
+}
+.champion .crest[data-team='furia'] img {
+  padding: 3px;
+}
+.legends .player-status {
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.player-status span {
+  color: #c5c5cc;
+  font-weight: 600;
+}
+.credits a {
+  text-underline-offset: 3px;
+}

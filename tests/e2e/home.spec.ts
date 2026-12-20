@@ -1,7 +1,12 @@
 import { test, expect } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { searchIndex } from '../../src/services/archive'
-const captureDir = process.env.CS_AUDIT === 'after' ? 'artifacts/audit/after' : 'outputs'
+const captureDir =
+  process.env.CS_AUDIT === 'editorial'
+    ? 'artifacts/audit/editorial'
+    : process.env.CS_AUDIT === 'after'
+      ? 'artifacts/audit/after'
+      : 'outputs'
 const errors: string[] = []
 test.beforeEach(async ({ page }) => {
   errors.length = 0
@@ -70,7 +75,7 @@ for (const [width, height] of [
     if (width === 1366 || width === 390)
       await page.screenshot({ path: captureDir + '/dobra-' + width + '.png' })
     expect(issues).toEqual([])
-    if (process.env.CS_AUDIT === 'after' && (width === 390 || width === 1366)) {
+    if (captureDir !== 'outputs' && (width === 390 || width === 1366)) {
       for (const index of [2, 3, 4]) {
         await page.getByRole('button', { name: 'Mostrar destaque ' + index }).click()
         const slide = page.locator('.hero-slide:not([inert])')
@@ -195,13 +200,42 @@ test('menu em paisagem permite alcançar a última opção', async ({ page }) =>
 })
 
 test('foto inválida mantém título e navegação do pôster', async ({ page }) => {
-  await page.route('**/*austin-zilker*', (route) =>
+  await page.route('**/*jonkoping-vaster*', (route) =>
     route.fulfill({ contentType: 'image/webp', body: 'invalid' }),
   )
   await page.goto('/')
   const card = page.locator('.major').first()
   await expect(card.locator('.fallback')).toBeVisible()
-  await expect(card.getByRole('heading')).toContainText('Austin')
+  await expect(card.getByRole('heading')).toContainText('Jönköping')
   await card.click()
-  await expect(page).toHaveURL(/majors\/austin-2025$/)
+  await expect(page).toHaveURL(/majors\/jonkoping-2013$/)
+})
+
+for (const width of [390, 1366]) {
+  test('Créditos e fontes ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 768 })
+    await page.goto('/sobre')
+    await expect(page.locator('#fontes')).toHaveText('Créditos e fontes')
+    await expect(page.locator('.credits section')).toHaveCount(7)
+    await expect(page.locator('.credits a[href*="creativecommons.org"]')).toHaveCount(16)
+    const links = await page
+      .locator('.credits a')
+      .evaluateAll((els) => els.map((e) => e.getAttribute('href')))
+    expect(links.every((link) => link?.startsWith('https://'))).toBeTruthy()
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    mkdirSync(captureDir, { recursive: true })
+    await page.screenshot({ path: captureDir + '/sobre-' + width + '.png', fullPage: true })
+  })
+}
+test('Destaques preservam as edições anteriores e os oito perfis', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.player')).toHaveCount(8)
+  await expect(page.locator('.team')).toHaveCount(6)
+  await expect(page.locator('.article')).toHaveCount(6)
+  await page.locator('.major').last().click()
+  await expect(page.locator('h1')).toHaveText('PGL Major Singapore 2026')
+  await expect(page.locator('main')).toContainText('molodoy')
+  await page.goto('/majors')
+  await expect(page.locator('main a[href="/majors/austin-2025"]')).toBeVisible()
 })

@@ -10,8 +10,6 @@ export function CountryFlag({ country }: { country: string }) {
 }
 // Insígnias editoriais provisórias quando o arquivo não tem a marca da época.
 const marks: Record<string, string> = {
-  astralis:
-    'M47 6 57 37 92 37 64 57 74 90 47 69 18 90 30 56 4 37 34 37Z M47 26 39 47 28 47 43 57 35 76 56 55Z',
   faze: 'M3 14H94L82 29H21Z M24 36H75L63 51H56V87L41 76V51H35V68L24 59Z',
   sk: 'M3 20H45L39 34H18L16 41H39L29 76H0L4 62H19L21 55H0Z M50 20H65L59 41L80 20H97L68 50L82 76H64L54 57L49 76H33Z',
   fnatic:
@@ -22,9 +20,11 @@ const marks: Record<string, string> = {
 }
 export function Crest({ team }: { team: Team }) {
   return (
-    <span className="crest" aria-hidden="true">
+    <span className="crest" data-team={team.id} aria-hidden="true">
       {team.logo ? (
-        <ImageWithFallback src={'/logos/teams/' + team.logo + '.webp'} sizes="88px" />
+        <ImageWithFallback src={'/logos/teams/' + team.logo} sizes="88px" />
+      ) : !marks[team.id] ? (
+        <b className="monogram">{team.code}</b>
       ) : (
         <svg viewBox="0 0 100 100" fill="currentColor" fillRule="evenodd">
           <path d={marks[team.id]} />

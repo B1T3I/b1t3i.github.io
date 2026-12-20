@@ -52,10 +52,11 @@ export function MajorCard({ item: m }: { item: Major & { champion: Team } }) {
         <Crest team={m.champion} />
         <div>
           <small>Campeã</small>
-          <b>{m.champion.name}</b>
+          <b>{m.champion.shortName ?? m.champion.name}</b>
         </div>
         <Trophy size={20} />
       </div>
+      <p className="milestone">{m.milestone}</p>
     </Link>
   )
 }
@@ -69,18 +70,18 @@ export function PlayerCard({ item: p }: { item: Player & { team: Team } }) {
       <div className="portrait">
         <Photo
           src={p.image}
-          alt={'Retrato de ' + p.nick}
-          sizes="(max-width:700px) 45vw,(max-width:1200px) 30vw,16vw"
+          alt={'Retrato de arquivo de ' + p.nick}
+          sizes="(max-width:960px) 45vw, 22vw"
         />
-        <span className="period">
-          {p.team.code} · {p.period}
-        </span>
+        <span className="period">Foto de arquivo</span>
       </div>
       <div className="profile">
         <h3>{p.nick}</h3>
         <p>{p.name}</p>
         <CountryFlag country={p.country} />
-        <small>{p.role}</small>
+        <small className="player-status">
+          {p.current} <span>· {p.role}</span>
+        </small>
       </div>
     </Link>
   )
@@ -92,6 +93,7 @@ export function TeamCard({ item: t }: { item: Team }) {
         <Crest team={t} />
       </div>
       <h3>{t.name}</h3>
+      <p className="era">{t.era}</p>
       <CountryFlag country={t.country} />
       <small>
         <Trophy size={14} />
@@ -108,7 +110,7 @@ export function ArticleCard({ item: a }: { item: Article }) {
       </div>
       <div className="story-copy">
         <small>
-          {a.category} <i>/</i> {a.year}
+          {a.when} <i>/</i> {a.event}
         </small>
         <h3>
           {a.title}

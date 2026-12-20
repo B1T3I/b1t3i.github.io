@@ -39,24 +39,26 @@ export default async function Home() {
             href="/jogadores"
             link="Conhecer todas as lendas"
           />
-          <div className="cards six">
+          <div className="cards four legends">
             {data.players.map((p) => (
               <PlayerCard key={p.id} item={p} />
             ))}
           </div>
           <p className="caption">
-            Equipe e ano indicam a fase em destaque. Alguns retratos são de outras temporadas.
+            Seleção editorial por geração. Equipes e situação em 20 de dezembro de 2026. Os retratos
+            são de arquivo.
           </p>
         </section>
         <section className="section">
-          <SectionHeader title="Dinastias" href="/equipes" link="Ver todas as equipes" />
+          <SectionHeader title="Eras e dinastias" href="/equipes" link="Ver todas as equipes" />
           <div className="cards six">
             {data.teams.map((t) => (
               <TeamCard key={t.id} item={t} />
             ))}
           </div>
           <p className="caption">
-            País de origem da organização e títulos de Major em CS:GO e CS2 até Austin 2025.
+            País de origem e total de Majors por organização até Singapura 2026. A fase em destaque
+            pode cobrir apenas parte dos títulos.
           </p>
         </section>
       </Container>
@@ -70,7 +72,8 @@ export default async function Home() {
             ))}
           </div>
           <p className="caption">
-            As fotos ilustram os protagonistas. As jogadas de 2016 aconteceram no CS:GO.
+            As fotos de arquivo ilustram os protagonistas e as sedes. As jogadas de 2016 aconteceram
+            no CS:GO.
           </p>
         </section>
         <section className="section">

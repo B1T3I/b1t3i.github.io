@@ -53,6 +53,7 @@ export function HeroSlide({
           <em>{accent}</em>
         </h2>
         <p>{slide.description}</p>
+        {slide.caption && <small className="photo-note">{slide.caption}</small>}
         <div className="ctas">
           <Button href={slide.href}>{slide.cta}</Button>
           <Button href="/majors" secondary>

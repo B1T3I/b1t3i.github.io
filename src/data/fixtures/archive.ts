@@ -1,7 +1,16 @@
 import type { Team, Player, Major, Article, HistoricalEvent } from '@/types/archive'
 
-// Recorte de títulos por organização até Austin 2025. Não somar títulos por núcleo.
+// Recorte de títulos por organização até Singapura 2026. Não somar títulos por núcleo.
 export const teams: Team[] = [
+  {
+    id: 'luminosity',
+    name: 'Luminosity Gaming',
+    shortName: 'Luminosity',
+    code: 'LG',
+    country: 'Canadá',
+    majors: 1,
+    color: '#58b6fa',
+  },
   {
     id: 'sk',
     name: 'SK Gaming',
@@ -9,16 +18,19 @@ export const teams: Team[] = [
     country: 'Alemanha',
     majors: 1,
     color: '#337dff',
-    dynasty: true,
+
+    era: '2016–17 · O núcleo brasileiro',
   },
   {
     id: 'astralis',
     name: 'Astralis',
     code: 'AST',
+    logo: 'astralis-2016.svg',
     country: 'Dinamarca',
     majors: 4,
     color: '#ed313e',
-    dynasty: true,
+
+    era: '2018–19 · Três Majors seguidos',
   },
   {
     id: 'navi',
@@ -27,8 +39,9 @@ export const teams: Team[] = [
     country: 'Ucrânia',
     majors: 2,
     color: '#ffce18',
-    logo: 'navi',
-    dynasty: true,
+    logo: 'navi.webp',
+
+    era: '2021 · Major sem perder mapas',
   },
   {
     id: 'fnatic',
@@ -37,7 +50,8 @@ export const teams: Team[] = [
     country: 'Reino Unido',
     majors: 3,
     color: '#ff7900',
-    dynasty: true,
+
+    era: '2015 · Dois Majors seguidos',
   },
   {
     id: 'nip',
@@ -46,7 +60,8 @@ export const teams: Team[] = [
     country: 'Suécia',
     majors: 1,
     color: '#d3ea38',
-    dynasty: true,
+
+    era: '2012–13 · 87 mapas invicta em LAN',
   },
   {
     id: 'faze',
@@ -55,16 +70,16 @@ export const teams: Team[] = [
     country: 'Estados Unidos',
     majors: 1,
     color: '#ff354d',
-    dynasty: true,
   },
   {
     id: 'vitality',
     name: 'Vitality',
     code: 'VIT',
     country: 'França',
-    majors: 2,
+    majors: 3,
     color: '#ffd12d',
-    logo: 'vitality',
+    logo: 'vitality.webp',
+    era: '2025 · Sete torneios seguidos',
   },
   { id: 'spirit', name: 'Team Spirit', code: 'TS', country: 'Rússia', majors: 1, color: '#d2d8f0' },
   {
@@ -72,35 +87,60 @@ export const teams: Team[] = [
     name: 'FURIA',
     code: 'FUR',
     country: 'Brasil',
-    majors: 0,
+    majors: 1,
     color: '#4aabb0',
-    logo: 'furia',
+    logo: 'furia.webp',
   },
   {
     id: 'falcons',
     name: 'Falcons',
     code: 'FAL',
     country: 'Arábia Saudita',
-    majors: 0,
+    majors: 1,
     color: '#09c487',
-    logo: 'falcons',
+    logo: 'falcons.webp',
   },
 ]
 export const players: Player[] = [
   {
+    id: 'get-right',
+    nick: 'GeT_RiGhT',
+    image: '/images/players/get-right-cologne-2016.webp',
+    name: 'Christopher Alesund',
+    country: 'Suécia',
+    role: 'Lurker',
+    teamId: 'nip',
+    period: '2014',
+    focus: '50%',
+    current: 'Aposentado',
+    legacy:
+      'Do 1.6 ao CS:GO, fez da infiltração sua assinatura. Venceu a ESL One Cologne 2014 pela NIP e se aposentou em 2021.',
+    source: 'https://www.hltv.org/hof/39/get-right',
+  },
+  {
     id: 'fallen',
+    current: 'FURIA',
+    legacy:
+      'Capitão do quinteto campeão em Columbus e Colônia em 2016. Voltou a vencer um Major com a FURIA em Singapura, dez anos depois.',
+    source: 'https://www.hltv.org/player/2023/fallen',
     nick: 'FalleN',
+    fullName: 'Gabriel Toledo de Alcântara Sguario',
     image: '/images/players/fallen.webp',
     name: 'Gabriel Toledo',
     country: 'Brasil',
     role: 'IGL',
     teamId: 'furia',
-    period: '2025',
+    period: '2026',
     focus: '56%',
   },
   {
     id: 'coldzera',
+    current: 'Sem equipe',
+    legacy:
+      'Melhor do mundo pela HLTV em 2016 e 2017. Venceu em Columbus pela Luminosity e em Colônia pela SK.',
+    source: 'https://www.hltv.org/player/9216/coldzera',
     nick: 'coldzera',
+    fullName: 'Marcelo Augusto David',
     image: '/images/players/coldzera.webp',
     name: 'Marcelo David',
     country: 'Brasil',
@@ -111,7 +151,12 @@ export const players: Player[] = [
   },
   {
     id: 's1mple',
+    current: 'BC.Game',
+    legacy:
+      'Da final de Colônia em 2016 com a Liquid ao título invicto e ao MVP de Estocolmo em 2021 com a NAVI.',
+    source: 'https://www.hltv.org/player/7998/s1mple',
     nick: 's1mple',
+    fullName: 'Oleksandr Olehovych Kostyliev',
     image: '/images/players/s1mple.webp',
     name: 'Oleksandr Kostyliev',
     country: 'Ucrânia',
@@ -122,8 +167,12 @@ export const players: Player[] = [
   },
   {
     id: 'zywoo',
+    current: 'Vitality',
+    legacy:
+      'MVP em Paris, Austin e Budapeste. Com a Vitality, foi campeão do último Major de CS:GO e dos dois Majors de 2025 em CS2.',
+    source: 'https://www.hltv.org/player/11893/zywoo',
     nick: 'ZywOo',
-    image: '/images/players/zywoo-vitality-2023.webp',
+    image: '/images/players/zywoo-medalha.webp',
     name: 'Mathieu Herbaut',
     country: 'França',
     role: 'AWP',
@@ -133,18 +182,27 @@ export const players: Player[] = [
   },
   {
     id: 'niko',
+    current: 'Falcons',
+    legacy:
+      'Vice em Boston com a FaZe e em Estocolmo com a G2, conquistou seu primeiro Major com a Falcons em Colônia em 2026.',
+    source: 'https://www.hltv.org/player/3741/niko',
     nick: 'NiKo',
     image: '/images/players/niko.webp',
     name: 'Nikola Kovač',
     country: 'Bósnia e Herzegovina',
     role: 'Rifler',
     teamId: 'falcons',
-    period: '2025',
+    period: '2026',
     focus: '49%',
   },
   {
     id: 'device',
-    nick: 'device',
+    current: '100 Thieves',
+    legacy:
+      'Quatro Majors pela Astralis, três deles consecutivos. Foi o MVP em Londres e em Berlim.',
+    source: 'https://www.hltv.org/player/7592/device',
+    nick: 'dev1ce',
+    fullName: 'Nicolai Hvilshøj Reedtz',
     image: '/images/players/device.webp',
     name: 'Nicolai Reedtz',
     country: 'Dinamarca',
@@ -153,10 +211,56 @@ export const players: Player[] = [
     period: '2019',
     focus: '51%',
   },
+  {
+    id: 'donk',
+    nick: 'donk',
+    image: '/images/players/donk-spirit-2025.webp',
+    name: 'Danil Kryshkovets',
+    country: 'Rússia',
+    role: 'Rifler',
+    teamId: 'spirit',
+    period: '2024',
+    focus: '50%',
+    current: 'Team Spirit',
+    legacy:
+      'Aos 17 anos, levou a Spirit ao título de Shanghai e se tornou o mais jovem MVP de um Major até então.',
+    source: 'https://www.hltv.org/player/21167/donk',
+  },
 ]
 export const majors: Major[] = [
   {
+    id: 'jonkoping-2013',
+    city: 'Jönköping',
+    year: 2013,
+    organizer: 'DreamHack',
+    game: 'CS:GO',
+    championId: 'fnatic',
+    art: '/images/cities/jonkoping-vaster.webp',
+    color: '#ffac59',
+    name: 'DreamHack Winter 2013',
+    milestone: 'O primeiro Major',
+    result:
+      'A Fnatic venceu a NIP por 2 a 1 na final sueca do primeiro Major de CS:GO apoiado pela Valve.',
+    source: 'https://www.hltv.org/news/11814/fnatic-win-dreamhack-winter-2013',
+  },
+  {
+    id: 'columbus-2016',
+    city: 'Columbus',
+    year: 2016,
+    organizer: 'MLG',
+    game: 'CS:GO',
+    championId: 'luminosity',
+    art: '/images/cities/columbus-scioto.webp',
+    color: '#60c4ff',
+    name: 'MLG Columbus 2016',
+    milestone: 'O primeiro do Brasil',
+    result:
+      'FalleN, fer, fnx, coldzera e TACO venceram a NAVI por 2 a 0. Foi o primeiro Major de uma formação brasileira.',
+    source: 'https://www.hltv.org/news/17479/luminosity-win-mlg-columbus-2016',
+  },
+  {
     id: 'austin-2025',
+    name: 'BLAST.tv Austin Major 2025',
     city: 'Austin',
     year: 2025,
     organizer: 'BLAST.tv',
@@ -167,6 +271,7 @@ export const majors: Major[] = [
   },
   {
     id: 'shanghai-2024',
+    name: 'Perfect World Shanghai Major 2024',
     city: 'Shanghai',
     year: 2024,
     organizer: 'Perfect World',
@@ -177,7 +282,11 @@ export const majors: Major[] = [
   },
   {
     id: 'copenhagen-2024',
+    name: 'PGL Major Copenhagen 2024',
     city: 'Copenhagen',
+    milestone: 'A estreia do CS2',
+    result: 'A NAVI derrotou a FaZe por 2 a 1 e venceu o primeiro Major de CS2.',
+    source: 'https://www.hltv.org/news/38666/navi-beat-faze-to-win-pgl-major-copenhagen',
     year: 2024,
     organizer: 'PGL',
     game: 'CS2',
@@ -187,6 +296,7 @@ export const majors: Major[] = [
   },
   {
     id: 'paris-2023',
+    name: 'BLAST.tv Paris Major 2023',
     city: 'Paris',
     year: 2023,
     organizer: 'BLAST.tv',
@@ -195,10 +305,61 @@ export const majors: Major[] = [
     art: '/images/cities/paris-pompidou.webp',
     color: '#f99ddd',
   },
+  {
+    id: 'singapore-2026',
+    city: 'Singapura',
+    year: 2026,
+    organizer: 'PGL',
+    game: 'CS2',
+    championId: 'furia',
+    art: '/images/cities/singapore-marina-bay.webp',
+    color: '#55e3a2',
+    name: 'PGL Major Singapore 2026',
+    milestone: 'O primeiro da FURIA',
+    result:
+      'Na final de 13 de dezembro, FalleN, yuurih, KSCERATO, YEKINDAR e molodoy venceram a NAVI por 3 a 1. O MVP foi o cazaque molodoy.',
+    source:
+      'https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi',
+  },
 ]
 export const articles: Article[] = [
   {
+    id: 'singapura-2026',
+    title: 'Dez anos depois',
+    category: 'Conquista',
+    year: 2026,
+    when: '13 dez 2026',
+    event: 'PGL Major Singapore',
+    image: '/images/cities/singapore-marina-bay.webp',
+    summary:
+      'FalleN conquistou seu terceiro Major. A FURIA venceu a NAVI por 3 a 1 com molodoy, MVP da competição, na AWP.',
+  },
+  {
+    id: 'donk-shanghai',
+    title: 'MVP aos 17 anos',
+    category: 'Recorde',
+    year: 2024,
+    when: '15 dez 2024',
+    event: 'Perfect World Shanghai Major',
+    image: '/images/cities/shanghai-pudong.webp',
+    summary:
+      'Na vitória da Spirit por 2 a 1 sobre a FaZe, donk se tornou o jogador mais jovem a receber a medalha de MVP de um Major.',
+  },
+  {
+    id: 'astralis-katowice',
+    title: 'O fim do sonho da ENCE',
+    category: 'Final',
+    year: 2019,
+    when: '3 mar 2019',
+    event: 'IEM Katowice Major',
+    image: '/images/banners/astralis-katowice-2019.webp',
+    summary:
+      'Depois de eliminar Liquid e NAVI, a ENCE de allu parou na Astralis de dev1ce. O 2 a 0 deu aos dinamarqueses o terceiro Major.',
+  },
+  {
     id: 'coldzera-mirage',
+    when: '2 abr 2016',
+    event: 'MLG Columbus',
     title: 'O salto de coldzera',
     category: 'Jogada',
     year: 2016,
@@ -208,6 +369,8 @@ export const articles: Article[] = [
   },
   {
     id: 's1mple-cache',
+    when: '9 jul 2016',
+    event: 'ESL One Cologne',
     title: 'Dois no-scopes na Cache',
     category: 'Jogada',
     year: 2016,
@@ -217,15 +380,19 @@ export const articles: Article[] = [
   },
   {
     id: 'brasil-2016',
+    when: '10 jul 2016',
+    event: 'ESL One Cologne',
     title: 'Dois Majors, cinco brasileiros',
     category: 'Conquista',
     year: 2016,
     image: '/images/brazil/colonia.webp',
     summary:
-      'Os cinco campeões de Columbus pela Luminosity voltaram a levantar a taça em Colônia, agora pela SK Gaming.',
+      'FalleN, fer, fnx, coldzera e TACO trocaram a Luminosity pela SK e venceram a Liquid por 2 a 0. Dois Majors para o quinteto, um por organização.',
   },
   {
     id: 'furia-no-topo',
+    when: '24 nov 2025',
+    event: 'Ranking da HLTV',
     title: 'O Brasil voltou ao topo',
     category: 'Especial',
     year: 2025,
@@ -235,6 +402,12 @@ export const articles: Article[] = [
   },
 ]
 const sources: Record<string, string> = {
+  'singapura-2026':
+    'https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi',
+  'donk-shanghai':
+    'https://www.hltv.org/news/40566/donk-becomes-youngest-and-highest-rated-major-mvp-in-shanghai',
+  'astralis-katowice':
+    'https://www.hltv.org/news/26213/astralis-beat-ence-2-0-to-win-iem-katowice-and-secure-third-major-crown',
   'coldzera-mirage': 'https://www.hltv.org/news/17753/video-coldzera-vs-liquid',
   's1mple-cache': 'https://www.hltv.org/news/18247/video-s1mple-vs-fnatic',
   'brasil-2016': 'https://www.hltv.org/news/18250/sk-beat-liquid-to-win-cologne-major',

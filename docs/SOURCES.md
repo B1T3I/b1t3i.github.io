@@ -8,7 +8,7 @@ Consulta em 20 de dezembro de 2026. Cada ficha é uma seleção histórica e nã
 - [Berlim 2019](https://www.hltv.org/news/27804/astralis-make-major-history-with-berlin-triumph) registra o quarto título da Astralis e o terceiro consecutivo.
 - [História dos Majors na HLTV](https://www.hltv.org/major/) e [campeões do CS:GO](https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs) fundamentam a cronologia e as contagens até Austin, incluindo NAVI em Estocolmo e FaZe em Antuérpia.
 
-## Majors em destaque
+## Majors em destaque na versão 0.1.1
 
 | Edição          | Organizadora  | Versão | Campeã e verificação                                                                        |
 | --------------- | ------------- | ------ | ------------------------------------------------------------------------------------------- |
@@ -26,7 +26,7 @@ Consulta em 20 de dezembro de 2026. Cada ficha é uma seleção histórica e nã
 
 ## Pendências de curadoria
 
-Conferir todos os períodos de transferências, fontes de origem societária e funções por mapa antes de abrir perfis completos. Revisar os créditos das imagens conforme ASSETS.md. Atualizar o corte de títulos somente com cobertura de todas as edições intermediárias. O recorte atual não contém uma suposta conquista brasileira de Major em 2026.
+Conferir todos os períodos de transferências, fontes de origem societária e funções por mapa antes de abrir perfis completos. Revisar os créditos das imagens conforme ASSETS.md. Atualizar o corte de títulos somente com cobertura de todas as edições intermediárias. O recorte inicial foi substituído pela revisão 0.1.2, que inclui o título da FURIA em Singapura.
 
 ## Conferência da etapa 02
 
@@ -49,3 +49,13 @@ Conferir todos os períodos de transferências, fontes de origem societária e f
 | Luminosity, 2016         | Columbus                     | [HLTV](https://www.hltv.org/news/17479/luminosity-win-mlg-columbus-2016)                                                                           |
 
 O corte até Austin compreende, nas seis dinastias, SK (Colônia 2016), Astralis (Atlanta 2017, Londres 2018, Katowice e Berlim 2019), NAVI (Estocolmo 2021 e Copenhague 2024), Fnatic (Jönköping 2013, [Katowice 2015](https://www.hltv.org/news/14283/fnatic-win-king-of-majors) e [Colônia 2015](https://www.hltv.org/news/15782/fnatic-triumphant-at-esl-one-cologne)), NIP (Colônia 2014) e FaZe (Antuérpia 2022). Os resultados das edições constam do arquivo de Majors vinculado acima. Não se somam torneios de 1.6 ao total.
+
+## Revisão de 20/12/2026 · 0.1.2
+
+O [levantamento das 25 edições](EDITORIAL-REVIEW.md) substitui o corte em Austin. O [índice de fontes editoriais](../src/data/sources.json) alimenta Sobre. Cada artigo tem uma fonte de evento e cada jogador tem um perfil associado.
+
+- Resultados posteriores a Austin — [Budapeste 2025](https://www.hltv.org/news/43449/vitality-beat-faze-3-1-to-become-back-to-back-major-champions-in-budapest), [Colônia 2026](https://www.hltv.org/news/44972/falcons-sweep-furia-to-win-iem-cologne-major) e [Singapura 2026](https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi). A [partida](https://www.hltv.org/major/match/2400796/natus-vincere-vs-furia-pgl-major-singapore-2026) e a [premiação na Dust2](https://www.dust2.com.br/noticias/80966/molodoy-e-eleito-mvp-do-pgl-singapore-major) complementam a cobertura do [MVP molodoy](https://www.hltv.org/news/46244/molodoy-claims-pgl-major-singapore-mvp-medal). A fotografia de arquivo da Home não é prova do torneio.
+- A seleção também usou [Jönköping](https://www.hltv.org/news/11814/fnatic-win-dreamhack-winter-2013), [Columbus](https://www.hltv.org/news/17479/luminosity-win-mlg-columbus-2016), [Copenhague](https://www.hltv.org/news/38666/navi-beat-faze-to-win-pgl-major-copenhagen), [Katowice](https://www.hltv.org/news/26213/astralis-beat-ence-2-0-to-win-iem-katowice-and-secure-third-major-crown), [Shanghai](https://www.hltv.org/news/40566/donk-becomes-youngest-and-highest-rated-major-mvp-in-shanghai), [87 mapas da NIP](https://www.hltv.org/news/40934/hall-of-fame-get-right), [NAVI em 2021](https://www.hltv.org/news/32362/navi-clinch-esl-pro-league-season-14-title-after-3-2-win-over-vitality) e [Vitality em 2025](https://www.hltv.org/news/43607/vitality-named-team-of-the-year).
+- Brasil — [MIBR](https://www.hltv.org/news/24532/a-tantrum-a-missed-phone-call-and-a-near-disqualification-the-crazy-story-of-mibrs-eswc-2006-triumph), [LG e SK](https://www.hltv.org/news/34920/flashback-the-sk-lg-lineup-that-put-brazil-back-on-the-cs-map), [formação da FURIA](https://www.hltv.org/news/34865/iem-rio-major-profile-furia), [Imperial](https://www.hltv.org/news/33298/fallens-last-dance-goes-live-with-imperial), [Rio](https://www.hltv.org/news/35066/heroic-beat-furia-on-home-turf-to-make-iem-rio-major-grand-final), [quinteto em Singapura](https://www.hltv.org/team/8297/furia) e [continuidade de FalleN](https://www.hltv.org/news/46118/fallen-to-continue-playing-after-2026).
+- Jogadores — [100 Thieves](https://100thieves.com/pages/counter-strike-team-page), [Vitality](https://vitality.gg/en/pages/athletes/zywoo), [coldzera sem equipe](https://www.dust2.com.br/noticias/77853/coldzera-afirma-que-nao-sente-falta-do-competitivo), [GeT_RiGhT](https://www.hltv.org/hof/39/get-right), [donk](https://www.hltv.org/player/21167/donk). Nomes, aliases e funções na Liquipedia — [Fallen](https://liquipedia.net/counterstrike/Fallen), [Coldzera](https://liquipedia.net/counterstrike/Coldzera), [S1mple](https://liquipedia.net/counterstrike/S1mple), [ZywOo](https://liquipedia.net/counterstrike/ZywOo), [NiKo](https://liquipedia.net/counterstrike/NiKo), [Device](https://liquipedia.net/counterstrike/Device), [GeT_RiGhT](https://liquipedia.net/counterstrike/GeT_RiGhT), [Donk](https://liquipedia.net/counterstrike/Donk).
+- Vídeos — manter os dois links de HLTV das jogadas de 2016. Para Singapura, a [partida completa candidata](https://www.youtube.com/watch?v=nCwAvbZ2gYE) precisa de confirmação do canal e de disponibilidade para incorporação. Não há embed ativo.
