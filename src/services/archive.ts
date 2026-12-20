@@ -1,3 +1,4 @@
+import { gallery } from './majors'
 import { cache } from 'react'
 import type { Archive } from '@/repositories/contracts'
 import type { Collection, SearchEntry } from '@/types/archive'
@@ -72,7 +73,7 @@ export async function searchIndex(source?: Archive): Promise<SearchEntry[]> {
   const [teams, players, majors, articles] = await Promise.all([
     db.teams.list(),
     db.players.list(),
-    db.majors.list(),
+    gallery(),
     db.articles.list(),
   ])
   return [

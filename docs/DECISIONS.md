@@ -29,3 +29,11 @@
 - Uma formação tem organização e jogo fixos. O núcleo une formações históricas. Inscrições por edição preservam os atletas mesmo depois de uma transferência. A data de observação não substitui a de contrato.
 - Prisma 6.19.3 acompanha a CLI. tsx executa seed e testes em TypeScript. A API de usuário do Supabase é consumida com fetch no servidor. Os assets permanecem locais.
 - O servidor dinâmico atende as quatro páginas com leitura atualizada. Restringir a renderização dinâmica a essas páginas preservou o status HTTP 404 das prévias. O GitHub Pages usa o adaptador local.
+
+## Etapa 04 · representação competitiva
+
+A bandeira que a HLTV apresenta para a campeã na classificação daquela edição define a representação. Guardamos o código em TournamentParticipant.representation, junto da inscrição. O domínio em src/services/major-domain.ts aplica a variante brasileira quando a participação campeã tem BR. Assim a sede no Rio não torna a conquista dos Outsiders brasileira. O país da organização, a nacionalidade de um atleta isolado e o elenco atual não decidem a classificação. O código EU representa times internacionais nas fichas consultadas e fica fora do quadro de países.
+
+Os títulos individuais contam os cinco titulares campeões de cada edição. O agrupamento de quintetos usa os mesmos cinco apelidos normalizados e ordenados no recorte atual, mesmo quando muda a organização. Antes de incluir novos aliases, reconciliar a identidade dos jogadores. Empates compartilham a posição. Os MVPs vêm de Achievement, separadamente dos títulos. A premiação só admite ordenação conjunta com moeda única. Os endereços históricos foram preservados, inclusive /majors/columbus-2016.
+
+A arte usa fotos independentes das sedes. O banner da FURIA é uma fotografia de arquivo identificada. Os três PNG de referência não foram encontrados na pasta de referências. Foram usados os componentes, tokens e a direção artística da Home.

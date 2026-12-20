@@ -19,6 +19,12 @@ export const editions = z
         champion: slug,
         runner: slug,
         mvp: z.string().min(1),
+        representation: z.string().length(2),
+        tone: z.string().regex(/^#[a-f0-9]{6}$/),
+        lineup: z
+          .array(z.string().min(1))
+          .length(5)
+          .refine((a) => new Set(a).size === 5),
       })
       .refine((e) => e.start <= e.end && e.champion !== e.runner),
   )

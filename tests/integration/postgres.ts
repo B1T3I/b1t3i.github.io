@@ -7,6 +7,8 @@ import { archive } from '../../src/repositories/local'
 import { databaseArchive } from '../../src/repositories/postgres'
 import { homeData, searchIndex } from '../../src/services/archive'
 import { protect } from '../../src/services/authorization'
+import { databaseEditions } from '../../src/repositories/major-db'
+import { localEditions } from '../../src/repositories/major-local'
 import { quintet } from '../../prisma/catalog'
 requireDevelopment()
 const db = client(),
@@ -74,10 +76,13 @@ test('integridade de placar, FK, slug, datas e estatísticas', async () => {
   const where = { id: 'columbus-2016-final' }
   const reject = async (op: (tx: Prisma.TransactionClient) => Promise<unknown>) => {
     await assert.rejects(
-      db.$transaction(async (tx) => {
-        await op(tx)
-        throw Error('Escrita inválida aceita')
-      }),
+      db.$transaction(
+        async (tx) => {
+          await op(tx)
+          throw Error('Escrita inválida aceita')
+        },
+        { timeout: 20000 },
+      ),
       (e) =>
         (e instanceof Prisma.PrismaClientKnownRequestError &&
           ['P2002', 'P2003', 'P2004'].includes(e.code)) ||
@@ -104,4 +109,10 @@ test('Home, créditos e pesquisa equivalentes', async () => {
   assert.deepEqual(plain(await homeData(sql)), plain(await homeData(archive)))
   assert.deepEqual(await searchIndex(sql), await searchIndex(archive))
   assert.deepEqual(await sql.credits(), await archive.credits())
+})
+
+test('pôsteres e quintetos preservados nos dois modos', async () => {
+  const ordered = (rows: ReturnType<typeof localEditions>) =>
+    rows.map((e) => ({ ...e, lineup: e.lineup.slice().sort() }))
+  assert.deepEqual(ordered(await databaseEditions()), ordered(localEditions()))
 })

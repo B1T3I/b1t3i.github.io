@@ -225,7 +225,7 @@ for (const width of [390, 1366]) {
     await expect(page.locator('.credits section').last()).toBeVisible()
     await expect(page.locator('#fontes')).toHaveText('Créditos e fontes')
     await expect(page.locator('.credits section')).toHaveCount(7)
-    await expect(page.locator('.credits a[href*="creativecommons.org"]')).toHaveCount(16)
+    await expect(page.locator('.credits a[href*="creativecommons.org"]')).toHaveCount(34)
     const links = await page
       .locator('.credits a')
       .evaluateAll((els) => els.map((e) => e.getAttribute('href')))

@@ -79,3 +79,19 @@ Os 30 jogadores incluem fichas mínimas de MVPs e participantes. O catálogo man
 O SQL final foi reaplicado em banco vazio cslegacy_dev, com duas execuções do seed e 7/7 testes de integração por rodada. Nenhuma diferença nas 21 contagens. Prisma migrate status atualizado. Lint, typecheck e Prettier passaram. O servidor local em modo database retornou HTTP 200 com quatro cards de Majors na Home e sete seções de créditos em Sobre.
 
 As capturas completas da Home coincidiram byte a byte em sete das oito larguras, inclusive 390 e 1366. Em 2560 houve variação de pixels com dimensões e distribuição das seções preservadas. A captura de Sobre a 390 registrou inicialmente o estado de carregamento. Depois da verificação de visibilidade, os três casos repetidos passaram e os dois arquivos de Sobre coincidiram com as versões locais. Evidências em artifacts/db, sem incluir credenciais ou o cluster no repositório.
+
+## Etapa 04 · galeria
+
+Em desenvolvimento, aplicar as migrações, executar o seed e comparar duas rodadas de `npm run test:db`. A migração 003 foi aplicada ao PostgreSQL 17 existente. Foram contados 25 campeonatos, 31 formações incluindo as observações de equipe atual, 81 jogadores, 127 inscrições individuais incluindo 125 campeãs, 92 assets e 96 fontes. Os dois adaptadores produziram as mesmas edições, identidades visuais, titulares, placares disponíveis e fontes. A ordem dos nomes dentro do quinteto não influencia o teste.
+
+Os testes de domínio cobrem arquivos físicos, classificação por participação, consulta parcial, datas, moeda, desempate por posição compartilhada e continuidade. O Playwright testa a galeria nas larguras 360, 390, 768, 1024, 1366, 1536, 1920 e 2560. Os testes de interação validam URLs, restauração, limpeza, resultado vazio, ordenação por prêmio, 25 endereços e marcadores brasileiros.
+
+Na inspeção adicional em 390 e 1366, o teclado abriu os filtros. Ano 2016, Alemanha, Europa, SK Gaming, ESL, CS:GO, busca Cologne e atalho brasileiro juntos deram um resultado, sem overflow nem erros de console. Capturas locais ficam em artifacts/audit/gallery. Os mockups de referência estavam ausentes. A comparação visual foi feita com a Home e as diretrizes fornecidas.
+
+Na primeira passagem houve uma diferença de cor na Home, corrigida no catálogo. A atualização dos créditos exigiu reconstruir o servidor para eliminar duplicação entre a projeção antiga e a nova. Sob carga simultânea uma transação negativa expirou em cinco segundos. O teste agora permite 20 segundos e mantém as verificações de rejeição e rollback.
+
+### Resultados da entrega
+
+- Vitest aprovou 19 testes. A integração com PostgreSQL aprovou 8 testes incluindo paridade das 25 fichas. Lint, TypeScript strict e Prisma validate passaram.
+- O build de produção gerou 65 páginas. O Playwright com Edge aprovou 29 testes com PostgreSQL, incluindo os 20 casos anteriores. Os nove casos específicos da galeria passaram também com o adaptador local.
+- As imagens de validação ficam em artifacts/audit/gallery. majors-1366.png e majors-390.png mostram a página completa. br-1366.png e br-390.png mostram o recorte brasileiro. As outras vistas são hall.png, timeline.png e edition.png. A captura do Hall passou a aguardar as tabelas visíveis, evitando registrar apenas o skeleton.

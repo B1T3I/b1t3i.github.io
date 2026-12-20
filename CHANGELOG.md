@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.3.0 · Galeria de Majors
+
+- 25 pôsteres com navegação individual, linha do tempo e Hall da Fama. Busca global ampliada e filtros compartilháveis na URL.
+- Destaque verde e dourado por representação competitiva da formação campeã.
+- Migração aditiva, importação dos titulares e créditos para 18 novas fotografias e 42 marcas identificativas.
+
 ## 0.2.0 · 20/12/2026
 
 - PostgreSQL e Prisma 6 com duas migrações, validação Zod, seed transacional e consultas históricas. O catálogo inclui 25 Majors, finalistas e MVPs.

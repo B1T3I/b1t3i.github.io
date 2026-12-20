@@ -3,6 +3,7 @@ import type { Prisma } from '@prisma/client'
 import { client, requireDevelopment } from '../src/repositories/client'
 import { players, teams, articles, events, majors } from '../src/data/fixtures/archive'
 import { slides, categories, tools, brazil } from '../src/data/fixtures/editorial'
+import galleryMedia from '../src/data/gallery-media.json'
 import media from '../src/data/media.json'
 import references from '../src/data/sources.json'
 import paragraphs from '../src/data/brazil.json'
@@ -26,7 +27,8 @@ const digest = (s: string) => createHash('sha256').update(s).digest('hex')
 const insert = (id: string) => ({ where: { id }, update: {} })
 const evidence = (...urls: string[]) => ({ connect: urls.map((url) => ({ url })) })
 const slug = (s: string) => s.toLowerCase().replace(/ +/g, '-')
-const playerId = (nick: string) => (nick === 'dev1ce' ? 'device' : slug(nick))
+const playerId = (nick: string) =>
+  nick === 'GeT_RiGhT' ? 'get-right' : nick === 'dev1ce' ? 'device' : slug(nick).replace(/-$/, '')
 const imageId = (path: string) => media.find((m) => m.path === path)?.id ?? digest(path)
 const edition = (id: string) => editions.find((e) => e.id === id)!
 async function assets(db: Prisma.TransactionClient) {
@@ -58,6 +60,14 @@ async function assets(db: Prisma.TransactionClient) {
       },
     })
   }
+  for (const [key, url] of Object.entries(galleryMedia.logos)) {
+    const path = '/logos/' + (key.includes('-') ? 'tournaments/' : 'teams/major-') + key + '.webp'
+    const id = imageId(path)
+    await db.mediaAsset.upsert({
+      ...insert(id),
+      create: { id, path, type: 'LOGO', title: key, status: 'TRADEMARK', credit: { url } },
+    })
+  }
   const paths = new Set([
     ...media.map((m) => m.path),
     ...majors.map((m) => m.art),
@@ -69,6 +79,16 @@ async function assets(db: Prisma.TransactionClient) {
       id = imageId(path)
     await db.mediaAsset.upsert({
       ...insert(id),
+      update:
+        m && m.id === digest(path)
+          ? {
+              title: m.title,
+              credit: m,
+              position: media.indexOf(m),
+              status: m.status,
+              evidence: evidence(m.source),
+            }
+          : {},
       create: {
         id,
         path,
@@ -76,7 +96,7 @@ async function assets(db: Prisma.TransactionClient) {
         title: m?.title ?? path,
         alt: [...slides, brazil].find((s) => s.image === path)?.alt,
         author: m?.author,
-        period: m?.date,
+        period: m?.date || null,
         status: m?.status ?? 'ORIGINAL',
         credit: m,
         position: m ? media.indexOf(m) : null,
@@ -208,8 +228,11 @@ async function tournaments(db: Prisma.TransactionClient) {
       ...insert(seriesId),
       create: { id: seriesId, name: e.series },
     })
+    const artId = imageId(card?.art ?? '/images/cities/' + id + '.webp')
+    const eventLogo = '/logos/tournaments/' + id + '.webp'
     await db.tournamentEdition.upsert({
       ...insert(id),
+      update: { artId, eventLogo, color: e.tone },
       create: {
         id,
         name,
@@ -223,8 +246,9 @@ async function tournaments(db: Prisma.TransactionClient) {
         start: new Date(e.start),
         end,
         major: true,
-        artId: card ? imageId(card.art) : null,
-        color: card?.color,
+        artId,
+        eventLogo,
+        color: e.tone,
         position: card ? majors.indexOf(card) : null,
         summary: card?.result,
         resultUrl: card?.source,
@@ -253,7 +277,22 @@ async function tournaments(db: Prisma.TransactionClient) {
     const extra = id === 'columbus-2016' ? groups : id === 'cologne-2016' ? ['fnatic'] : []
     for (const orgId of new Set([e.champion, e.runner, ...extra])) {
       const participantId = id + '-' + orgId
-      const formation = formations.find((f) => f.editionId === id && f.orgId === orgId)
+      const members = e.lineup.map(playerId)
+      const formation =
+        orgId === e.champion
+          ? (formations.find((f) => f.editionId === id) ?? {
+              members,
+              core: members.slice().sort().join('+'),
+            })
+          : undefined
+      const symbols = formation
+        ? { representation: e.representation, badge: '/logos/teams/major-' + orgId + '.webp' }
+        : {}
+      if (formation)
+        for (const nick of e.lineup) {
+          const id = playerId(nick)
+          await db.player.upsert({ ...insert(id), create: { id, nick, evidence: evidence(url) } })
+        }
       const rosterId = formation ? participantId : undefined
       if (formation && rosterId) {
         await db.roster.upsert({
@@ -287,7 +326,9 @@ async function tournaments(db: Prisma.TransactionClient) {
       }
       await db.tournamentParticipant.upsert({
         ...insert(participantId),
+        update: { ...symbols, rosterId },
         create: {
+          ...symbols,
           id: participantId,
           editionId: id,
           gameId,

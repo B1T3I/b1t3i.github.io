@@ -48,3 +48,9 @@ Estados adotados: Pendente, Em andamento, Bloqueado, Implementado e Verificado. 
 - Verificado em PostgreSQL 17 local — duas migrações, reexecução do seed, 25 edições, integridade de inscrições e placares, continuidade LG/SK, pesquisa, créditos, Home e modo local. [Testes](TESTING.md) e [diagrama](DATABASE.md).
 - Preparado — integração Supabase via conexão PostgreSQL, perfil, validação de sessão e proteção de escrita futura.
 - Pendente — validar ambiente hospedado, papel de leitura e sessões reais. Completar escalações, períodos e ativos históricos. A galeria permanece na etapa seguinte.
+
+## Etapa 04 · galeria
+
+- Implementado em /majors — banner, 25 edições, busca sem acentos, seis seletores, atalho do Brasil, ordenação, URL compartilhável, linha do tempo e Hall da Fama. A busca global inclui as 25 fichas individuais.
+- Dados — migração 003 aplicada ao banco de desenvolvimento existente. Os 125 lugares dos quintetos campeões foram conciliados com as inscrições existentes. Duas importações com as mesmas contagens. Ver [fontes](SOURCES.md) e [validação](TESTING.md).
+- Pendências — comparação direta com os três mockups ausentes, variantes históricas das marcas, foto específica de Singapura e revisão de direitos para distribuição. A etapa 05 não foi iniciada.

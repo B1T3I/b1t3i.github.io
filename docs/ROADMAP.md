@@ -1,6 +1,10 @@
 # Próximas entregas
 
-## Etapa 04 sugerida
+## Etapa 04 · galeria implementada
+
+A galeria apresenta as 25 edições. A etapa 05 poderá aprofundar as fichas, começando por Columbus, com resultados mapa a mapa, substituições e fontes de cada partida. Ainda faltam fotos específicas das finais e a confirmação de algumas versões históricas dos símbolos.
+
+## Planejamento anterior à galeria
 
 Usar as 25 edições importadas como ponto de partida e validar primeiro Columbus, que já tem os 16 participantes e a formação campeã documentados. Reconciliar as demais inscrições antes de expor estatísticas agregadas.
 

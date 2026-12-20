@@ -22,3 +22,9 @@ Componentes principais incluem Logo, Header, Footer, DesktopNavigation, MobileNa
 ## Fotografia
 
 O pôster recorta as cidades em 1,14:1. Uma camada tonal distingue as sedes e os gradientes escurecem as áreas do organizador e do título. A etiqueta de equipe e ano fica no rodapé do retrato, longe dos olhos. O palco de Copenhague e a foto de s1mple em Katowice são imagens de contexto. A cor, hierarquia, tipografia, ordem das seções e chamadas originais foram preservadas, com ajuste de texto para identificar a liderança da FURIA.
+
+## Galeria de Majors
+
+O cabeçalho permanece global. O hero combina o título Anton inclinado, a fotografia de arquivo e o placar em Barlow Condensed. Uma linha laranja identifica a aba selecionada. A grade varia entre quatro, três, duas e uma coluna. Cada cartão usa a cor editorial da edição, uma fotografia independente e um rodapé com o escudo da campeã. A imagem de sede pode ser de outro período.
+
+A variante brazil-win combina verde #009B3A, verde escuro #006B2D, amarelo #FFDF00 e dourado #D4AF37. O selo textual e a bandeira acompanham o brilho nas bordas. O zoom e o deslocamento de luz respeitam movimento reduzido. O marcador da linha do tempo também tem texto. As consultas e seleções mantêm seu estado na URL.

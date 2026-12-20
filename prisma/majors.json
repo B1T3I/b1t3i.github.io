@@ -13,7 +13,10 @@
     "series": "DreamHack",
     "gameId": "csgo",
     "prize": 250000,
-    "url": "https://www.hltv.org/events/1270/dreamhack-winter-2013"
+    "url": "https://www.hltv.org/events/1270/dreamhack-winter-2013",
+    "representation": "SE",
+    "tone": "#ffac59",
+    "lineup": ["pronax", "flusha", "znajder", "JW", "Devilwalk"]
   },
   {
     "id": "katowice-2014",
@@ -29,7 +32,10 @@
     "series": "EMS One",
     "gameId": "csgo",
     "prize": 250000,
-    "url": "https://www.hltv.org/events/1333/ems-one-katowice-2014"
+    "url": "https://www.hltv.org/events/1333/ems-one-katowice-2014",
+    "representation": "PL",
+    "tone": "#75b3ff",
+    "lineup": ["TaZ", "NEO", "pashaBiceps", "Snax", "byali"]
   },
   {
     "id": "cologne-2014",
@@ -45,7 +51,10 @@
     "series": "ESL One",
     "gameId": "csgo",
     "prize": 250000,
-    "url": "https://www.hltv.org/events/1444/esl-one-cologne-2014"
+    "url": "https://www.hltv.org/events/1444/esl-one-cologne-2014",
+    "representation": "SE",
+    "tone": "#46c5ff",
+    "lineup": ["f0rest", "GeT_RiGhT", "Xizt", "Fifflaren", "friberg"]
   },
   {
     "id": "jonkoping-2014",
@@ -61,7 +70,10 @@
     "series": "DreamHack",
     "gameId": "csgo",
     "prize": 250000,
-    "url": "https://www.hltv.org/events/1553/dreamhack-winter-2014"
+    "url": "https://www.hltv.org/events/1553/dreamhack-winter-2014",
+    "representation": "FR",
+    "tone": "#f56044",
+    "lineup": ["shox", "kioShiMa", "NBK-", "SmithZz", "Happy"]
   },
   {
     "id": "katowice-2015",
@@ -77,7 +89,10 @@
     "series": "ESL One",
     "gameId": "csgo",
     "prize": 250000,
-    "url": "https://www.hltv.org/events/1611/esl-one-katowice-2015"
+    "url": "https://www.hltv.org/events/1611/esl-one-katowice-2015",
+    "representation": "SE",
+    "tone": "#66a7ff",
+    "lineup": ["pronax", "olofmeister", "flusha", "JW", "KRIMZ"]
   },
   {
     "id": "cologne-2015",
@@ -93,7 +108,10 @@
     "series": "ESL One",
     "gameId": "csgo",
     "prize": 250000,
-    "url": "https://www.hltv.org/events/1666/esl-one-cologne-2015"
+    "url": "https://www.hltv.org/events/1666/esl-one-cologne-2015",
+    "representation": "SE",
+    "tone": "#5bc8ee",
+    "lineup": ["pronax", "olofmeister", "flusha", "JW", "KRIMZ"]
   },
   {
     "id": "cluj-napoca-2015",
@@ -109,7 +127,10 @@
     "series": "DreamHack",
     "gameId": "csgo",
     "prize": 250000,
-    "url": "https://www.hltv.org/events/1617/dreamhack-open-cluj-napoca-2015"
+    "url": "https://www.hltv.org/events/1617/dreamhack-open-cluj-napoca-2015",
+    "representation": "FR",
+    "tone": "#f39742",
+    "lineup": ["kioShiMa", "kennyS", "NBK-", "apEX", "Happy"]
   },
   {
     "id": "columbus-2016",
@@ -125,7 +146,10 @@
     "series": "MLG",
     "gameId": "csgo",
     "prize": 1000000,
-    "url": "https://www.hltv.org/events/2027/mlg-columbus-2016"
+    "url": "https://www.hltv.org/events/2027/mlg-columbus-2016",
+    "representation": "BR",
+    "tone": "#60c4ff",
+    "lineup": ["fnx", "FalleN", "fer", "coldzera", "TACO"]
   },
   {
     "id": "cologne-2016",
@@ -141,7 +165,10 @@
     "series": "ESL One",
     "gameId": "csgo",
     "prize": 1000000,
-    "url": "https://www.hltv.org/events/2062/esl-one-cologne-2016"
+    "url": "https://www.hltv.org/events/2062/esl-one-cologne-2016",
+    "representation": "BR",
+    "tone": "#54ccfc",
+    "lineup": ["fnx", "FalleN", "fer", "coldzera", "TACO"]
   },
   {
     "id": "atlanta-2017",
@@ -157,7 +184,10 @@
     "series": "ELEAGUE",
     "gameId": "csgo",
     "prize": 1000000,
-    "url": "https://www.hltv.org/events/2471/eleague-major-2017"
+    "url": "https://www.hltv.org/events/2471/eleague-major-2017",
+    "representation": "DK",
+    "tone": "#d29aff",
+    "lineup": ["Xyp9x", "dupreeh", "gla1ve", "dev1ce", "Kjaerbye"]
   },
   {
     "id": "krakow-2017",
@@ -173,7 +203,10 @@
     "series": "PGL Major",
     "gameId": "csgo",
     "prize": 1000000,
-    "url": "https://www.hltv.org/events/2720/pgl-major-krakow-2017"
+    "url": "https://www.hltv.org/events/2720/pgl-major-krakow-2017",
+    "representation": "KZ",
+    "tone": "#f86879",
+    "lineup": ["AdreN", "Zeus", "Dosia", "mou", "HObbit"]
   },
   {
     "id": "boston-2018",
@@ -189,7 +222,10 @@
     "series": "ELEAGUE",
     "gameId": "csgo",
     "prize": 1000000,
-    "url": "https://www.hltv.org/events/3247/eleague-major-2018"
+    "url": "https://www.hltv.org/events/3247/eleague-major-2018",
+    "representation": "US",
+    "tone": "#6cb8ff",
+    "lineup": ["Skadoodle", "RUSH", "tarik", "autimatic", "Stewie2K"]
   },
   {
     "id": "london-2018",
@@ -205,7 +241,10 @@
     "series": "FACEIT",
     "gameId": "csgo",
     "prize": 1000000,
-    "url": "https://www.hltv.org/events/3564/faceit-major-2018"
+    "url": "https://www.hltv.org/events/3564/faceit-major-2018",
+    "representation": "DK",
+    "tone": "#e67043",
+    "lineup": ["Xyp9x", "dupreeh", "gla1ve", "dev1ce", "Magisk"]
   },
   {
     "id": "katowice-2019",
@@ -221,7 +260,10 @@
     "series": "Intel Extreme Masters",
     "gameId": "csgo",
     "prize": 1000000,
-    "url": "https://www.hltv.org/events/3883/iem-katowice-2019"
+    "url": "https://www.hltv.org/events/3883/iem-katowice-2019",
+    "representation": "DK",
+    "tone": "#78bfff",
+    "lineup": ["Xyp9x", "dupreeh", "gla1ve", "dev1ce", "Magisk"]
   },
   {
     "id": "berlin-2019",
@@ -237,7 +279,10 @@
     "series": "StarLadder",
     "gameId": "csgo",
     "prize": 1000000,
-    "url": "https://www.hltv.org/events/4443/starladder-major-berlin-2019"
+    "url": "https://www.hltv.org/events/4443/starladder-major-berlin-2019",
+    "representation": "DK",
+    "tone": "#ff4653",
+    "lineup": ["Xyp9x", "dupreeh", "gla1ve", "dev1ce", "Magisk"]
   },
   {
     "id": "stockholm-2021",
@@ -253,7 +298,10 @@
     "series": "PGL Major",
     "gameId": "csgo",
     "prize": 2000000,
-    "url": "https://www.hltv.org/events/4866/pgl-major-stockholm-2021"
+    "url": "https://www.hltv.org/events/4866/pgl-major-stockholm-2021",
+    "representation": "RU",
+    "tone": "#b383ff",
+    "lineup": ["s1mple", "electroNic", "Boombl4", "Perfecto", "b1t"]
   },
   {
     "id": "antwerp-2022",
@@ -269,7 +317,10 @@
     "series": "PGL Major",
     "gameId": "csgo",
     "prize": 1000000,
-    "url": "https://www.hltv.org/events/6372/pgl-major-antwerp-2022"
+    "url": "https://www.hltv.org/events/6372/pgl-major-antwerp-2022",
+    "representation": "EU",
+    "tone": "#e2c15c",
+    "lineup": ["karrigan", "rain", "Twistzz", "ropz", "broky"]
   },
   {
     "id": "rio-2022",
@@ -285,7 +336,10 @@
     "series": "Intel Extreme Masters",
     "gameId": "csgo",
     "prize": 1250000,
-    "url": "https://www.hltv.org/events/6586/iem-rio-major-2022"
+    "url": "https://www.hltv.org/events/6586/iem-rio-major-2022",
+    "representation": "RU",
+    "tone": "#ffba51",
+    "lineup": ["FL1T", "Qikert", "Jame", "n0rb3r7", "fame"]
   },
   {
     "id": "paris-2023",
@@ -301,7 +355,10 @@
     "series": "BLAST",
     "gameId": "csgo",
     "prize": 1250000,
-    "url": "https://www.hltv.org/events/6793/blasttv-paris-major-2023"
+    "url": "https://www.hltv.org/events/6793/blasttv-paris-major-2023",
+    "representation": "EU",
+    "tone": "#f99ddd",
+    "lineup": ["apEX", "dupreeh", "Magisk", "ZywOo", "Spinx"]
   },
   {
     "id": "copenhagen-2024",
@@ -317,7 +374,10 @@
     "series": "PGL Major",
     "gameId": "cs2",
     "prize": 1250000,
-    "url": "https://www.hltv.org/events/7148/pgl-cs2-major-copenhagen-2024"
+    "url": "https://www.hltv.org/events/7148/pgl-cs2-major-copenhagen-2024",
+    "representation": "EU",
+    "tone": "#72cef9",
+    "lineup": ["Aleksib", "iM", "b1t", "jL", "w0nderful"]
   },
   {
     "id": "shanghai-2024",
@@ -333,7 +393,10 @@
     "series": "Perfect World",
     "gameId": "cs2",
     "prize": 1250000,
-    "url": "https://www.hltv.org/events/7524/perfect-world-shanghai-major-2024"
+    "url": "https://www.hltv.org/events/7524/perfect-world-shanghai-major-2024",
+    "representation": "RU",
+    "tone": "#ff4a49",
+    "lineup": ["chopper", "sh1ro", "magixx", "zont1x", "donk"]
   },
   {
     "id": "austin-2025",
@@ -349,7 +412,10 @@
     "series": "BLAST",
     "gameId": "cs2",
     "prize": 1250000,
-    "url": "https://www.hltv.org/events/7902/blasttv-austin-major-2025"
+    "url": "https://www.hltv.org/events/7902/blasttv-austin-major-2025",
+    "representation": "EU",
+    "tone": "#ff953b",
+    "lineup": ["apEX", "ropz", "ZywOo", "flameZ", "mezii"]
   },
   {
     "id": "budapest-2025",
@@ -365,7 +431,10 @@
     "series": "StarLadder",
     "gameId": "cs2",
     "prize": 1250000,
-    "url": "https://www.hltv.org/events/8042/starladder-budapest-major-2025"
+    "url": "https://www.hltv.org/events/8042/starladder-budapest-major-2025",
+    "representation": "EU",
+    "tone": "#ff8c4b",
+    "lineup": ["apEX", "ropz", "ZywOo", "flameZ", "mezii"]
   },
   {
     "id": "cologne-2026",
@@ -381,7 +450,10 @@
     "series": "Intel Extreme Masters",
     "gameId": "cs2",
     "prize": 1250000,
-    "url": "https://www.hltv.org/events/8301/iem-cologne-major-2026"
+    "url": "https://www.hltv.org/events/8301/iem-cologne-major-2026",
+    "representation": "EU",
+    "tone": "#93ceff",
+    "lineup": ["karrigan", "NiKo", "TeSeS", "m0NESY", "kyousuke"]
   },
   {
     "id": "singapore-2026",
@@ -397,6 +469,9 @@
     "series": "PGL Major",
     "gameId": "cs2",
     "prize": 1250000,
-    "url": "https://www.hltv.org/events/8302/pgl-major-singapore-2026"
+    "url": "https://www.hltv.org/events/8302/pgl-major-singapore-2026",
+    "representation": "BR",
+    "tone": "#55e3a2",
+    "lineup": ["FalleN", "yuurih", "YEKINDAR", "KSCERATO", "molodoy"]
   }
 ]

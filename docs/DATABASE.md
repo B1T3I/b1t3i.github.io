@@ -88,3 +88,11 @@ As credenciais são exclusivas do servidor. Proprietários e papéis BYPASSRLS p
 Em futuras rotas, envolver o manipulador com `protect('edit', handler)` ou `protect('manage', handler)`. A função usa SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY para validar o token Bearer em /auth/v1/user. Consulta o perfil habilitado pelo UUID no servidor. READER não escreve, EDITOR edita e ADMIN pode administrar. O perfil nasce desabilitado. Não usar metadados enviados pelo visitante para conceder função. Nenhuma rota pública de alteração foi criada. Instância remota, sessões reais e políticas do papel hospedado ainda requerem validação.
 
 Referências técnicas incluem [Prisma Migrate 6](https://www.prisma.io/docs/orm/v6/prisma-migrate/getting-started), [Supabase com Prisma](https://supabase.com/docs/guides/database/prisma), [validação de usuário](https://supabase.com/docs/reference/javascript/auth-getuser) e [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
+## Etapa 04 · pôsteres e quintetos
+
+A migração [003](../prisma/migrations/202612200003_major_posters/migration.sql) adiciona eventLogo à edição e badge e representation à participação. A identidade da equipe e a bandeira ficam vinculadas à edição. As colunas são opcionais para preservar registros históricos sem evidência. A consulta exige os elementos essenciais dos pôsteres publicados. Os arquivos fotográficos usam artId e MediaAsset. Os caminhos das marcas apontam para a coleção local.
+
+Para atualizar uma instalação 0.2.0 em desenvolvimento execute `npm run db:migrate`, `npm run db:generate`, `npm run db:seed` e `npm run test:db`. O seed atualiza imagens e cores das edições, dados visuais e rosterId das participações campeãs e créditos das novas cidades. As demais relações anteriores permanecem. Ao cadastrar uma edição, confirmar os cinco atletas da final, definir a bandeira competitiva através da classificação do evento, conferir a fonte e preparar as imagens locais. Validar os registros, executar novamente o seed e comparar as duas origens.
+
+A galeria ordena pela data final. As fichas individuais mantêm generateStaticParams com dynamicParams desativado. Atualizações das fichas exigem novo build. A Home continua exibindo os quatro destaques editoriais.

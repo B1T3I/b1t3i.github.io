@@ -181,6 +181,7 @@ model TournamentSeries {
 }
 
 model TournamentEdition {
+  eventLogo              String?
   id                     String                  @id
   createdAt              DateTime                @default(now())
   updatedAt              DateTime                @updatedAt
@@ -223,9 +224,11 @@ model TournamentEdition {
 }
 
 model TournamentParticipant {
-  id        String   @id
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  representation String?
+  badge          String?
+  id             String   @id
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   editionId    String
   gameId       String

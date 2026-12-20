@@ -1,6 +1,6 @@
 # CS Legacy
 
-Acervo em português sobre a história competitiva do Counter-Strike. A versão 0.2.0 abre com o primeiro Major da FURIA e reúne Majors, perfis, dinastias e a memória do cenário brasileiro. A Home é o foco da primeira etapa.
+Acervo em português sobre a história competitiva do Counter-Strike. A versão 0.3.0 abre com o primeiro Major da FURIA e reúne Majors, perfis, dinastias e a memória do cenário brasileiro. A Home é o foco da primeira etapa.
 
 [Tarefas](docs/TASKS.md) · [Roadmap](docs/ROADMAP.md) · [Decisões](docs/DECISIONS.md)
 
@@ -12,7 +12,7 @@ O CS Legacy nasceu na disciplina de Introdução à Tecnologia Web do curso de S
 
 Uma pergunta orienta a seleção da Home. Como o mesmo quinteto brasileiro venceu dois Majors em 2016 por organizações diferentes? A resposta passa pelas trajetórias dos jogadores, pelas mudanças de equipe e pelas partidas que marcaram cada época. O acervo conecta essas histórias e identifica a edição de cada campeonato, o contexto das fotografias e as fontes dos resultados.
 
-Na versão 0.2.0, a Home reúne quatro Majors históricos, oito perfis de jogadores, seis eras competitivas, seis momentos e um especial brasileiro. A busca funciona pelo teclado e o carrossel aceita toque e redução de movimento. As fichas são prévias. A galeria completa e as novas ferramentas interativas estão no [roadmap](docs/ROADMAP.md).
+Na versão 0.3.0, a Home reúne quatro Majors históricos, oito perfis de jogadores, seis eras competitivas, seis momentos e um especial brasileiro. A busca funciona pelo teclado e o carrossel aceita toque e redução de movimento. As fichas são prévias. A [galeria local](http://localhost:3000/majors) reúne as 25 edições até Singapura 2026. Acesse [conquistas brasileiras](http://localhost:3000/majors?br=1), [linha do tempo](http://localhost:3000/majors?aba=tempo) ou [Hall da Fama](http://localhost:3000/majors?aba=hall). As fichas completas continuam no [roadmap](docs/ROADMAP.md).
 
 O projeto é independente, educacional e sem fins comerciais. A interface usa Next.js e TypeScript, com dados locais e exportação estática para [GitHub Pages](docs/DEPLOYMENT.md).
 
@@ -62,7 +62,7 @@ A Home inicia em modo local, sem credenciais. Para PostgreSQL 17 ou Supabase de 
 | `tests`, `.github/workflows`                            | Testes, CI e geração de capturas em `outputs/` |
 | `docs`                                                  | Evidências, decisões, fontes e pendências      |
 
-Stack principal em 0.2.0: Next.js 16.5.3, React e React DOM 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5, Embla 8.6.0, Lucide React 0.562.0, clsx 2.1.1, tailwind-merge 3.7.3 e Zod 4.6.7. Ferramentas: Prisma CLI 6.19.3, ESLint 9.39.5, Prettier 3.10.3, Vitest 4.1.12, React Testing Library 16.3.3 e Playwright 1.66.1. Consulte o lockfile para o grafo completo.
+Stack principal em 0.3.0: Next.js 16.5.3, React e React DOM 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5, Embla 8.6.0, Lucide React 0.562.0, clsx 2.1.1, tailwind-merge 3.7.3 e Zod 4.6.7. Ferramentas: Prisma CLI 6.19.3, ESLint 9.39.5, Prettier 3.10.3, Vitest 4.1.12, React Testing Library 16.3.3 e Playwright 1.66.1. Consulte o lockfile para o grafo completo.
 
 ## Revisão editorial
 

@@ -1,3 +1,4 @@
+import { localEditions } from '@/repositories/major-local'
 import { expect, test } from 'vitest'
 import { matches } from '@/validations/search'
 import { archive } from '@/repositories/local'
@@ -55,7 +56,7 @@ test('as fotografias licenciadas têm crédito, termos e uso no acervo', async (
   const data = await homeData()
   const paths = [
     ...data.categories.map((c) => c.image),
-    ...(await archive.majors.list()).map((m) => m.art),
+    ...localEditions().map((m) => m.art),
     ...data.players.map((p) => p.image),
     ...data.slides.map((s) => s.image),
   ]
