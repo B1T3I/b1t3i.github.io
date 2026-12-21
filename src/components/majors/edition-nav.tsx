@@ -1,59 +1,100 @@
 'use client'
-import {useEffect,useRef,useState} from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import {ArrowLeft} from 'lucide-react'
-export function EditionNav(){
- const [active,setActive]=useState('visao-geral')
- const nav=useRef<HTMLElement>(null)
- useEffect(()=>{
- const bar=nav.current!
- const links=Array.from(bar.querySelectorAll('a'))
- const sections=links.map(a=>document.getElementById(a.hash.slice(1))!)
- const sync=()=>{
- const edge=bar.getBoundingClientRect().bottom+60
- const section=sections.filter(s=>s&&s.getBoundingClientRect().top<=edge).at(-1)
- setActive(section?.id??'visao-geral')
- }
- sync()
- window.addEventListener('scroll',sync,{passive:true})
- window.addEventListener('resize',sync)
- return ()=>{window.removeEventListener('scroll',sync);window.removeEventListener('resize',sync)}
- },[])
- useEffect(()=>{
- const link=nav.current?.querySelector<HTMLElement>('[aria-current]')
- if(link&&nav.current)nav.current.scrollLeft=link.offsetLeft-(nav.current.clientWidth-link.clientWidth)/2
- },[active])
- return <nav className="chapter-nav" aria-label="Seções do campeonato" ref={nav}>
- {Object.entries({'visao-geral':'Visão geral',campeoes:'Campeões',participantes:'Participantes',resultados:'Resultados',playoffs:'Playoffs',final:'Grande final',estatisticas:'Estatísticas',historia:'História e momentos'}).map(([id,label])=><a href={'#'+id} key={id} aria-current={active===id?'location':undefined}>{label}</a>)}
- </nav>
+import { ArrowLeft } from 'lucide-react'
+export function EditionNav() {
+  const [active, setActive] = useState('visao-geral')
+  const nav = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const bar = nav.current!
+    const links = Array.from(bar.querySelectorAll('a'))
+    const sections = links.map((a) => document.getElementById(a.hash.slice(1))!)
+    const sync = () => {
+      const edge = bar.offsetHeight + (document.querySelector('.header')?.clientHeight ?? 0) + 72
+      const section = sections.filter((s) => s && s.getBoundingClientRect().top <= edge).at(-1)
+      setActive(section?.id ?? 'visao-geral')
+    }
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    return () => {
+      window.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+    }
+  }, [])
+  useEffect(() => {
+    const link = nav.current?.querySelector<HTMLElement>('[aria-current]')
+    if (link && nav.current)
+      nav.current.scrollLeft = link.offsetLeft - (nav.current.clientWidth - link.clientWidth) / 2
+  }, [active])
+  return (
+    <nav className="chapter-nav" aria-label="Seções do campeonato" ref={nav}>
+      {Object.entries({
+        'visao-geral': 'Visão geral',
+        campeoes: 'Campeões',
+        historia: 'Momentos',
+        playoffs: 'Playoffs',
+        final: 'Grande final',
+        participantes: 'Participantes',
+        resultados: 'Resultados',
+        estatisticas: 'Estatísticas',
+      }).map(([id, label]) => (
+        <a href={'#' + id} key={id} aria-current={active === id ? 'location' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+  )
 }
-const key='cs-gallery'
-export function useGalleryReturn(){
- useEffect(()=>{
- const store=(event:MouseEvent)=>{
- const link=(event.target as Element).closest('a')
- if(link?.pathname.startsWith('/majors/'))try{sessionStorage.setItem(key,JSON.stringify({url:location.pathname+location.search,y:scrollY}))}catch{}
- }
- document.addEventListener('click',store,true)
- let frame=0
- try{
- const state=JSON.parse(sessionStorage.getItem(key)??'null')
- if(state?.restore&&state.url===location.pathname+location.search){
- sessionStorage.removeItem(key)
- frame=requestAnimationFrame(()=>window.scrollTo({top:state.y,behavior:'instant'}))
- }
- }catch{}
- return ()=>{cancelAnimationFrame(frame);document.removeEventListener('click',store,true)}
- },[])
+const key = 'cs-gallery'
+export function useGalleryReturn() {
+  useEffect(() => {
+    const store = (event: MouseEvent) => {
+      const link = (event.target as Element).closest('a')
+      if (link?.pathname.startsWith('/majors/'))
+        try {
+          sessionStorage.setItem(
+            key,
+            JSON.stringify({ url: location.pathname + location.search, y: scrollY }),
+          )
+        } catch {}
+    }
+    document.addEventListener('click', store, true)
+    let frame = 0
+    try {
+      const state = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+      if (state?.restore && state.url === location.pathname + location.search) {
+        sessionStorage.removeItem(key)
+        frame = requestAnimationFrame(() => window.scrollTo({ top: state.y, behavior: 'instant' }))
+      }
+    } catch {}
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener('click', store, true)
+    }
+  }, [])
 }
-export function ReturnLink(){
- const [url,setUrl]=useState('/majors')
- useEffect(()=>{
- try{const state=JSON.parse(sessionStorage.getItem(key)??'null')
- if(state&&/^\/majors\/?(\?|$)/.test(state.url))queueMicrotask(()=>setUrl(state.url))}catch{}
- },[])
- return <Link href={url} className="button secondary" onClick={()=>{
- try{const state=JSON.parse(sessionStorage.getItem(key)??'null')
- if(state)sessionStorage.setItem(key,JSON.stringify({...state,restore:true}))}catch{}
- }}><ArrowLeft size={16}/>Voltar à galeria</Link>
+export function ReturnLink() {
+  const [url, setUrl] = useState('/majors')
+  useEffect(() => {
+    try {
+      const state = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+      if (state && /^\/majors\/?(\?|$)/.test(state.url)) queueMicrotask(() => setUrl(state.url))
+    } catch {}
+  }, [])
+  return (
+    <Link
+      href={url}
+      className="button secondary"
+      onClick={() => {
+        try {
+          const state = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+          if (state) sessionStorage.setItem(key, JSON.stringify({ ...state, restore: true }))
+        } catch {}
+      }}
+    >
+      <ArrowLeft size={16} />
+      Voltar à galeria
+    </Link>
+  )
 }

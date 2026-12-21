@@ -5,6 +5,11 @@ import { money, date, country } from '@/services/major-domain'
 import { Container, Button } from '@/components/ui/primitives'
 import { ImageWithFallback } from '@/components/shared/image-with-fallback'
 import '../gallery.css'
+import { MajorExhibit } from '@/components/majors/exhibit'
+import { siteUrl } from '@/lib/seo/site'
+import './exhibit.css'
+
+const pilot = 'cologne-2016'
 export const dynamicParams = false
 export async function generateStaticParams() {
   return (await gallery()).map((e) => ({ slug: e.id }))
@@ -15,10 +20,36 @@ async function find({ params }: Props) {
   return (await gallery()).find((e) => e.id === slug) ?? notFound()
 }
 export async function generateMetadata(props: Props) {
-  return temporary((await find(props)).name)
+  const e = await find(props)
+  if (e.id !== pilot) return temporary(e.name)
+  const description =
+    e.name +
+    ' · ' +
+    e.champion +
+    ' ' +
+    e.score +
+    ' ' +
+    e.runner +
+    '. A campanha, os mapas da decisão e o MVP ' +
+    e.mvp +
+    '.'
+  const url = siteUrl ? new URL('/majors/' + e.id + '/', siteUrl).href : undefined
+  return {
+    title: e.name,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: e.name,
+      description,
+      url,
+      locale: 'pt_BR',
+      images: siteUrl ? [e.art] : undefined,
+    },
+  }
 }
 export default async function Page(props: Props) {
   const e = await find(props)
+  if (e.id === pilot) return <MajorExhibit edition={e} />
   return (
     <article className="museum dossier">
       <div className="edition-banner">
