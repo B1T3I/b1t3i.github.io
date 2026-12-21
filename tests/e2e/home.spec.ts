@@ -227,12 +227,13 @@ for (const width of [390, 1366]) {
     await expect(page.locator('#fontes')).toHaveText('Créditos e fontes')
     await expect(page.locator('.credits section')).toHaveCount(7)
     await expect(page.locator('.credits a[href*="creativecommons.org"]')).toHaveCount(
-      photos.length + 1,
+      photos.filter((photo) => photo.status === 'autorizada').length + 1,
     )
     const links = await page
       .locator('.credits a')
       .evaluateAll((els) => els.map((e) => e.getAttribute('href')))
     const license = '/logos/participants/LICENSE'
+    for (const photo of photos) expect(links).toContain(photo.page)
     expect(links).toContain(license)
     expect(links.every((link) => link === license || link?.startsWith('https://'))).toBeTruthy()
     expect((await page.request.get(license)).ok()).toBe(true)

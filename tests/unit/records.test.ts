@@ -33,6 +33,10 @@ test.each(editions)('Inscrições, premiação e campanha em $id', (e) => {
   expect(champion).toMatchObject({ id: e.champion, country: e.representation, place: '1' })
   expect(runner).toMatchObject({ id: e.runner, place: '2' })
   const starters = champion.players.filter((p) => !p.sub)
+  const portraits = feature?.portraits ?? {}
+  expect(Object.keys(portraits).sort()).toEqual(starters.map((p) => p.nick).sort())
+  expect(new Set(Object.values(portraits)).size).toBe(starters.length)
+  for (const path of Object.values(portraits)) expect(existsSync('public' + path), path).toBe(true)
   expect(starters.map((p) => p.nick).sort()).toEqual([...e.lineup].sort())
   expect(starters.every((p) => p.fullName && p.nationality)).toBe(true)
   expect(starters.map((p) => p.nick)).toContain(e.mvp)

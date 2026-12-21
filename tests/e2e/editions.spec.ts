@@ -73,6 +73,7 @@ test('Galeria em 360 e 1366 px · cores, títulos e caminhos dos 25 campeões', 
   for (const e of editions) {
     await page.goto('/majors/' + e.id, { waitUntil: 'domcontentloaded' })
     await expect(page.locator('h1')).toHaveText(e.name)
+    await expect(page.locator('.roster .portrait img')).toHaveCount(5)
     await expect(page.locator('.champion-seal')).toHaveCount(e.brazil ? 1 : 0)
     await expect(page.locator('.bracket-game.path-on').first()).toBeVisible()
     await expect(page.locator('.journey li:last-child')).toContainText('Final')

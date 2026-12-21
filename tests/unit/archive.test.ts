@@ -72,14 +72,25 @@ test('as fotografias licenciadas têm crédito, termos e uso no acervo', async (
   expect(new Set(credits.map((c) => c.id)).size).toBe(credits.length)
   const credited = new Set(credits.map((c) => c.path))
   for (const path of paths) {
-    if (path?.startsWith('/images/historical/')) expect(credited.has(path), path).toBe(true)
+    if (path?.startsWith('/images/historical/') || path?.startsWith('/images/players/archive/'))
+      expect(credited.has(path), path).toBe(true)
   }
   for (const c of credits) {
     expect(paths).toContain(c.path)
     expect(existsSync('public' + c.path)).toBe(true)
     expect(c.author).toBeTruthy()
-    expect(new URL(c.terms).hostname).toBe('creativecommons.org')
-    expect(['commons.wikimedia.org', 'www.flickr.com']).toContain(new URL(c.page).hostname)
+    expect(new URL(c.page).protocol).toBe('https:')
+    if (c.status === 'pendente') {
+      expect(c.path).toMatch(/^\/images\/players\/archive\//)
+      expect(c.license).toBe('Direitos reservados')
+      expect(c.terms).toBe(c.page)
+      expect(['blast.tv', 'www.cybersport.ru']).toContain(new URL(c.page).hostname)
+      expect(['assets.blast.tv', 'images.cybersport.ru']).toContain(new URL(c.file).hostname)
+    } else {
+      expect(c.status).toBe('autorizada')
+      expect(new URL(c.terms).hostname).toBe('creativecommons.org')
+      expect(['commons.wikimedia.org', 'www.flickr.com']).toContain(new URL(c.page).hostname)
+    }
   }
 })
 

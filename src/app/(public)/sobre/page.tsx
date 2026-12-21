@@ -10,7 +10,7 @@ const groups = [
   [
     'Fotografias de jogadores',
     ['players'],
-    'Também usamos retratos de arquivo de FalleN, coldzera, s1mple, NiKo e dev1ce. Os uniformes nas imagens de arquivo não indicam vínculo atual.',
+    'Os retratos de arquivo podem vir de outra fase da carreira. O uniforme da foto não determina a equipe inscrita no Major. Para fotos de perfil sem fotógrafo identificado, indicamos a plataforma de origem.',
   ],
   [
     'Fotografias de equipes',
@@ -46,7 +46,8 @@ export default async function Page() {
       <h2 id="fontes">Créditos e fontes</h2>
       <p>
         O acervo original é usado com permissão informada pela direção do projeto. Algumas fotos
-        ainda não têm autoria identificada. As adaptações abaixo preservam as licenças indicadas.
+        ainda não têm autoria identificada. As imagens com direitos reservados aguardam autorização
+        para publicação externa.
       </p>
       {groups.map(([label, dirs, note]) => (
         <section key={label}>
@@ -83,7 +84,8 @@ export default async function Page() {
                     {m.date && ' · ' + m.date.split('-').reverse().join('/')}
                   </span>
                   <span>
-                    {m.changes} · <a href={m.terms}>{m.license}</a>
+                    {m.changes} ·{' '}
+                    {m.status === 'pendente' ? m.license : <a href={m.terms}>{m.license}</a>}
                   </span>
                   {m.source !== m.page && <a href={m.source}>Ver original no Flickr</a>}
                 </li>

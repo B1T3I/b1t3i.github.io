@@ -84,6 +84,9 @@ export async function exhibition(e: Poster) {
     winnerMaps,
     team,
     moments,
+    hasArchivePortraits: Object.values(feature?.portraits ?? {}).some(
+      (path) => !path.startsWith('/images/historical/' + e.id + '/'),
+    ),
     teamPhoto: photo?.article?.image ?? feature?.teamPhoto,
     run: record(winner, campaign),
   }

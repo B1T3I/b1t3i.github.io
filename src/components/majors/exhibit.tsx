@@ -191,6 +191,12 @@ function Champions({ e, data: d }: Props) {
           )}
         </div>
       </div>
+      {d.hasArchivePortraits && (
+        <p className="data-note">
+          Os retratos de arquivo identificam os jogadores. A data e o uniforme podem ser de outra
+          fase da carreira.
+        </p>
+      )}
       {d.members.some((p) => p.maps < d.winnerMaps) && (
         <p className="data-note">
           Cobertura parcial. Os números abaixo consideram apenas os mapas com registro individual,
@@ -207,7 +213,7 @@ function Champions({ e, data: d }: Props) {
               <div className="athlete-head">
                 {portrait ? (
                   <div className="portrait">
-                    <Photo src={portrait} sizes="56px" alt={p.nick} />
+                    <Photo src={portrait} sizes="56px" alt={'Retrato de ' + p.nick} />
                   </div>
                 ) : (
                   <span className="type-mark" aria-hidden="true">

@@ -22,11 +22,8 @@ Thumbs.db
 *.local
 *.tmp
 
-# Planejamento, instruções e material de trabalho local
-*.md
-*.mdx
-!/README.md
-/docs/
+# Instruções do agente e material de trabalho local
+/AGENTS.md
 /references/
 /artifacts/
 .codex/

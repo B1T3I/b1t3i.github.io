@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
 import assert from 'node:assert/strict'
 
-const dir = 'artifacts/audit/editions/block3'
+const dir = 'artifacts/audit/editions/block3/portraits'
 mkdirSync(dir, { recursive: true })
 const slugs = readdirSync('out/majors', { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(d.parentPath, d.name, 'index.html')))
@@ -49,6 +49,14 @@ try {
     for (const [view, selector] of views) {
       await page.goto('http://127.0.0.1/majors/' + view)
       await page.locator(selector).first().waitFor()
+      if (selector === '.exhibit') {
+        const portraits = page.locator('.roster .portrait img')
+        assert.equal(await portraits.count(), 5, view)
+        const sources = await portraits.evaluateAll((nodes) =>
+          nodes.map((img) => img.getAttribute('src')),
+        )
+        assert.equal(new Set(sources).size, 5, view)
+      }
       await page.evaluate(() => document.fonts.ready)
       const result = await page.evaluate(async () => {
         const imgs = Array.from(document.querySelectorAll('main img'))
@@ -81,6 +89,10 @@ try {
       if (
         [
           'katowice-2019/',
+          'jonkoping-2013/',
+          'singapore-2026/',
+          'boston-2018/',
+          'cologne-2026/',
           'cologne-2016/',
           'paris-2023/',
           'berlin-2019/',
@@ -103,7 +115,7 @@ try {
           })
         }
         await capture('#campeoes', '')
-        if (view === 'katowice-2019/') await capture('#campeoes .roster', '-roster')
+        await capture('#campeoes .roster', '-roster')
       }
     }
     await page.close()
