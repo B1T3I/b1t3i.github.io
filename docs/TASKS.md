@@ -97,5 +97,5 @@ Estados adotados: Pendente, Em andamento, Bloqueado, Implementado e Verificado. 
 - Feito — 105 vagas resolvidas, 125 de 125 retratos nas 25 fichas. Há 59 WebP novos e 28 reutilizações de fotos do acervo anterior. Zero iniciais nas formações campeãs.
 - Documentação — retiradas as quatro regras gerais para Markdown, MDX, README e docs. Revisados 19 documentos. Removidos um caminho pessoal e um exemplo de conexão. git check-ignore e git status confirmaram a elegibilidade das fontes e a proteção das áreas privadas.
 - Evidência — db:validate, typecheck, lint, 73 testes unitários, build local, build:pages e 35 testes de navegador aprovados. A conferência visual registrou 4.004 carregamentos em 56 vistas sem erro. Ver [testes](TESTING.md).
-- Faltam autorizações para publicar 57 imagens de perfil e as lacunas não relacionadas aos retratos da [matriz](MAJORS-COVERAGE.md). Nenhuma alteração no banco.
-- Próximo passo — conferir as autorizações antes de qualquer publicação. Aguardar orientação do diretor. Etapa 06 não iniciada.
+- A direção confirmou a autorização para os 57 retratos. Permanecem as lacunas não relacionadas aos retratos da [matriz](MAJORS-COVERAGE.md). Nenhuma alteração no banco.
+- Próximo passo — validar a publicação da versão 0.4.0 no GitHub Pages. Etapa 06 não iniciada.

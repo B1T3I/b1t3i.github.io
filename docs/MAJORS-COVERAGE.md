@@ -46,4 +46,4 @@ As 125 inscrições campeãs têm retrato. A última coluna conta os 20 registro
 
 - As 105 vagas correspondiam a 71 jogadores. Foram acrescentados 59 arquivos que cobrem 77 vagas. As outras 28 usam fotos já disponíveis no acervo.
 - Os retratos não determinam a organização, a data nem a escalação. A seção informa quando há imagens de arquivo. O Hall pode reaproveitar a fotografia de outra conquista do jogador.
-- Não há vagas sem imagem. Há uma pendência de autorização para publicação externa em 57 dos 59 novos arquivos. A [relação por fotógrafo ou fornecedor](SOURCES.md) e o [catálogo completo](../src/data/media.json) distinguem identificação de licença.
+- Não há vagas sem imagem. A direção confirmou a autorização para publicar os 57 retratos com direitos reservados. A [relação por fotógrafo ou fornecedor](SOURCES.md) e o [catálogo completo](../src/data/media.json) distinguem identificação de licença.

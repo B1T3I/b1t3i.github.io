@@ -46,8 +46,8 @@ export default async function Page() {
       <h2 id="fontes">Créditos e fontes</h2>
       <p>
         O acervo original é usado com permissão informada pela direção do projeto. Algumas fotos
-        ainda não têm autoria identificada. As imagens com direitos reservados aguardam autorização
-        para publicação externa.
+        ainda não têm autoria identificada. A direção confirmou a autorização para publicar os 57
+        retratos de perfil com direitos reservados.
       </p>
       {groups.map(([label, dirs, note]) => (
         <section key={label}>
@@ -85,7 +85,11 @@ export default async function Page() {
                   </span>
                   <span>
                     {m.changes} ·{' '}
-                    {m.status === 'pendente' ? m.license : <a href={m.terms}>{m.license}</a>}
+                    {m.status === 'autorizada pela direção' ? (
+                      m.license
+                    ) : (
+                      <a href={m.terms}>{m.license}</a>
+                    )}
                   </span>
                   {m.source !== m.page && <a href={m.source}>Ver original no Flickr</a>}
                 </li>

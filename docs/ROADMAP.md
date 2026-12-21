@@ -2,7 +2,7 @@
 
 ## Etapa 05 · acervo das 25 edições
 
-As fichas usam o piloto de Cologne 2016. [Cobertura e pendências](MAJORS-COVERAGE.md). Priorizar confirmação das quatro aberturas, autorizações externas para 57 perfis, sete fotos alternativas de campanha, marcas de época e paridade com PostgreSQL. Etapa 06 não iniciada.
+As fichas usam o piloto de Cologne 2016. [Cobertura e pendências](MAJORS-COVERAGE.md). Priorizar confirmação das quatro aberturas, sete fotos alternativas de campanha, marcas de época e paridade com PostgreSQL. Etapa 06 não iniciada.
 
 ## Planejamento anterior à galeria
 

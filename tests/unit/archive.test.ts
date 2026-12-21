@@ -80,7 +80,7 @@ test('as fotografias licenciadas têm crédito, termos e uso no acervo', async (
     expect(existsSync('public' + c.path)).toBe(true)
     expect(c.author).toBeTruthy()
     expect(new URL(c.page).protocol).toBe('https:')
-    if (c.status === 'pendente') {
+    if (c.status === 'autorizada pela direção') {
       expect(c.path).toMatch(/^\/images\/players\/archive\//)
       expect(c.license).toBe('Direitos reservados')
       expect(c.terms).toBe(c.page)
