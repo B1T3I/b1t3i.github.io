@@ -107,6 +107,7 @@ html:has(.exhibit) {
   }
   & .opening-copy {
     position: relative;
+    max-width: 100%;
   }
   & .photo-caption {
     position: absolute;
@@ -161,7 +162,7 @@ html:has(.exhibit) {
   }
   & h1 {
     margin: 23px 0 16px;
-    font: 400 clamp(78px, 7.6vw, 148px)/1.1 var(--display);
+    font: 400 calc(clamp(70px, 7.6vw, 148px) * var(--title-fit))/1.1 var(--display);
     text-transform: uppercase;
     letter-spacing: -0.012em;
   }
@@ -350,6 +351,19 @@ html:has(.exhibit) {
     padding: 16px;
     background: linear-gradient(transparent, #000c);
     font: 700 17px/1 var(--sports);
+  }
+  & .opening-story > div:first-child {
+    align-self: start;
+  }
+  & .journey strong {
+    white-space: nowrap;
+  }
+  & .roster h3,
+  & .duel > span strong,
+  & .team-list summary > span,
+  & .duel-final div {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   & .journey {
     padding-top: 7px;
@@ -1256,7 +1270,7 @@ html:has(.exhibit) {
       gap: 10px;
     }
     & h1 {
-      font-size: 67px;
+      font-size: calc(67px * var(--title-fit));
     }
     & .opening-details {
       gap: 12px;
@@ -1340,7 +1354,7 @@ html:has(.exhibit) {
     }
     & h1 {
       margin: 15px 0 11px;
-      font-size: 14.25vw;
+      font-size: calc(14.25vw * var(--title-fit));
     }
     & h1 > span {
       font-size: 21px;
@@ -1362,9 +1376,18 @@ html:has(.exhibit) {
       height: 17px;
     }
     & .opening-score {
+      display: grid;
+      grid-template-columns: auto minmax(0, auto) max-content minmax(0, auto) auto;
+      width: fit-content;
+      max-width: 100%;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
       margin: 21px 0;
       gap: 9px;
       font-size: clamp(18px, 5.25vw, 28px);
+    }
+    & .opening-score > span:not(.team-crest) {
+      text-align: right;
     }
     & .opening-score b {
       margin-inline: 2px;

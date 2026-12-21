@@ -99,7 +99,7 @@ test('Filtros, URL, sequência, recordes e fichas', async ({ page }) => {
   for (const href of urls)
     expect(await page.evaluate(async (h) => (await fetch(h)).status, href), href).toBe(200)
   await cards.first().click()
-  await expect(page.locator('.dossier')).toContainText('Stockholm')
+  await expect(page.locator('.exhibit')).toContainText('Stockholm')
   await page.screenshot({ path: folder + '/edition.png', fullPage: true })
   await page.getByText('Voltar à galeria').click()
   await expect(cards).toHaveCount(25)

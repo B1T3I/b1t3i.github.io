@@ -183,6 +183,7 @@ function MatchCard({
       {!compact && (
         <small>
           MD{game.bestOf} · {game.maps.map((p) => p.name).join(' / ')}
+          {game.maps.length < game.x + game.y && ' · Decisão administrativa'}
           <ChevronRight size={16} />
         </small>
       )}

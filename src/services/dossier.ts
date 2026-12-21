@@ -33,7 +33,10 @@ import { getStory, collectionEntries } from './archive'
 import { playerLines, hasTeam, record } from './competition'
 import type { Poster } from './major-domain'
 
-const teamPhotos: Record<string, string> = { 'cologne-2016': 'brasil-2016' }
+const teamPhotos: Record<string, string> = {
+  'cologne-2016': 'brasil-2016',
+  'columbus-2016': 'coldzera-mirage',
+}
 
 export async function exhibition(e: Poster) {
   const [data, scores, links, profiles, photo] = await Promise.all([
@@ -48,6 +51,12 @@ export async function exhibition(e: Poster) {
   const final = matches.find((m) => m.stage === 'Final')
   const campaign = matches.filter((m) => hasTeam(m, winner.id))
   const members = playerLines([winner], campaign, scores)
+  const totalMaps = matches.reduce((n, m) => n + m.maps.length, 0)
+  const sampledMaps = matches.reduce(
+    (n, m) => n + m.maps.filter((_, i) => scores[m.id]?.[i]?.length).length,
+    0,
+  )
+  const winnerMaps = campaign.reduce((n, m) => n + m.maps.length, 0)
   const team = (id: string) => teams.find((t) => t.id === id)!
   const moments = (feature?.moments ?? []).map((moment, i) => {
     const game =
@@ -70,6 +79,9 @@ export async function exhibition(e: Poster) {
     final,
     campaign,
     members,
+    totalMaps,
+    sampledMaps,
+    winnerMaps,
     team,
     moments,
     teamPhoto: photo?.article?.image,

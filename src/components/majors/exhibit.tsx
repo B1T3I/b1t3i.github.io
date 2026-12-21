@@ -27,7 +27,8 @@ function Hero({ e, data: d }: Props) {
   const { feature: f, winner, runner } = d
   const suffix = e.name.endsWith(e.year) ? e.name.slice(0, -4).trim() : e.name
   const head = suffix.split(' ')
-  const city = head.pop()
+  const title = head.splice(head.at(-1) === 'Major' ? -2 : -1).join(' ')
+  const scale = Math.min(1, 11.4 / (title.length + 4.4))
   return (
     <header className="exhibit-hero">
       <div className="trophy-frame">
@@ -54,14 +55,14 @@ function Hero({ e, data: d }: Props) {
               Conquista brasileira
             </div>
           )}
-          <h1>
+          <h1 style={{ '--title-fit': scale } as CSSProperties}>
             <span>
               <span className="edition-emblem">
                 <Photo src={e.logo} sizes="46px" />
               </span>
               {head.join(' ')}
             </span>{' '}
-            {city} <em>{e.year}</em>
+            {title} <em>{e.year}</em>
           </h1>
           <div className="opening-details">
             <span>
@@ -125,6 +126,7 @@ function Journey({ e, data: d }: Props) {
                     <span>
                       <small>
                         {m.stage} {m.round && ' · ' + m.round}
+                        {m.maps.length < m.x + m.y && ' · Decisão administrativa'}
                       </small>
                       {rival.name}
                     </span>
@@ -165,7 +167,7 @@ function Champions({ e, data: d }: Props) {
         <figure>
           <Photo
             src={d.teamPhoto ?? f?.photo ?? e.art}
-            alt={d.teamPhoto ? t.name + ' com o troféu' : (f?.caption ?? e.city)}
+            alt={d.teamPhoto ? t.name + ' na edição de ' + e.year : (f?.caption ?? e.city)}
             sizes="(max-width:760px) 95vw, 50vw"
           />
         </figure>
@@ -189,6 +191,12 @@ function Champions({ e, data: d }: Props) {
           )}
         </div>
       </div>
+      {d.members.some((p) => p.maps < d.winnerMaps) && (
+        <p className="data-note">
+          Cobertura parcial. Os números abaixo consideram apenas os mapas com registro individual,
+          de um total de {d.winnerMaps} disputados pela equipe.
+        </p>
+      )}
       <ul className="roster">
         {t.players.map((p) => {
           const stats = d.members.find((line) => line.id === p.id)
@@ -232,7 +240,9 @@ function Champions({ e, data: d }: Props) {
                 <div className="player-split">
                   <strong>{stats.kills} K</strong>
                   <span>{stats.deaths} D</span>
-                  <span>{stats.maps} mapas</span>
+                  <span>
+                    {stats.maps} {stats.maps === 1 ? 'mapa' : 'mapas'}
+                  </span>
                 </div>
               ) : (
                 <small>{absent}</small>
@@ -250,6 +260,7 @@ function Champions({ e, data: d }: Props) {
           <h3>{e.mvp}</h3>
         </div>
         <p>{f?.mvpStory ?? absent}</p>
+        {!award && <small>Rating · {absent}</small>}
         {award && (
           <a href={award.source}>
             <strong>{decimal(award.rating, 2)}</strong>
@@ -374,9 +385,10 @@ function References({ e, data: d }: Props) {
       <details>
         <summary>Fontes e cobertura do acervo</summary>
         <p>
-          {d.matches.length} séries · {d.matches.reduce((n, m) => n + m.maps.length, 0)} mapas. As
-          fichas de partida incluem os links dos resultados. As imagens dos mapas ilustram os
-          cenários. Os retratos sem confirmação de época dão lugar às iniciais dos jogadores.
+          {d.matches.length} séries · {d.totalMaps} mapas. Há estatísticas individuais para{' '}
+          {d.sampledMaps} mapas. As fichas de partida incluem os links dos resultados. As imagens
+          dos mapas ilustram os cenários. Os retratos sem confirmação de época dão lugar às iniciais
+          dos jogadores.
         </p>
         <ul>
           {list.map((url) => (
