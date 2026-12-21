@@ -14,7 +14,7 @@ import {
   ranking,
   type Poster,
 } from '@/services/major-domain'
-import {useGalleryReturn} from './edition-nav'
+import { useGalleryReturn } from './edition-nav'
 import { MajorCard } from './poster'
 
 const tabs = [
@@ -164,6 +164,9 @@ function Timeline({ items }: { items: Poster[] }) {
   )
 }
 function Hall({ items }: { items: Poster[] }) {
+  const portrait = (nick: string) =>
+    items.find((e) => e.portraits?.[nick])?.portraits?.[nick] ??
+    items.find((e) => e.mvp === nick)?.portrait
   const groups = [
     {
       title: 'Organizações',
@@ -173,12 +176,12 @@ function Hall({ items }: { items: Poster[] }) {
     {
       title: 'Jogadores campeões',
       values: items.flatMap((e) => e.lineup),
-      image: (n: string) => items.find((e) => e.mvp === n)?.portrait,
+      image: portrait,
     },
     {
       title: 'MVPs de Majors',
       values: items.map((e) => e.mvp).filter(Boolean),
-      image: (n: string) => items.find((e) => e.mvp === n)?.portrait,
+      image: portrait,
     },
     {
       title: 'Países das formações',

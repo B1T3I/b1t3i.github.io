@@ -23,6 +23,7 @@ export type Edition = {
   summary: string
   score: string
   portrait?: string
+  portraits?: Record<string, string>
 }
 const names = new Intl.DisplayNames('pt-BR', { type: 'region' })
 export function country(code: string) {

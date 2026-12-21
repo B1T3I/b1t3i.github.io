@@ -57,7 +57,12 @@ test('cada evento corresponde a um artigo e a uma fonte', async () => {
 test('as fotografias licenciadas têm crédito, termos e uso no acervo', async () => {
   const data = await homeData()
   const paths = [
-    ...Object.values(art).flatMap(item=>[item.photo,...Object.values(item.portraits)]), ...Object.values(mapArt),
+    ...Object.values(art).flatMap((item) => [
+      item.photo,
+      ...('teamPhoto' in item ? [item.teamPhoto] : []),
+      ...Object.values(item.portraits),
+    ]),
+    ...Object.values(mapArt),
     ...data.categories.map((c) => c.image),
     ...localEditions().map((m) => m.art),
     ...data.players.map((p) => p.image),
@@ -65,12 +70,16 @@ test('as fotografias licenciadas têm crédito, termos e uso no acervo', async (
   ]
   const credits = await photoCredits()
   expect(new Set(credits.map((c) => c.id)).size).toBe(credits.length)
+  const credited = new Set(credits.map((c) => c.path))
+  for (const path of paths) {
+    if (path?.startsWith('/images/historical/')) expect(credited.has(path), path).toBe(true)
+  }
   for (const c of credits) {
     expect(paths).toContain(c.path)
     expect(existsSync('public' + c.path)).toBe(true)
     expect(c.author).toBeTruthy()
     expect(new URL(c.terms).hostname).toBe('creativecommons.org')
-    expect(['commons.wikimedia.org','www.flickr.com']).toContain(new URL(c.page).hostname)
+    expect(['commons.wikimedia.org', 'www.flickr.com']).toContain(new URL(c.page).hostname)
   }
 })
 

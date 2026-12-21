@@ -84,7 +84,7 @@ export async function exhibition(e: Poster) {
     winnerMaps,
     team,
     moments,
-    teamPhoto: photo?.article?.image,
+    teamPhoto: photo?.article?.image ?? feature?.teamPhoto,
     run: record(winner, campaign),
   }
 }

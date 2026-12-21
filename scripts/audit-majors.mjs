@@ -21,6 +21,7 @@ const rows = editions.map((e) => {
   const files = [
     ...teams.map((t) => t.badge),
     f?.photo,
+    f?.teamPhoto,
     ...Object.values(f?.portraits ?? {}),
     ...final.maps.map((m) => art[m.name + '-' + e.gameId] ?? art[m.name]),
   ].filter(Boolean)

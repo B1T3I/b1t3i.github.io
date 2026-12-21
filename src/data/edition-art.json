@@ -12,13 +12,15 @@
     "portraits": {
       "pashaBiceps": "/images/historical/katowice-2014/pashabiceps.webp",
       "TaZ": "/images/historical/katowice-2014/taz.webp"
-    }
+    },
+    "teamPhoto": "/images/historical/katowice-2014/team.webp"
   },
   "cologne-2014": {
     "photo": "/images/historical/cologne-2014/stage.webp",
     "caption": "Abraço entre os jogadores da NIP em Colônia",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {},
+    "teamPhoto": "/images/historical/cologne-2014/team.webp"
   },
   "jonkoping-2014": {
     "photo": "/images/historical/jonkoping-2014/stage.webp",
@@ -26,25 +28,29 @@
     "position": "50% 50%",
     "portraits": {
       "shox": "/images/historical/jonkoping-2014/shox.webp"
-    }
+    },
+    "teamPhoto": "/images/historical/jonkoping-2014/team.webp"
   },
   "katowice-2015": {
     "photo": "/images/historical/katowice-2015/stage.webp",
     "caption": "A Fnatic posa com o troféu de Katowice",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {},
+    "teamPhoto": "/images/historical/katowice-2015/team.webp"
   },
   "cologne-2015": {
     "photo": "/images/historical/cologne-2015/stage.webp",
     "caption": "Confetes e festa no palco da ESL One Cologne",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {},
+    "teamPhoto": "/images/historical/cologne-2015/team.webp"
   },
   "cluj-napoca-2015": {
     "photo": "/images/historical/cluj-napoca-2015/stage.webp",
     "caption": "O palco da DreamHack em Cluj-Napoca",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {},
+    "teamPhoto": "/images/historical/cluj-napoca-2015/team.webp"
   },
   "columbus-2016": {
     "photo": "/images/historical/columbus-2016/stage.webp",
@@ -65,7 +71,8 @@
     "photo": "/images/historical/atlanta-2017/stage.webp",
     "caption": "Astralis comemora seu primeiro título de Major",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {},
+    "teamPhoto": "/images/historical/atlanta-2017/team.webp"
   },
   "krakow-2017": {
     "photo": "/images/historical/krakow-2017/stage.webp",
@@ -73,31 +80,40 @@
     "position": "50% 50%",
     "portraits": {
       "mou": "/images/historical/krakow-2017/mou.webp"
-    }
+    },
+    "teamPhoto": "/images/historical/krakow-2017/team.webp"
   },
   "boston-2018": {
     "photo": "/images/historical/boston-2018/stage.webp",
     "caption": "Cloud9 e Sprout na primeira fase em Atlanta",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {},
+    "teamPhoto": "/images/historical/boston-2018/team.webp"
   },
   "london-2018": {
     "photo": "/images/historical/london-2018/stage.webp",
     "caption": "Astralis com a bandeira da equipe após a vitória em Londres",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {},
+    "teamPhoto": "/images/historical/london-2018/team.webp"
   },
   "katowice-2019": {
     "photo": "/images/banners/astralis-katowice-2019.webp",
     "caption": "A Astralis celebra o título no Spodek",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {
+      "gla1ve": "/images/historical/katowice-2019/gla1ve.webp",
+      "Xyp9x": "/images/historical/katowice-2019/xyp9x.webp",
+      "Magisk": "/images/historical/katowice-2019/magisk.webp"
+    },
+    "teamPhoto": "/images/historical/katowice-2019/team.webp"
   },
   "berlin-2019": {
     "photo": "/images/historical/berlin-2019/stage.webp",
     "caption": "Detalhe da taça da StarLadder em Berlim",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {},
+    "teamPhoto": "/images/historical/berlin-2019/team.webp"
   },
   "stockholm-2021": {
     "photo": "/images/historical/stockholm-2021/stage.webp",
@@ -106,13 +122,15 @@
     "portraits": {
       "b1t": "/images/historical/stockholm-2021/b1t.webp",
       "Boombl4": "/images/historical/stockholm-2021/boombl4.webp"
-    }
+    },
+    "teamPhoto": "/images/historical/stockholm-2021/team.webp"
   },
   "antwerp-2022": {
     "photo": "/images/historical/antwerp-2022/stage.webp",
     "caption": "A FaZe Clan ergue a taça na Antuérpia",
     "position": "50% 50%",
-    "portraits": {}
+    "portraits": {},
+    "teamPhoto": "/images/historical/antwerp-2022/team.webp"
   },
   "rio-2022": {
     "photo": "/images/brazil/torcida.webp",
@@ -130,7 +148,8 @@
       "Magisk": "/images/historical/paris-2023/magisk.webp",
       "Spinx": "/images/historical/paris-2023/spinx.webp",
       "ZywOo": "/images/historical/paris-2023/zywoo.webp"
-    }
+    },
+    "teamPhoto": "/images/historical/paris-2023/team.webp"
   },
   "copenhagen-2024": {
     "photo": "/images/historical/copenhagen-2024/stage.webp",
@@ -141,7 +160,8 @@
       "iM": "/images/historical/copenhagen-2024/im.webp",
       "b1t": "/images/historical/copenhagen-2024/b1t.webp",
       "jL": "/images/historical/copenhagen-2024/jl.webp"
-    }
+    },
+    "teamPhoto": "/images/historical/copenhagen-2024/team.webp"
   },
   "shanghai-2024": {
     "photo": null,

@@ -6,7 +6,7 @@ export function localEditions(): Edition[] {
   const team = (id: string) => teams.find((t) => t.id === id)?.name ?? organizations[id]
   return editions.map((e) => {
     const m = majors.find((m) => m.id === e.id)
-    const final=localFinal(e.id)
+    const final = localFinal(e.id)
     return {
       ...e,
       currency: 'USD',

@@ -167,7 +167,7 @@ function Champions({ e, data: d }: Props) {
         <figure>
           <Photo
             src={d.teamPhoto ?? f?.photo ?? e.art}
-            alt={d.teamPhoto ? t.name + ' na edição de ' + e.year : (f?.caption ?? e.city)}
+            alt={d.teamPhoto ? 'Campanha de ' + t.name + ' em ' + e.name : (f?.caption ?? e.city)}
             sizes="(max-width:760px) 95vw, 50vw"
           />
         </figure>

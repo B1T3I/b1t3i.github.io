@@ -15,7 +15,7 @@ const groups = [
   [
     'Fotografias de equipes',
     ['teams'],
-    'As fotos da FURIA, incluindo a de FalleN com a taça, pertencem ao acervo original. As datas dessas fotos não foram confirmadas.',
+    'As imagens da campanha podem mostrar a equipe, a torcida ou a cabine de jogo. As fotos da FURIA, incluindo a de FalleN com a taça, pertencem ao acervo original. As datas dessas fotos não foram confirmadas.',
   ],
   [
     'Campeonatos',
@@ -69,7 +69,9 @@ export default async function Page() {
                 const category = m.path.startsWith('/images/historical/')
                   ? m.path.endsWith('/stage.webp')
                     ? 'banners'
-                    : 'players'
+                    : m.path.endsWith('/team.webp')
+                      ? 'teams'
+                      : 'players'
                   : m.path.split('/')[2]
                 return dirs.some((d) => d === category)
               })
