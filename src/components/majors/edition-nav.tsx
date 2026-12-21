@@ -14,10 +14,25 @@ export function EditionNav() {
       const section = sections.filter((s) => s && s.getBoundingClientRect().top <= edge).at(-1)
       setActive(section?.id ?? 'visao-geral')
     }
-    sync()
+    // The browser can resolve the fragment before streamed sections are mounted.
+    const initialHash = window.location.hash
+    const alignFragment = () => {
+      if (initialHash && window.location.hash === initialHash && window.scrollY === 0) {
+        sections
+          .find((s) => s?.id === initialHash.slice(1))
+          ?.scrollIntoView({ behavior: 'instant' })
+      }
+      sync()
+    }
+    const frame = requestAnimationFrame(alignFragment)
+    window.addEventListener('load', alignFragment, { once: true })
+    window.addEventListener('hashchange', sync)
     window.addEventListener('scroll', sync, { passive: true })
     window.addEventListener('resize', sync)
     return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('load', alignFragment)
+      window.removeEventListener('hashchange', sync)
       window.removeEventListener('scroll', sync)
       window.removeEventListener('resize', sync)
     }
