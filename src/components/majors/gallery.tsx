@@ -14,6 +14,7 @@ import {
   ranking,
   type Poster,
 } from '@/services/major-domain'
+import {useGalleryReturn} from './edition-nav'
 import { MajorCard } from './poster'
 
 const tabs = [
@@ -22,6 +23,7 @@ const tabs = [
   ['hall', 'Hall da Fama', Trophy],
 ] as const
 export function Gallery({ editions }: { editions: Poster[] }) {
+  useGalleryReturn()
   const params = new URLSearchParams(useSearchParams().toString())
   const [open, setOpen] = useState(false)
   const active = tabs.find((t) => t[0] === params.get('aba'))?.[0] ?? 'edicoes'

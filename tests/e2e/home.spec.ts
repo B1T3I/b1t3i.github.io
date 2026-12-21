@@ -1,3 +1,4 @@
+import photos from '../../src/data/media.json'
 import { test, expect } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { searchIndex } from '../../src/services/archive'
@@ -225,7 +226,7 @@ for (const width of [390, 1366]) {
     await expect(page.locator('.credits section').last()).toBeVisible()
     await expect(page.locator('#fontes')).toHaveText('Créditos e fontes')
     await expect(page.locator('.credits section')).toHaveCount(7)
-    await expect(page.locator('.credits a[href*="creativecommons.org"]')).toHaveCount(34)
+    await expect(page.locator('.credits a[href*="creativecommons.org"]')).toHaveCount(photos.length+1)
     const links = await page
       .locator('.credits a')
       .evaluateAll((els) => els.map((e) => e.getAttribute('href')))

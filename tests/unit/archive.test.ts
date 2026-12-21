@@ -3,6 +3,8 @@ import { expect, test } from 'vitest'
 import { matches } from '@/validations/search'
 import { archive } from '@/repositories/local'
 import { photoCredits, homeData, searchIndex, collectionEntries } from '@/services/archive'
+import art from '../../src/data/edition-art.json'
+import mapArt from '../../src/data/map-art.json'
 import { existsSync } from 'node:fs'
 test('normaliza acentos e rejeita consultas longas', () => {
   expect(matches('Nikola Kovač', '  koVac  ')).toBe(true)
@@ -55,6 +57,7 @@ test('cada evento corresponde a um artigo e a uma fonte', async () => {
 test('as fotografias licenciadas têm crédito, termos e uso no acervo', async () => {
   const data = await homeData()
   const paths = [
+    ...Object.values(art).flatMap(item=>[item.photo,...Object.values(item.portraits)]), ...Object.values(mapArt),
     ...data.categories.map((c) => c.image),
     ...localEditions().map((m) => m.art),
     ...data.players.map((p) => p.image),
@@ -67,7 +70,7 @@ test('as fotografias licenciadas têm crédito, termos e uso no acervo', async (
     expect(existsSync('public' + c.path)).toBe(true)
     expect(c.author).toBeTruthy()
     expect(new URL(c.terms).hostname).toBe('creativecommons.org')
-    expect(new URL(c.page).hostname).toBe('commons.wikimedia.org')
+    expect(['commons.wikimedia.org','www.flickr.com']).toContain(new URL(c.page).hostname)
   }
 })
 

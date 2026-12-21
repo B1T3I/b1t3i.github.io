@@ -1,0 +1,176 @@
+{
+  "jonkoping-2013": {
+    "photo": "/images/historical/jonkoping-2013/stage.webp",
+    "caption": "Área de competição da DreamHack Winter",
+    "position": "50% 47%",
+    "portraits": {}
+  },
+  "katowice-2014": {
+    "photo": "/images/historical/katowice-2014/stage.webp",
+    "caption": "TaZ, da Virtus.pro, ao lado da taça no Spodek",
+    "position": "50% 50%",
+    "portraits": {
+      "pashaBiceps": "/images/historical/katowice-2014/pashabiceps.webp",
+      "TaZ": "/images/historical/katowice-2014/taz.webp"
+    }
+  },
+  "cologne-2014": {
+    "photo": "/images/historical/cologne-2014/stage.webp",
+    "caption": "Abraço entre os jogadores da NIP em Colônia",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "jonkoping-2014": {
+    "photo": "/images/historical/jonkoping-2014/stage.webp",
+    "caption": "O quinteto da LDLC ergue a taça",
+    "position": "50% 50%",
+    "portraits": {
+      "shox": "/images/historical/jonkoping-2014/shox.webp"
+    }
+  },
+  "katowice-2015": {
+    "photo": "/images/historical/katowice-2015/stage.webp",
+    "caption": "A Fnatic posa com o troféu de Katowice",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "cologne-2015": {
+    "photo": "/images/historical/cologne-2015/stage.webp",
+    "caption": "Confetes e festa no palco da ESL One Cologne",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "cluj-napoca-2015": {
+    "photo": "/images/historical/cluj-napoca-2015/stage.webp",
+    "caption": "O palco da DreamHack em Cluj-Napoca",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "columbus-2016": {
+    "photo": "/images/historical/columbus-2016/stage.webp",
+    "caption": "O palco da final entre Luminosity e Natus Vincere",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "cologne-2016": {
+    "photo": "/images/historical/cologne-2016/stage.webp",
+    "caption": "FalleN ergue a taça pela SK Gaming",
+    "position": "48% 60%",
+    "portraits": {
+      "FalleN": "/images/historical/cologne-2016/fallen.webp",
+      "TACO": "/images/historical/cologne-2016/taco.webp"
+    }
+  },
+  "atlanta-2017": {
+    "photo": "/images/historical/atlanta-2017/stage.webp",
+    "caption": "Astralis comemora seu primeiro título de Major",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "krakow-2017": {
+    "photo": "/images/historical/krakow-2017/stage.webp",
+    "caption": "A Gambit no palco em Cracóvia",
+    "position": "50% 50%",
+    "portraits": {
+      "mou": "/images/historical/krakow-2017/mou.webp"
+    }
+  },
+  "boston-2018": {
+    "photo": "/images/historical/boston-2018/stage.webp",
+    "caption": "Cloud9 e Sprout na primeira fase em Atlanta",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "london-2018": {
+    "photo": "/images/historical/london-2018/stage.webp",
+    "caption": "Astralis com a bandeira da equipe após a vitória em Londres",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "katowice-2019": {
+    "photo": "/images/banners/astralis-katowice-2019.webp",
+    "caption": "A Astralis celebra o título no Spodek",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "berlin-2019": {
+    "photo": "/images/historical/berlin-2019/stage.webp",
+    "caption": "Detalhe da taça da StarLadder em Berlim",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "stockholm-2021": {
+    "photo": "/images/historical/stockholm-2021/stage.webp",
+    "caption": "A NAVI se reúne ao lado da taça em Estocolmo",
+    "position": "50% 50%",
+    "portraits": {
+      "b1t": "/images/historical/stockholm-2021/b1t.webp",
+      "Boombl4": "/images/historical/stockholm-2021/boombl4.webp"
+    }
+  },
+  "antwerp-2022": {
+    "photo": "/images/historical/antwerp-2022/stage.webp",
+    "caption": "A FaZe Clan ergue a taça na Antuérpia",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "rio-2022": {
+    "photo": "/images/brazil/torcida.webp",
+    "caption": "Torcida na fase Legends do IEM Rio Major",
+    "position": "50% 65%",
+    "portraits": {}
+  },
+  "paris-2023": {
+    "photo": "/images/teams/vitality-paris-2023.webp",
+    "caption": "Vitality levanta o último troféu de Major do CS:GO",
+    "position": "50% 50%",
+    "portraits": {
+      "apEX": "/images/historical/paris-2023/apex.webp",
+      "dupreeh": "/images/historical/paris-2023/dupreeh.webp",
+      "Magisk": "/images/historical/paris-2023/magisk.webp",
+      "Spinx": "/images/historical/paris-2023/spinx.webp",
+      "ZywOo": "/images/historical/paris-2023/zywoo.webp"
+    }
+  },
+  "copenhagen-2024": {
+    "photo": "/images/historical/copenhagen-2024/stage.webp",
+    "caption": "Natus Vincere celebra o primeiro Major do CS2 em Copenhague",
+    "position": "50% 50%",
+    "portraits": {
+      "Aleksib": "/images/historical/copenhagen-2024/aleksib.webp",
+      "iM": "/images/historical/copenhagen-2024/im.webp",
+      "b1t": "/images/historical/copenhagen-2024/b1t.webp",
+      "jL": "/images/historical/copenhagen-2024/jl.webp"
+    }
+  },
+  "shanghai-2024": {
+    "photo": null,
+    "caption": "Vista de Shanghai, sede da edição",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "austin-2025": {
+    "photo": null,
+    "caption": "Vista de Austin, sede da edição",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "budapest-2025": {
+    "photo": "/images/teams/vitality.webp",
+    "caption": "A Vitality ergue a taça do Major de Budapeste",
+    "position": "50% 40%",
+    "portraits": {}
+  },
+  "cologne-2026": {
+    "photo": null,
+    "caption": "Vista de Cologne, sede da edição",
+    "position": "50% 50%",
+    "portraits": {}
+  },
+  "singapore-2026": {
+    "photo": null,
+    "caption": "Vista de Singapura, sede da edição",
+    "position": "50% 50%",
+    "portraits": {}
+  }
+}

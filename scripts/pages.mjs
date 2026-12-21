@@ -18,7 +18,8 @@ for (const entry of readdirSync('out', { recursive: true, withFileTypes: true })
   const name = entry.name
   const asset = /\.(?:webp|svg|woff2|png|ico|css|js|html|xml)$/i.test(name)
   const text = /^(?:robots|OFL-Barlow|index|__PAGE__|__next\..+)\.txt$/.test(name)
-  if (!entry.isFile() || name.startsWith('.') || !(asset || text)) {
+  const stats = name === 'estatisticas.json' && /[\\/]majors[\\/][a-z0-9-]+$/.test(entry.parentPath)
+  if (!entry.isFile() || name.startsWith('.') || !(asset || text || stats)) {
     throw new Error('Arquivo inesperado na exportação do Pages: ' + name)
   }
 }

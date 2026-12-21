@@ -1,0 +1,872 @@
+{
+  "jonkoping-2013": {
+    "overview": "O primeiro Major de CS:GO coube em três dias da DreamHack. A NiP de f0rest e GeT_RiGhT tinha uma sequência histórica de vitórias em LAN no currículo e acabara de passar pela VeryGames. Do outro lado, a fnatic de pronax tinha despachado a Recursive e a compLexity para transformar a decisão numa disputa entre suecos.",
+    "legacy": "A única partida da edição no palco principal terminou com a fnatic dona do primeiro troféu. A NiP ainda teria de jogar outras duas finais para levantar o seu.",
+    "arena": "Elmia",
+    "organizer": "DreamHack",
+    "format": "Quatro grupos de quatro equipes. No sistema GSL, duas vitórias garantiam a vaga e duas derrotas eliminavam a equipe. Todos os duelos dos grupos foram em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "A fnatic economizava para colocar a AWP nas mãos de JW em busca da primeira baixa. A HLTV reconheceu o sueco como MVP da estreia dos Majors.",
+    "moments": [
+      {
+        "title": "O último trem da DreamHack",
+        "description": "Depois de uma Dust2 apertada por 16 a 14 e de uma resposta da NiP na Inferno, a fnatic deixou o rival marcar só dois pontos na Train. Foi ali que JW e pronax decidiram o primeiro clássico sueco em finais de Major.",
+        "date": "2013-11-30",
+        "teams": ["fnatic", "Ninjas in Pyjamas"],
+        "players": ["JW", "pronax", "f0rest"],
+        "video": "https://www.youtube.com/watch?v=oBAdsF_Hs_s",
+        "source": "https://www.hltv.org/news/11814/fnatic-win-dreamhack-winter-2013"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/1270/dreamhack-winter-2013",
+      "https://www.hltv.org/news/11814/fnatic-win-dreamhack-winter-2013",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "cArn",
+    "roles": {
+      "JW": "AWP",
+      "pronax": "Capitão"
+    }
+  },
+  "katowice-2014": {
+    "overview": "A Virtus.pro reuniu a experiência de TaZ e NEO à geração de Snax e byali. A torcida polonesa ganhou quatro dias para acompanhar o time. O palco principal do Spodek, dividido com outras modalidades, só recebeu o CS:GO na decisão contra a NiP, outra vez finalista.",
+    "legacy": "A reação das arquibancadas ajudou a firmar o Counter-Strike como atração de arena em Katowice. O troféu ficou com um quinteto que ainda voltaria a decidir um Major em Atlanta.",
+    "arena": "Spodek",
+    "organizer": "ESL",
+    "format": "Quatro grupos de quatro equipes. No sistema GSL, duas vitórias garantiam a vaga e duas derrotas eliminavam a equipe. Todos os duelos dos grupos foram em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Em Inferno, pashaBiceps e byali combinaram quatro eliminações no round que abriu 6 a 2. O MVP ainda emendou um abate duplo e outro triplo para ampliar a vantagem.",
+    "moments": [
+      {
+        "title": "A festa dos poloneses no Spodek",
+        "description": "A NiP chegou à sua segunda final consecutiva e voltou sem o troféu. Com pashaBiceps abrindo espaço, a Virtus.pro venceu Mirage por 16 a 9 e fechou a série diante da torcida com 16 a 10 na Inferno.",
+        "date": "2014-03-16",
+        "teams": ["Virtus.pro", "Ninjas in Pyjamas"],
+        "players": ["pashaBiceps", "byali", "NEO", "GeT_RiGhT"],
+        "video": "https://www.youtube.com/watch?v=do4FUYUHmUM",
+        "source": "https://www.hltv.org/news/12212/virtuspro-win-ems-one-katowice"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/1333/ems-one-katowice-2014",
+      "https://www.hltv.org/news/12212/virtuspro-win-ems-one-katowice",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": null,
+    "roles": {
+      "pashaBiceps": "AWP"
+    }
+  },
+  "cologne-2014": {
+    "overview": "A estreia de Cobblestone e Overpass no repertório dos Majors veio com um sorteio no veto. A NiP jogou Cobblestone quatro vezes. Na gamescom, o quinteto que havia perdido as duas primeiras decisões enfim voltou a encontrar a fnatic, agora com KRIMZ e olofmeister.",
+    "legacy": "O título veio com os mesmos cinco que haviam perdido em Jönköping e Katowice. A final aconteceu dentro da feira, um ano antes de Colônia levar o torneio para a LANXESS arena.",
+    "arena": "Koelnmesse · gamescom",
+    "organizer": "ESL",
+    "format": "Quatro grupos de quatro equipes. No sistema GSL, duas vitórias garantiam a vaga e duas derrotas eliminavam a equipe. Todos os duelos dos grupos foram em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Conhecido pelas entradas agressivas, friberg mostrou outra faceta na Cobblestone. Ganhou um duelo contra dois para empatar e ainda fechou o mapa em 16 a 11.",
+    "moments": [
+      {
+        "title": "A terceira chance da NiP",
+        "description": "A fnatic empatou a série na Cache e levou a decisão para a Inferno. A NiP de friberg e GeT_RiGhT fez 16 a 13 e enfim inverteu o desfecho da primeira final sueca.",
+        "date": "2014-08-17",
+        "teams": ["Ninjas in Pyjamas", "fnatic"],
+        "players": ["friberg", "GeT_RiGhT", "JW"],
+        "video": "https://www.youtube.com/watch?v=Oz046VV8-jQ",
+        "source": "https://www.hltv.org/news/13070/nip-win-esl-one-cologne-2014"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/1444/esl-one-cologne-2014",
+      "https://www.hltv.org/news/13070/nip-win-esl-one-cologne-2014",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "pita",
+    "roles": {
+      "friberg": "Entrada",
+      "GeT_RiGhT": "Lurker",
+      "Xizt": "Capitão"
+    }
+  },
+  "jonkoping-2014": {
+    "overview": "A volta a Jönköping ficou marcada pelo boost de olofmeister na Overpass das quartas. A fnatic abriu mão da revanche determinada pela organização e a LDLC avançou. Os franceses venceram a NAVI e encontraram uma NiP renovada, com Maikelele no lugar de Fifflaren.",
+    "legacy": "A primeira conquista francesa se decidiu no mesmo mapa que havia colocado em dúvida o futuro da LDLC no torneio. A NiP completou quatro finais em quatro edições.",
+    "arena": "Elmia",
+    "organizer": "DreamHack",
+    "format": "Quatro grupos de quatro equipes. No sistema GSL, duas vitórias garantiam a vaga e duas derrotas eliminavam a equipe. Todos os duelos dos grupos foram em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Capitão da LDLC, Happy comandou a vitória na Dust2 e recebeu o prêmio de melhor jogador em uma edição na qual a própria DreamHack promoveu a votação.",
+    "moments": [
+      {
+        "title": "A volta à Overpass",
+        "description": "Depois de vencer a Dust2, a LDLC de Happy sofreu um 16 a 4 na Inferno. Contra a NiP de Maikelele, precisou da prorrogação na Overpass para assegurar a taça por 19 a 16.",
+        "date": "2014-11-29",
+        "teams": ["Team LDLC", "Ninjas in Pyjamas"],
+        "players": ["Happy", "Maikelele", "shox"],
+        "video": "https://www.youtube.com/watch?v=TtMDOuW7nLU",
+        "source": "https://www.hltv.org/news/13737/ldlc-beat-nip-to-win-dh-winter"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/1553/dreamhack-winter-2014",
+      "https://www.hltv.org/news/13737/ldlc-beat-nip-to-win-dh-winter",
+      "https://www.hltv.org/news/13695/what-did-we-learn-from-dh-winter",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "MoMaN",
+    "roles": {
+      "Happy": "Capitão",
+      "SmithZz": "AWP"
+    }
+  },
+  "katowice-2015": {
+    "overview": "A fnatic voltou à Polônia com KRIMZ e olofmeister já entrosados ao trio que ganhara o primeiro Major. Na outra metade da chave, a NiP colocou allu na AWP e alcançou a quinta decisão consecutiva. Os rivais voltaram a decidir um título que cada lado já havia levantado uma vez.",
+    "legacy": "A fnatic foi a primeira organização bicampeã de Major. Katowice também encerrou a sequência da NiP em todas as finais desde 2013.",
+    "arena": "Spodek",
+    "organizer": "ESL",
+    "format": "Quatro grupos de quatro equipes. No sistema GSL, duas vitórias garantiam a vaga e duas derrotas eliminavam a equipe. Todos os duelos dos grupos foram em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Na Dust2, olofmeister e JW recuperaram o ponto A depois de duas baixas de entrada de friberg. A atuação do rifler ajudou a fnatic a arrancar o mapa pela diferença mínima.",
+    "moments": [
+      {
+        "title": "Mais um clássico decidido na Inferno",
+        "description": "Como em Colônia, a fnatic e a NiP dividiram os dois primeiros mapas e chegaram à Inferno. Desta vez, olofmeister e seus companheiros ficaram com o 16 a 13 que havia dado o título aos rivais em 2014.",
+        "date": "2015-03-15",
+        "teams": ["fnatic", "Ninjas in Pyjamas"],
+        "players": ["olofmeister", "JW", "friberg"],
+        "video": "https://www.youtube.com/watch?v=cqmdRLNRZHA",
+        "source": "https://www.hltv.org/news/14496/fnatic-beat-nip-to-win-katowice-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/1611/esl-one-katowice-2015",
+      "https://www.hltv.org/news/14496/fnatic-beat-nip-to-win-katowice-major",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "Devilwalk",
+    "roles": {
+      "pronax": "Capitão",
+      "JW": "AWP",
+      "olofmeister": "Rifler"
+    }
+  },
+  "cologne-2015": {
+    "overview": "A ESL levou o mata-mata para uma arena dedicada ao Counter-Strike. Enquanto a fnatic precisou virar contra a Virtus.pro, a EnVyUs de kennyS e apEX passou pela TSM. O primeiro confronto da decisão colocou os suecos diante de uma desvantagem de 10 a 5 na Dust2.",
+    "legacy": "A fnatic inaugurou duas marcas de uma vez. Foi a primeira equipe a vencer dois Majors seguidos e a primeira a chegar a três troféus, todos com pronax, flusha e JW.",
+    "arena": "LANXESS arena",
+    "organizer": "ESL",
+    "format": "Quatro grupos de quatro equipes. Os quatro vencedores da chave superior avançaram direto. A ESL sorteou novas chaves entre as 12 restantes para distribuir as outras quatro vagas. Toda a fase de grupos foi em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Mesmo depois de perder um duelo para a faca de NBK-, flusha ajudou a segurar a defesa na Dust2 e participou da recuperação que deu aos suecos a vantagem na série.",
+    "moments": [
+      {
+        "title": "Quatro AWPs na passagem do meio",
+        "description": "Na prorrogação da Dust2, a fnatic investiu em quatro rifles de precisão para vigiar a travessia do meio. Os suecos venceram os quatro rounds extras e terminaram o serviço na Cobblestone por 16 a 7.",
+        "date": "2015-08-23",
+        "teams": ["fnatic", "Team EnVyUs"],
+        "players": ["flusha", "JW", "NBK-"],
+        "video": "https://www.youtube.com/watch?v=02I5vVxlJhU",
+        "source": "https://www.hltv.org/news/15782/fnatic-triumphant-at-esl-one-cologne"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/1666/esl-one-cologne-2015",
+      "https://www.hltv.org/news/15782/fnatic-triumphant-at-esl-one-cologne",
+      "https://www.hltv.org/news/15592/esl-one-cologne-format-revealed",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "vuggo",
+    "roles": {
+      "pronax": "Capitão",
+      "JW": "AWP",
+      "flusha": "Rifler"
+    }
+  },
+  "cluj-napoca-2015": {
+    "overview": "O primeiro Major na Romênia deu à EnVyUs uma revanche rápida. Vice na Alemanha, o time francês eliminou a bicampeã fnatic nas quartas, sobreviveu a uma semifinal apertada contra a G2 e encontrou na final a AWP de GuardiaN, da NAVI.",
+    "legacy": "A troca que levara kennyS e apEX à equipe de Happy rendeu aos dois o primeiro Major. Terminava ali a série de conquistas suecas de 2015.",
+    "arena": "Sala Polivalentă",
+    "organizer": "DreamHack",
+    "format": "Quatro grupos de quatro equipes. No sistema GSL, duas vitórias garantiam a vaga e duas derrotas eliminavam a equipe. Só a decisão da segunda vaga de cada grupo foi em MD3. Os demais jogos foram em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Em uma decisão entre dois dos grandes atiradores da época, kennyS ganhou o duelo individual contra GuardiaN que colocou a EnVyUs em 8 a 2 na Cobblestone.",
+    "moments": [
+      {
+        "title": "Um confronto de atiradores",
+        "description": "A NAVI levou a Train até o 30º round, mas perdeu por 16 a 14. Na Cobblestone, um ace de NBK- e a vitória de kennyS no mano a mano contra GuardiaN abriram caminho para o 16 a 5.",
+        "date": "2015-11-01",
+        "teams": ["Team EnVyUs", "Natus Vincere"],
+        "players": ["kennyS", "GuardiaN", "NBK-"],
+        "video": "https://www.youtube.com/watch?v=zHFvhlCv2LE",
+        "source": "https://www.hltv.org/news/16287/envyus-win-csgos-seventh-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/1617/dreamhack-open-cluj-napoca-2015",
+      "https://www.hltv.org/news/16287/envyus-win-csgos-seventh-major",
+      "https://www.hltv.org/news/16176/format-for-dh-open-cluj-revealed",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": null,
+    "roles": {
+      "kennyS": "AWP",
+      "apEX": "Entrada",
+      "Happy": "Capitão"
+    }
+  },
+  "columbus-2016": {
+    "overview": "Pela primeira vez, um Major atravessou o Atlântico e distribuiu US$ 1 milhão. A Luminosity vinha de bater na trave em decisões internacionais. Superou a Virtus.pro nas quartas, escapou de duas derrotas iminentes contra a Liquid e chegou à final diante da NAVI de GuardiaN.",
+    "legacy": "FalleN, fer, fnx, TACO e coldzera conquistaram o primeiro Major brasileiro. Três meses depois, o mesmo quinteto defenderia o título em Colônia com a camisa da SK.",
+    "arena": "Nationwide Arena",
+    "organizer": "MLG",
+    "format": "Quatro grupos de quatro equipes. No sistema GSL, duas vitórias garantiam a vaga e duas derrotas eliminavam a equipe. Só a decisão da segunda vaga de cada grupo foi em MD3. Os demais jogos foram em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "A sequência de AWP na semifinal entrou para a memória do jogo. Na decisão, coldzera também abriu a Overpass com três eliminações no pistol e venceu um duelo individual no começo da arrancada.",
+    "moments": [
+      {
+        "title": "Do sufoco à primeira taça brasileira",
+        "description": "Na Mirage, a Luminosity teve de buscar a NAVI e precisou da prorrogação para fazer 19 a 17. Na escolha dos adversários, a Overpass, coldzera e FalleN fecharam em 16 a 2.",
+        "date": "2016-04-03",
+        "teams": ["Luminosity Gaming", "Natus Vincere"],
+        "players": ["coldzera", "FalleN", "GuardiaN"],
+        "video": "https://www.youtube.com/watch?v=7nWxZin959o",
+        "source": "https://www.hltv.org/news/17479/luminosity-win-mlg-columbus-2016"
+      },
+      {
+        "title": "O salto de coldzera",
+        "description": "A Liquid tinha 15 pontos e a Luminosity, nove. Na defesa do B da Mirage, coldzera conseguiu quatro eliminações com a AWP, duas no mesmo disparo durante o salto. A equipe brasileira forçou a prorrogação, virou o mapa e repetiu a reação na Cache.",
+        "date": "2016-04-02",
+        "teams": ["Luminosity Gaming", "Team Liquid"],
+        "players": ["coldzera", "s1mple"],
+        "video": "https://www.youtube.com/watch?v=XJyqQW1sdk0",
+        "source": "https://www.hltv.org/news/17470/luminosity-to-major-final-over-liquid"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/2027/mlg-columbus-2016",
+      "https://www.hltv.org/news/17479/luminosity-win-mlg-columbus-2016",
+      "https://www.hltv.org/news/19662/top-20-players-of-2016-coldzera-1",
+      "https://www.hltv.org/news/18174/esl-one-cologne-group-c-preview",
+      "https://www.hltv.org/news/17470/luminosity-to-major-final-over-liquid",
+      "https://www.hltv.org/news/17473/video-coldzera-vs-liquid",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "zews",
+    "roles": {
+      "FalleN": "Capitão e AWP",
+      "coldzera": "Rifler e segunda AWP",
+      "TACO": "Entrada",
+      "fer": "Rifler",
+      "fnx": "Rifler"
+    }
+  },
+  "cologne-2016": {
+    "overview": "O quinteto brasileiro mudou de organização entre os dois Majors e chegou à Alemanha no topo do ranking. A Virtus.pro ainda arrancou um mapa da SK na semifinal. Na outra chave, a Liquid de s1mple eliminou a fnatic e ganhou a oportunidade de reencontrar o núcleo que a derrubara em Columbus.",
+    "legacy": "A SK ficou com a taça de Colônia, a Luminosity com a de Columbus. Os cinco jogadores e o técnico zews foram os mesmos nas duas conquistas.",
+    "arena": "LANXESS arena",
+    "organizer": "ESL",
+    "format": "Quatro grupos de quatro equipes. No sistema GSL, duas vitórias garantiam a vaga e duas derrotas eliminavam a equipe. Só a decisão da segunda vaga de cada grupo foi em MD3. Os demais jogos foram em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Com 44 eliminações e 20 mortes na final, coldzera foi o primeiro jogador a receber duas medalhas de MVP de Major da HLTV.",
+    "moments": [
+      {
+        "title": "O bicampeonato de um quinteto",
+        "description": "A rivalidade que rendera duas prorrogações na semifinal de Columbus teve outro ritmo na Alemanha. A SK impôs 16 a 7 na Train e 16 a 6 na Cobblestone diante da Liquid de s1mple.",
+        "date": "2016-07-10",
+        "teams": ["SK Gaming", "Team Liquid"],
+        "players": ["coldzera", "FalleN", "s1mple"],
+        "video": "https://www.youtube.com/watch?v=TC6N1zHvXpU",
+        "source": "https://www.hltv.org/news/18250/sk-beat-liquid-to-win-cologne-major"
+      },
+      {
+        "title": "Do céu da Cache, sem mira",
+        "description": "Sozinho contra dois jogadores da fnatic, s1mple se lançou da plataforma do B e disparou a AWP no ar. Acertou também o último adversário, outra vez sem abrir a mira. A Liquid ganhou a Cache por 16 a 13 e avançou à decisão.",
+        "date": "2016-07-09",
+        "teams": ["Team Liquid", "fnatic"],
+        "players": ["s1mple", "dennis", "KRIMZ"],
+        "video": "https://www.youtube.com/watch?v=yDXrzciigoo",
+        "source": "https://www.hltv.org/news/18247/video-s1mple-vs-fnatic"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/2062/esl-one-cologne-2016",
+      "https://www.hltv.org/news/18250/sk-beat-liquid-to-win-cologne-major",
+      "https://www.hltv.org/news/19662/top-20-players-of-2016-coldzera-1",
+      "https://www.hltv.org/news/18174/esl-one-cologne-group-c-preview",
+      "https://www.hltv.org/news/18247/video-s1mple-vs-fnatic",
+      "https://esl.com/article/esl-one-cologne-2016-and-the-dawn-of-a-new-era/",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "zews",
+    "roles": {
+      "FalleN": "Capitão e AWP",
+      "coldzera": "Rifler e segunda AWP",
+      "TACO": "Entrada",
+      "fer": "Rifler",
+      "fnx": "Rifler"
+    }
+  },
+  "atlanta-2017": {
+    "overview": "A entrada de gla1ve na liderança mudou a sorte do núcleo dinamarquês. Em Atlanta, a Astralis venceu a NAVI e a fnatic para alcançar a decisão contra a Virtus.pro, que acabara de eliminar o núcleo bicampeão da SK. Até os últimos rounds da Train, a taça parecia destinada aos poloneses.",
+    "legacy": "Foi o primeiro Major da Dinamarca e o único da Astralis com Kjaerbye. Para dupreeh, começava ali o percurso até os cinco títulos de CS:GO.",
+    "arena": "Fox Theatre",
+    "organizer": "ELEAGUE",
+    "format": "Uma fase suíça reuniu 16 equipes em até cinco rodadas de MD1. Times de campanha equivalente se enfrentaram até a terceira vitória ou a terceira derrota. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Ainda com 18 anos, Kjaerbye participou de duas vitórias em situações de dois contra dois na Nuke. Mesmo com a perda do mapa, terminou a série com o prêmio da HLTV.",
+    "moments": [
+      {
+        "title": "Duas vezes no limite",
+        "description": "Depois de cair por 16 a 12 na Nuke, a Astralis precisou dos 30 rounds regulamentares tanto na Overpass quanto na Train para virar a série. gla1ve e Kjaerbye tiraram a segunda taça das mãos de TaZ e companhia.",
+        "date": "2017-01-29",
+        "teams": ["Astralis", "Virtus.pro"],
+        "players": ["Kjaerbye", "gla1ve", "TaZ"],
+        "video": "https://www.youtube.com/watch?v=uce7hTE94PM",
+        "source": "https://www.hltv.org/news/19762/astralis-win-the-eleague-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/2471/eleague-major-2017",
+      "https://www.hltv.org/news/19762/astralis-win-the-eleague-major",
+      "https://www.hltv.org/news/19802/video-kjaerbye-mvp-of-el-major",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "zonic",
+    "roles": {
+      "gla1ve": "Capitão",
+      "dev1ce": "AWP",
+      "Kjaerbye": "Rifler",
+      "dupreeh": "Entrada",
+      "Xyp9x": "Suporte"
+    }
+  },
+  "krakow-2017": {
+    "overview": "A Gambit de Zeus derrubou a campeã Astralis na semifinal. Do outro lado, os brasileiros da Immortals calaram a torcida da Virtus.pro e levaram o país à terceira decisão de Major seguida, desta vez com outro quinteto. As duas equipes chegavam à final pela primeira vez.",
+    "legacy": "O núcleo cazaque de AdreN, mou e HObbit colocou uma nova região no quadro de campeões. Zeus enfim conquistou o troféu que lhe escapara duas vezes pela NAVI.",
+    "arena": "TAURON Arena Kraków",
+    "organizer": "PGL",
+    "format": "Uma fase suíça reuniu 16 equipes em até cinco rodadas de MD1. Times de campanha equivalente se enfrentaram até a terceira vitória ou a terceira derrota. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "AdreN foi decisivo para segurar o bomb B na Inferno. Depois que a Immortals conquistou seu primeiro ponto, o MVP respondeu com três eliminações e conteve a reação.",
+    "moments": [
+      {
+        "title": "Uma granada no fim do round",
+        "description": "A Immortals venceu a Cobblestone, mas a Gambit reagiu na Train. Na Inferno, Dosia lançou uma granada contra os brasileiros que tentavam sobreviver à explosão da bomba. O dano impediu que guardassem as armas para o round seguinte.",
+        "date": "2017-07-23",
+        "teams": ["Gambit", "Immortals"],
+        "players": ["AdreN", "Dosia", "HEN1"],
+        "video": "https://www.youtube.com/watch?v=w2MdCEZSBtw",
+        "source": "https://www.hltv.org/news/21128/gambit-defeat-immortals-to-win-pgl-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/2720/pgl-major-krakow-2017",
+      "https://www.hltv.org/news/21128/gambit-defeat-immortals-to-win-pgl-major",
+      "https://www.hltv.org/news/21129/adren-wins-pgl-major-mvp-award",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "Kane",
+    "roles": {
+      "Zeus": "Capitão",
+      "mou": "AWP",
+      "AdreN": "Rifler"
+    }
+  },
+  "boston-2018": {
+    "overview": "A Cloud9 começou a fase Legends com duas derrotas em Atlanta. Sobreviveu à eliminação, viajou a Boston e passou por G2 e SK no mata-mata. Restava a FaZe de karrigan, NiKo e GuardiaN. O favoritismo europeu parecia confirmado quando a Cloud9 deixou escapar uma larga vantagem na Mirage.",
+    "legacy": "O primeiro título norte-americano de Major veio diante da torcida local. Para karrigan e rain, a espera por uma nova oportunidade duraria até Antuérpia.",
+    "arena": "Agganis Arena",
+    "organizer": "ELEAGUE",
+    "format": "Em Atlanta, New Challengers e New Legends usaram o sistema suíço de MD1. Três vitórias garantiam vaga e três derrotas eliminavam. Na primeira fase, uma repescagem entre os times com 2–3 levou a Liquid à vaga extra aberta pela ausência da 100 Thieves. Em Boston veio a New Champions Stage. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Capitão da Cloud9, tarik liderou o time nos dois mapas vencidos na final. Só na Inferno terminou com 13 eliminações a mais que mortes, decisivo para superar RUSH e autimatic na disputa pela medalha.",
+    "moments": [
+      {
+        "title": "Stewie2K segura o B",
+        "description": "A Cloud9 perdeu a Mirage por 16 a 14 e empatou na Overpass. No último round regulamentar da Inferno, Stewie2K segurou a entrada da FaZe com a AWP e o relógio acabou. Após duas prorrogações, 22 a 19 para os donos da casa.",
+        "date": "2018-01-28",
+        "teams": ["Cloud9", "FaZe Clan"],
+        "players": ["tarik", "Stewie2K", "karrigan"],
+        "video": "https://www.youtube.com/watch?v=Xajuq6E026U",
+        "source": "https://www.hltv.org/news/22637/cloud9-beat-faze-to-win-eleague-major-boston"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/3247/eleague-major-2018",
+      "https://www.hltv.org/news/22637/cloud9-beat-faze-to-win-eleague-major-boston",
+      "https://www.hltv.org/news/22638/tarik-claims-eleague-major-mvp-award",
+      "https://www.hltv.org/news/22479/eleague-unveils-100-thieves-replacement-process",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "valens",
+    "roles": {
+      "tarik": "Capitão",
+      "Skadoodle": "AWP",
+      "Stewie2K": "Rifler"
+    }
+  },
+  "london-2018": {
+    "overview": "A Astralis voltou à final com Magisk no lugar de Kjaerbye. Para chegar a Wembley, teve de começar na fase Challengers. No mata-mata, despachou a FaZe e a Liquid, enquanto a NAVI de s1mple superou a MIBR e ganhou a oportunidade de buscar seu primeiro título.",
+    "legacy": "Foi o primeiro de três Majors consecutivos para a mesma formação dinamarquesa. Londres abriu uma sequência de sete finais de Major decididas por dois mapas a zero.",
+    "arena": "The SSE Arena, Wembley",
+    "organizer": "FACEIT",
+    "format": "New Challengers e New Legends reuniram 16 equipes por fase no sistema suíço. Três vitórias classificavam e três derrotas eliminavam. As oito primeiras encontravam oito novas equipes na segunda fase. A quinta rodada era em MD3, as demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "dev1ce liderou a Astralis em rating nas fases Legends e Champions somadas. O dinamarquês levou o prêmio no confronto em que a defesa da equipe reduziu o espaço de s1mple, o outro grande nome da AWP.",
+    "moments": [
+      {
+        "title": "A resposta na Overpass",
+        "description": "A Astralis ganhou a Nuke e voltou à Overpass, mapa em que havia perdido para a NAVI em Colônia. A equipe de gla1ve resolveu a série sem precisar de um terceiro mapa.",
+        "date": "2018-09-23",
+        "teams": ["Astralis", "Natus Vincere"],
+        "players": ["dev1ce", "gla1ve", "s1mple"],
+        "video": "https://www.youtube.com/watch?v=9CcrjvC4SkE",
+        "source": "https://www.hltv.org/news/24870/astralis-take-down-navi-2-0-to-win-faceit-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/3564/faceit-major-2018",
+      "https://www.hltv.org/news/24870/astralis-take-down-navi-2-0-to-win-faceit-major",
+      "https://www.hltv.org/news/24871/device-claims-faceit-major-mvp-award",
+      "https://www.hltv.org/news/24621/faceit-major-new-challengers-stage-viewers-guide",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "zonic",
+    "roles": {
+      "gla1ve": "Capitão",
+      "dev1ce": "AWP",
+      "Magisk": "Rifler",
+      "dupreeh": "Entrada",
+      "Xyp9x": "Suporte"
+    }
+  },
+  "katowice-2019": {
+    "overview": "A ENCE virou a história do torneio ao eliminar a Liquid e depois a NAVI em sua estreia em Majors. No caminho da equipe finlandesa estava a Astralis, que tirara a NiP e a MIBR do mata-mata e defendia o título de Londres.",
+    "legacy": "A Astralis igualou os três títulos da fnatic. Pela segunda vez seguida, o quinteto de gla1ve, dev1ce, dupreeh, Xyp9x e Magisk atravessou os playoffs sem perder um mapa.",
+    "arena": "Spodek",
+    "organizer": "ESL",
+    "format": "New Challengers e New Legends reuniram 16 equipes por fase no sistema suíço. Três vitórias classificavam e três derrotas eliminavam. As oito primeiras encontravam oito novas equipes na segunda fase. Jogos que valiam vaga ou eliminação foram em MD3, os demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Magisk terminou a decisão com o quarto melhor rating da Astralis, mas liderou o elenco na soma dos playoffs. O prêmio reconheceu a regularidade do rifler na caminhada até o título.",
+    "moments": [
+      {
+        "title": "A última barreira para a ENCE",
+        "description": "A equipe de Aleksib ainda levou a Train até o 27º round. Na Inferno, dupreeh e dev1ce já castigaram a agressividade finlandesa no pistol. O placar de 16 a 4 confirmou o bicampeonato seguido.",
+        "date": "2019-03-03",
+        "teams": ["Astralis", "ENCE"],
+        "players": ["Magisk", "dev1ce", "dupreeh", "Aleksib"],
+        "video": "https://www.youtube.com/watch?v=A_wk85oA0Rc",
+        "source": "https://www.hltv.org/news/26213/astralis-beat-ence-2-0-to-win-iem-katowice-and-secure-third-major-crown"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/3883/iem-katowice-2019",
+      "https://www.hltv.org/news/26213/astralis-beat-ence-2-0-to-win-iem-katowice-and-secure-third-major-crown",
+      "https://www.hltv.org/news/26212/magisk-claims-iem-katowice-mvp-award",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "zonic",
+    "roles": {
+      "gla1ve": "Capitão",
+      "dev1ce": "AWP",
+      "Magisk": "Rifler",
+      "dupreeh": "Entrada",
+      "Xyp9x": "Suporte"
+    }
+  },
+  "berlin-2019": {
+    "overview": "A Liquid chegava em alta, mas perdeu para a Astralis nas quartas. Os dinamarqueses ainda precisaram superar a NRG antes da decisão. Na outra metade, a AVANGAR de Jame surpreendeu a Vitality e eliminou a Renegades para alcançar sua primeira final.",
+    "legacy": "A Astralis se isolou com quatro títulos de Major e três consecutivos. A pausa no calendário durante a pandemia faria de Berlim a última edição por mais de dois anos.",
+    "arena": "Mercedes-Benz Arena",
+    "organizer": "StarLadder",
+    "format": "New Challengers e New Legends reuniram 16 equipes por fase no sistema suíço. Três vitórias classificavam e três derrotas eliminavam. As oito primeiras encontravam oito novas equipes na segunda fase. Jogos que valiam vaga ou eliminação foram em MD3, os demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "No dia do próprio aniversário, dev1ce conquistou a segunda medalha de MVP de Major. A primeira havia chegado em Londres, no início da sequência de três títulos.",
+    "moments": [
+      {
+        "title": "O aniversário de dev1ce",
+        "description": "A Astralis abriu 8 a 0 na Inferno antes que quatro eliminações de AdreN dessem algum alívio à AVANGAR. Nem a mudança para a Dust2 freou o time de dev1ce.",
+        "date": "2019-09-08",
+        "teams": ["Astralis", "AVANGAR"],
+        "players": ["dev1ce", "AdreN", "Jame"],
+        "video": "https://www.youtube.com/watch?v=hkVQXKCVSFQ",
+        "source": "https://www.hltv.org/news/27803/astralis-hammer-avangar-to-win-starladder-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/4443/starladder-major-berlin-2019",
+      "https://www.hltv.org/news/27803/astralis-hammer-avangar-to-win-starladder-major",
+      "https://www.hltv.org/news/27806/device-wins-starladder-major-mvp-award",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://www.hltv.org/news/27526/the-evolution-of-the-majors",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "zonic",
+    "roles": {
+      "gla1ve": "Capitão",
+      "dev1ce": "AWP",
+      "Magisk": "Rifler",
+      "dupreeh": "Entrada",
+      "Xyp9x": "Suporte"
+    }
+  },
+  "stockholm-2021": {
+    "overview": "Depois de 2020 sem Major, Estocolmo voltou a reunir o público nas arquibancadas. A NAVI chegava com o Intel Grand Slam e uma lacuna na coleção de s1mple. Passou por Vitality e Gambit antes de encontrar a G2 de NiKo na final.",
+    "legacy": "A NAVI conquistou seu primeiro Major sem ceder um único mapa. Depois das derrotas de 2016 pela Liquid e de 2018 pela NAVI, s1mple enfim levantou a taça.",
+    "arena": "Avicii Arena",
+    "organizer": "PGL",
+    "format": "Challengers e Legends reuniram 16 equipes por fase no sistema suíço. Três vitórias classificavam e três derrotas eliminavam. As oito primeiras encontravam oito novas equipes na segunda fase. Jogos que valiam vaga ou eliminação foram em MD3, os demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "A AWP de s1mple sustentou uma campanha invicta do início ao fim. A primeira medalha de MVP de Major do ucraniano foi a 17ª de sua carreira em torneios cobertos pela HLTV.",
+    "moments": [
+      {
+        "title": "Cinco chances para a G2",
+        "description": "Depois de perder a Ancient, a G2 abriu 15 a 10 na Nuke. A NAVI de s1mple sobreviveu aos cinco pontos de mapa e precisou de duas prorrogações para fechar por 22 a 19 e evitar a Mirage.",
+        "date": "2021-11-07",
+        "teams": ["Natus Vincere", "G2 Esports"],
+        "players": ["s1mple", "NiKo", "b1t"],
+        "video": "https://www.youtube.com/watch?v=LG2GZUSWfQU",
+        "source": "https://www.hltv.org/news/32761/navi-win-pgl-major-stockholm-over-g2-make-history-by-going-undefeated"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/4866/pgl-major-stockholm-2021",
+      "https://www.hltv.org/news/32761/navi-win-pgl-major-stockholm-over-g2-make-history-by-going-undefeated",
+      "https://www.hltv.org/news/32762/s1mple-adds-major-mvp-to-collection",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "B1ad3",
+    "roles": {
+      "Boombl4": "Capitão",
+      "s1mple": "AWP",
+      "electroNic": "Rifler",
+      "Perfecto": "Suporte",
+      "b1t": "Rifler"
+    }
+  },
+  "antwerp-2022": {
+    "overview": "Quatro anos depois de Boston, karrigan e rain voltaram à decisão pela FaZe. Ao lado de broky, Twistzz e ropz, eliminaram a Ninjas in Pyjamas e a Spirit. Do outro lado estava a NAVI, campeã invicta em Estocolmo e agora a uma série do bicampeonato.",
+    "legacy": "Uma formação internacional que usava o inglês para se comunicar levantou o Major pela primeira vez. Eddie acompanhou o time no posto de técnico durante o evento.",
+    "arena": "Sportpaleis",
+    "organizer": "PGL",
+    "format": "Challengers e Legends reuniram 16 equipes por fase no sistema suíço. Três vitórias classificavam e três derrotas eliminavam. As oito primeiras encontravam oito novas equipes na segunda fase. Jogos que valiam vaga ou eliminação foram em MD3, os demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Na Nuke, rain usou a passagem pelo Secret para desorganizar a defesa da NAVI. As entradas do norueguês renderam o prêmio individual na mesma final em que conquistou sua primeira taça.",
+    "moments": [
+      {
+        "title": "Desta vez a Inferno foi da FaZe",
+        "description": "O mapa da derrota de Boston voltou à prorrogação. A FaZe conseguiu o 19 a 16 na Inferno e levou o embalo para a Nuke, onde as entradas de rain ajudaram a fechar o confronto contra s1mple.",
+        "date": "2022-05-22",
+        "teams": ["FaZe Clan", "Natus Vincere"],
+        "players": ["rain", "karrigan", "s1mple"],
+        "video": "https://www.youtube.com/watch?v=MsfC8T5JR4I",
+        "source": "https://www.hltv.org/news/33882/faze-defeat-navi-2-0-to-win-pgl-major-antwerp"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/6372/pgl-major-antwerp-2022",
+      "https://www.hltv.org/news/33882/faze-defeat-navi-2-0-to-win-pgl-major-antwerp",
+      "https://www.hltv.org/news/33884/rain-claims-pgl-major-antwerp-mvp-award",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "Eddie",
+    "roles": {
+      "karrigan": "Capitão",
+      "broky": "AWP",
+      "rain": "Entrada",
+      "ropz": "Lurker",
+      "Twistzz": "Rifler"
+    }
+  },
+  "rio-2022": {
+    "overview": "O primeiro Major no Brasil teve torcida desde o Riocentro. Na Jeunesse Arena, a FURIA eliminou a NAVI e chegou às semifinais antes de cair diante da Heroic. A Outsiders veio da fase Challengers e superou fnatic e MOUZ nos playoffs até encontrar os dinamarqueses.",
+    "legacy": "Jame e Qikert haviam sido vice-campeões em Berlim pela AVANGAR. O título do Rio ficou registrado sob a identidade Outsiders, usada pelo elenco da Virtus.pro à época.",
+    "arena": "Jeunesse Arena",
+    "organizer": "ESL",
+    "format": "Challengers e Legends reuniram 16 equipes por fase no sistema suíço. Três vitórias classificavam e três derrotas eliminavam. As oito primeiras encontravam oito novas equipes na segunda fase. Jogos que valiam vaga ou eliminação foram em MD3, os demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Capitão e dono da AWP, Jame administrou a economia e o ritmo dos ataques do time. A HLTV o escolheu como MVP na segunda final de Major de sua carreira.",
+    "moments": [
+      {
+        "title": "O reencontro com a Heroic",
+        "description": "A Heroic havia vencido a Outsiders por 16 a 9 na Overpass na estreia da fase Legends. Na revanche, o time de Jame ganhou a Mirage e fez 16 a 5 na mesma Overpass para decidir o primeiro Major disputado no Brasil.",
+        "date": "2022-11-13",
+        "teams": ["Outsiders", "HEROIC"],
+        "players": ["Jame", "Qikert", "cadiaN"],
+        "video": "https://www.youtube.com/watch?v=765wGvTk33U",
+        "source": "https://www.hltv.org/news/35069/outsiders-defeat-heroic-2-0-to-win-iem-rio-major"
+      },
+      {
+        "title": "A noite em que a arena virou com a FURIA",
+        "description": "A NAVI de s1mple escapou com a Nuke por 16 a 14. Empurrada pela torcida na Jeunesse Arena, a FURIA de arT e KSCERATO respondeu com dois placares de 16 a 10, na Ancient e na Mirage, e chegou pela primeira vez à semifinal de um Major.",
+        "date": "2022-11-11",
+        "teams": ["FURIA", "Natus Vincere"],
+        "players": ["arT", "KSCERATO", "s1mple"],
+        "video": "https://www.youtube.com/watch?v=Y05JDKQJ5UY",
+        "source": "https://www.hltv.org/matches/2359843/furia-vs-natus-vincere-iem-rio-major-2022"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/6586/iem-rio-major-2022",
+      "https://www.hltv.org/news/35069/outsiders-defeat-heroic-2-0-to-win-iem-rio-major",
+      "https://www.hltv.org/news/35071/jame-claims-iem-rio-major-mvp-award",
+      "https://www.hltv.org/matches/2359843/furia-vs-natus-vincere-iem-rio-major-2022",
+      "https://www.hltv.org/matches/2359812/outsiders-vs-heroic-iem-rio-major-2022",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "dastan",
+    "roles": {
+      "Jame": "Capitão e AWP",
+      "FL1T": "Rifler",
+      "fame": "Rifler"
+    }
+  },
+  "paris-2023": {
+    "overview": "No último Major de CS:GO, o caminho para um título em casa passou por três surpresas. A Vitality venceu Into the Breach e Apeks antes de medir forças com a GamerLegion de siuhy, que acabara de tirar a favorita Heroic da competição.",
+    "legacy": "A Vitality terminou o Major sem perder mapa. dupreeh, presente em todas as 19 edições de CS:GO, encerrou a era como o único jogador com cinco troféus.",
+    "arena": "Accor Arena",
+    "organizer": "BLAST",
+    "format": "Challengers e Legends reuniram 16 equipes por fase no sistema suíço. Três vitórias classificavam e três derrotas eliminavam. As oito primeiras encontravam oito novas equipes na segunda fase. Jogos que valiam vaga ou eliminação foram em MD3, os demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "Em Paris, ZywOo conquistou a primeira medalha de MVP de Major. O francês dividiu o palco da Accor Arena com apEX, que voltava ao topo oito anos depois da conquista na Romênia.",
+    "moments": [
+      {
+        "title": "A despedida de uma versão",
+        "description": "Depois do 16 a 6 na Overpass, a GamerLegion de iM ainda ameaçou prolongar a decisão. O 16 a 13 na Nuke deu a ZywOo o primeiro Major e a dupreeh o último troféu do CS:GO.",
+        "date": "2023-05-21",
+        "teams": ["Team Vitality", "GamerLegion"],
+        "players": ["ZywOo", "dupreeh", "iM"],
+        "video": "https://www.youtube.com/watch?v=y6Y0l1Y-PTo",
+        "source": "https://www.hltv.org/news/36340/vitality-romp-to-victory-on-home-soil-in-last-ever-csgo-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/6793/blasttv-paris-major-2023",
+      "https://www.hltv.org/news/36340/vitality-romp-to-victory-on-home-soil-in-last-ever-csgo-major",
+      "https://www.hltv.org/news/36341/zywoo-claims-blasttv-paris-major-mvp-medal",
+      "https://www.hltv.org/news/37163/all-csgo-major-winners-in-photographs",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "zonic",
+    "roles": {
+      "apEX": "Capitão",
+      "ZywOo": "AWP",
+      "Magisk": "Rifler",
+      "dupreeh": "Rifler",
+      "Spinx": "Lurker"
+    }
+  },
+  "copenhagen-2024": {
+    "overview": "O primeiro Major de CS2 mudou a conta dos rounds e trouxe uma NAVI bem diferente daquela de Estocolmo. Apenas b1t seguia entre os titulares. Com Aleksib no comando, a equipe precisou de cinco rodadas para sair da fase suíça, depois eliminou Eternal Fire e G2 até encontrar a FaZe.",
+    "legacy": "A NAVI tornou-se a primeira organização campeã de Major em CS:GO e em CS2. Pela primeira vez desde Boston, uma final voltou a exigir três mapas.",
+    "arena": "Royal Arena",
+    "organizer": "PGL",
+    "format": "Opening e Elimination reuniram 16 equipes por fase no sistema suíço. Três vitórias classificavam e três derrotas eliminavam. As oito primeiras encontravam oito novas equipes na segunda fase. Jogos que valiam vaga ou eliminação foram em MD3, os demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "O lituano jL liderou o placar da NAVI contra a G2 na semifinal e sustentou a boa atuação na decisão. A HLTV contabilizou 18 mapas na campanha que lhe deu a primeira medalha de MVP.",
+    "moments": [
+      {
+        "title": "Cada time perde sua escolha",
+        "description": "A NAVI roubou a Ancient escolhida pela FaZe, mas foi atropelada na própria Mirage. Na Inferno, jL e b1t combinaram 43 eliminações para selar o 13 a 3 que abriu a era dos Majors de CS2.",
+        "date": "2024-03-31",
+        "teams": ["Natus Vincere", "FaZe Clan"],
+        "players": ["jL", "b1t", "karrigan"],
+        "video": "https://www.youtube.com/watch?v=7t7q5ahmsEQ",
+        "source": "https://www.hltv.org/news/38666/navi-beat-faze-to-win-pgl-major-copenhagen"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/7148/pgl-cs2-major-copenhagen-2024",
+      "https://www.hltv.org/news/38666/navi-beat-faze-to-win-pgl-major-copenhagen",
+      "https://www.hltv.org/news/38667/jl-claims-pgl-major-copenhagen-mvp-award",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "B1ad3",
+    "roles": {
+      "Aleksib": "Capitão",
+      "w0nderful": "AWP",
+      "jL": "Rifler",
+      "iM": "Rifler",
+      "b1t": "Rifler"
+    }
+  },
+  "shanghai-2024": {
+    "overview": "A primeira edição na China terminou com uma repetição da final de Katowice daquele ano. A FaZe vinha de derrubar a Vitality e a G2. A Spirit de chopper chegava à decisão com o rifler de 17 anos que havia chamado a atenção do mundo no começo da temporada.",
+    "legacy": "A Spirit conquistou o primeiro Major da organização. A FaZe, vice em Copenhague, terminou o primeiro ano de Majors de CS2 com duas derrotas em finais.",
+    "arena": "SPD Bank Oriental Sports Center",
+    "organizer": "Perfect World",
+    "format": "Opening e Elimination reuniram 16 equipes por fase no sistema suíço. Três vitórias classificavam e três derrotas eliminavam. As oito primeiras encontravam oito novas equipes na segunda fase. Jogos que valiam vaga ou eliminação foram em MD3, os demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "No segundo round da decisão, donk conseguiu três abates de Desert Eagle com pouco dinheiro. Ao fim do torneio, tornou-se o mais jovem MVP de Major, superando a marca de Kjaerbye.",
+    "moments": [
+      {
+        "title": "A FaZe encosta na Dust2",
+        "description": "Depois de a Spirit ganhar a Nuke e a FaZe reagir na Ancient, a decisão chegou à Dust2. Com donk e magixx em destaque, a Spirit sobreviveu à arrancada de ropz e seus companheiros e ficou com a taça por 13 a 11.",
+        "date": "2024-12-15",
+        "teams": ["Team Spirit", "FaZe Clan"],
+        "players": ["donk", "magixx", "ropz"],
+        "video": "https://www.youtube.com/watch?v=29fMfuSf6gA",
+        "source": "https://www.hltv.org/news/40565/spirit-defeat-faze-2-1-to-win-shanghai-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/7524/perfect-world-shanghai-major-2024",
+      "https://www.hltv.org/news/40565/spirit-defeat-faze-2-1-to-win-shanghai-major",
+      "https://www.hltv.org/news/40566/donk-becomes-youngest-and-highest-rated-major-mvp-in-shanghai",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "hally",
+    "roles": {
+      "chopper": "Capitão",
+      "sh1ro": "AWP",
+      "donk": "Rifler",
+      "magixx": "Rifler",
+      "zont1x": "Rifler"
+    }
+  },
+  "austin-2025": {
+    "overview": "Austin recebeu o primeiro Major com 32 equipes. A Vitality de apEX vinha de seis títulos consecutivos, mas a novidade na final era a The MongolZ. A equipe da Mongólia eliminou a FaZe e a paiN nos playoffs e colocou o Counter-Strike asiático em sua primeira decisão de Major.",
+    "legacy": "O sétimo título seguido da Vitality veio contra um adversário que ampliou o mapa competitivo dos Majors. Para o Brasil, o torneio também marcou a chegada da paiN a uma semifinal.",
+    "arena": "Moody Center",
+    "organizer": "BLAST",
+    "format": "Stage 1, Stage 2 e Stage 3 seguiram o sistema suíço com 16 equipes por fase. Três vitórias classificavam e três derrotas eliminavam. Oito times entraram direto na segunda fase e oito na terceira. Jogos decisivos em MD3, demais em MD1. As oito classificadas disputaram quartas, semifinais e final em eliminação simples, sempre em MD3.",
+    "mvpStory": "ZywOo conquistou o sétimo prêmio de MVP consecutivo. Com duas medalhas em Majors, igualou as marcas que coldzera e dev1ce haviam estabelecido no CS:GO.",
+    "moments": [
+      {
+        "title": "A largada da Mongólia",
+        "description": "A The MongolZ de bLitz venceu a Mirage por 13 a 5 e deixou a Vitality a um mapa da derrota. A resposta de apEX e ZywOo veio na Dust2 e continuou na Inferno até a virada.",
+        "date": "2025-06-22",
+        "teams": ["Team Vitality", "The MongolZ"],
+        "players": ["ZywOo", "apEX", "bLitz"],
+        "video": "https://www.youtube.com/watch?v=meijWUaxNYg",
+        "source": "https://www.hltv.org/news/42036/vitality-best-the-mongolz-to-win-the-austin-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/7902/blasttv-austin-major-2025",
+      "https://www.hltv.org/news/42036/vitality-best-the-mongolz-to-win-the-austin-major",
+      "https://www.hltv.org/news/42037/zywoo-earns-seventh-straight-mvp-at-the-austin-major",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "XTQZZZ",
+    "roles": {
+      "apEX": "Capitão",
+      "ZywOo": "AWP",
+      "ropz": "Lurker",
+      "flameZ": "Entrada",
+      "mezii": "Rifler"
+    }
+  },
+  "budapest-2025": {
+    "overview": "A primeira decisão de Major em melhor de cinco colocou ropz diante da equipe com a qual havia perdido as duas finais de 2024. Agora pela Vitality, o estoniano defendia o título de Austin. A FaZe de karrigan chegou à decisão depois de começar o torneio na primeira fase.",
+    "legacy": "A Vitality foi a primeira equipe desde a Astralis de 2019 a ganhar Majors consecutivos. ropz participou de todas as quatro decisões dos dois primeiros anos do CS2.",
+    "arena": "MVM Dome",
+    "organizer": "StarLadder",
+    "format": "Stage 1, Stage 2 e Stage 3 seguiram o sistema suíço com 16 equipes por fase. Três vitórias classificavam e três derrotas eliminavam. Oito times entraram direto na segunda fase e oito na terceira. Jogos decisivos em MD3, demais em MD1. As oito classificadas jogaram quartas e semifinais eliminatórias em MD3 e final em MD5.",
+    "mvpStory": "Mesmo com uma Nuke difícil e uma disputa apertada com ropz, ZywOo conquistou a oitava medalha de MVP do ano. Tornou-se o primeiro jogador com três prêmios individuais em Majors.",
+    "moments": [
+      {
+        "title": "A estreia da melhor de cinco",
+        "description": "A FaZe abriu a série vencendo a Nuke por 13 a 6. A Vitality reagiu na Dust2, virou na Inferno e cedeu apenas dois rounds na Overpass. ropz levantou a taça diante dos antigos companheiros.",
+        "date": "2025-12-14",
+        "teams": ["Team Vitality", "FaZe Clan"],
+        "players": ["ZywOo", "ropz", "karrigan"],
+        "video": "https://www.youtube.com/watch?v=9qqiaW7sjD0",
+        "source": "https://www.hltv.org/news/43449/vitality-beat-faze-3-1-to-become-back-to-back-major-champions-in-budapest"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/8042/starladder-budapest-major-2025",
+      "https://www.hltv.org/news/43449/vitality-beat-faze-3-1-to-become-back-to-back-major-champions-in-budapest",
+      "https://www.hltv.org/news/43450/zywoo-earns-historic-third-major-mvp-at-starladder-budapest",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "XTQZZZ",
+    "roles": {
+      "apEX": "Capitão",
+      "ZywOo": "AWP",
+      "ropz": "Lurker",
+      "flameZ": "Entrada",
+      "mezii": "Rifler"
+    }
+  },
+  "cologne-2026": {
+    "overview": "Dez anos depois do bicampeonato de 2016, FalleN voltou à decisão de Colônia com a FURIA. Do outro lado, dois antigos companheiros de FaZe haviam se reencontrado na Falcons. karrigan já levantara a taça em Antuérpia. NiKo ainda carregava os vices de Boston e Estocolmo.",
+    "legacy": "A Falcons estreou no quadro de campeões e NiKo finalmente conquistou um Major. Para a FURIA, a primeira final da organização abriu uma história que continuaria em Singapura.",
+    "arena": "LANXESS arena",
+    "organizer": "ESL",
+    "format": "Stage 1, Stage 2 e Stage 3 seguiram o sistema suíço com 16 equipes por fase. Três vitórias classificavam e três derrotas eliminavam. Oito times entraram direto na segunda fase e oito na terceira. Jogos decisivos em MD3, demais em MD1. Na Stage 3, todos os jogos foram em MD3. As oito classificadas jogaram quartas e semifinais eliminatórias em MD3 e final em MD5.",
+    "mvpStory": "A AWP de m0NESY marcou a Mirage e a Anubis. Até de pistolas duplas o russo decidiu rounds, com quatro eliminações no pistol de abertura da Anubis. Foi seu primeiro prêmio de MVP no ano.",
+    "moments": [
+      {
+        "title": "A taça que faltava a NiKo",
+        "description": "A Falcons abriu 8 a 0 na Mirage escolhida pela FURIA. Depois de nova vitória na Anubis, NiKo e kyousuke assumiram a frente na Inferno para encerrar a melhor de cinco em apenas três mapas.",
+        "date": "2026-06-21",
+        "teams": ["Team Falcons", "FURIA"],
+        "players": ["m0NESY", "NiKo", "kyousuke", "FalleN"],
+        "video": "https://www.youtube.com/watch?v=p6U28DEBn8A",
+        "source": "https://www.hltv.org/news/44972/falcons-sweep-furia-to-win-iem-cologne-major"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/8301/iem-cologne-major-2026",
+      "https://www.hltv.org/news/44972/falcons-sweep-furia-to-win-iem-cologne-major",
+      "https://www.hltv.org/news/44973/m0nesy-clinches-iem-cologne-major-2026-mvp",
+      "https://www.hltv.org/news/43947/iem-cologne-major-to-use-no-bo1s-in-stage-3",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "zonic",
+    "roles": {
+      "karrigan": "Capitão",
+      "m0NESY": "AWP",
+      "NiKo": "Rifler",
+      "TeSeS": "Rifler",
+      "kyousuke": "Rifler"
+    }
+  },
+  "singapore-2026": {
+    "overview": "Seis meses após perder a decisão em Colônia, a FURIA voltou ao último domingo de um Major. Virou contra a Spirit nas quartas, superou a THE ONE na semifinal sem perder mapa e reencontrou a NAVI, responsável pela eliminação dos brasileiros nas quartas em Budapeste. A primeira edição no Sudeste Asiático reuniu duas gerações em torno da liderança de FalleN.",
+    "legacy": "A FURIA conquistou o primeiro Major de sua história e o primeiro do Brasil no CS2. Dez anos depois das taças de Luminosity e SK, FalleN chegou ao terceiro título ao lado de yuurih, KSCERATO, YEKINDAR e molodoy.",
+    "arena": "Singapore Indoor Stadium",
+    "organizer": "PGL",
+    "format": "Stage 1, Stage 2 e Stage 3 seguiram o sistema suíço com 16 equipes por fase. Três vitórias classificavam e três derrotas eliminavam. Oito times entraram direto na segunda fase e oito na terceira. Jogos decisivos em MD3, demais em MD1. Na Stage 3, todos os jogos foram em MD3. As oito classificadas jogaram quartas e semifinais eliminatórias em MD3 e final em MD5. Os derrotados nas semifinais disputaram o terceiro lugar em MD3.",
+    "mvpStory": "O cazaque molodoy abriu a Dust2 com três eliminações de Glock. Oito vezes destaque de mapa na campanha, levou a medalha da HLTV em uma equipe que também teve KSCERATO na disputa pelo prêmio.",
+    "moments": [
+      {
+        "title": "FalleN abre o caminho para o último ponto",
+        "description": "Um ace de makazze manteve a NAVI viva na Inferno. Na Cache, nem o clutch de b1t contra cinco mudou o rumo da série. Duas eliminações de entrada de FalleN encaminharam o 13 a 4 e confirmaram a conquista brasileira.",
+        "date": "2026-12-13",
+        "teams": ["FURIA", "Natus Vincere"],
+        "players": ["molodoy", "FalleN", "makazze", "b1t"],
+        "video": "https://www.youtube.com/watch?v=nCwAvbZ2gYE",
+        "source": "https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi"
+      }
+    ],
+    "sources": [
+      "https://www.hltv.org/events/8302/pgl-major-singapore-2026",
+      "https://www.hltv.org/news/46243/furia-crowned-pgl-major-singapore-champions-with-3-1-victory-over-navi",
+      "https://www.hltv.org/news/46244/molodoy-claims-pgl-major-singapore-mvp-medal",
+      "https://www.hltv.org/news/46028/pgl-major-singapore-teams-format-schedule-talent-fantasy",
+      "https://cs2studio.haking.tr/en/tournaments/"
+    ],
+    "coach": "sidde",
+    "roles": {
+      "FalleN": "Capitão",
+      "molodoy": "AWP",
+      "KSCERATO": "Rifler",
+      "yuurih": "Rifler",
+      "YEKINDAR": "Entrada"
+    }
+  }
+}

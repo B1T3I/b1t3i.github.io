@@ -1,0 +1,152 @@
+{
+  "jonkoping-2013": {
+    "rating": 1.26,
+    "version": "1.0",
+    "scope": "Grupos e playoffs · 10 mapas",
+    "source": "https://www.hltv.org/stats/players/events/3849/jw?endDate=2013-12-31&startDate=2013-01-01"
+  },
+  "katowice-2014": {
+    "rating": 1.38,
+    "version": "1.0",
+    "scope": "Grupos e playoffs · 9 mapas",
+    "source": "https://www.hltv.org/stats/players/events/317/pashabiceps?endDate=2014-12-31&startDate=2014-01-01"
+  },
+  "cologne-2014": {
+    "rating": 1.14,
+    "version": "1.0",
+    "scope": "Grupos e playoffs · 12 mapas",
+    "source": "https://www.hltv.org/stats/players/events/7148/friberg?endDate=2014-12-31&startDate=2014-01-01"
+  },
+  "jonkoping-2014": {
+    "rating": 1.17,
+    "version": "1.0",
+    "scope": "Grupos e playoffs · 9 mapas",
+    "source": "https://www.hltv.org/stats/players/events/7429/happy?endDate=2014-12-31&startDate=2014-01-01"
+  },
+  "katowice-2015": {
+    "rating": 1.31,
+    "version": "1.0",
+    "scope": "Grupos e playoffs · 9 mapas",
+    "source": "https://www.hltv.org/stats/players/events/885/olofmeister?endDate=2015-12-31&startDate=2015-01-01"
+  },
+  "cologne-2015": {
+    "rating": 1.38,
+    "version": "1.0",
+    "scope": "Grupos e playoffs · 9 mapas",
+    "source": "https://www.hltv.org/stats/players/events/3055/flusha?endDate=2015-12-31&startDate=2015-01-01"
+  },
+  "cluj-napoca-2015": {
+    "rating": 1.23,
+    "version": "1.0",
+    "scope": "Grupos e playoffs · 10 mapas",
+    "source": "https://www.hltv.org/stats/players/events/7167/kennys?endDate=2015-12-31&startDate=2015-01-01"
+  },
+  "columbus-2016": {
+    "rating": 1.32,
+    "version": "2.0",
+    "scope": "Grupos e playoffs · 9 mapas",
+    "source": "https://www.hltv.org/stats/players/events/9216/coldzera?endDate=2016-12-31&startDate=2016-01-01"
+  },
+  "cologne-2016": {
+    "rating": 1.38,
+    "version": "2.0",
+    "scope": "Grupos e playoffs · 9 mapas",
+    "source": "https://www.hltv.org/stats/players/events/9216/coldzera?endDate=2016-12-31&startDate=2016-01-01"
+  },
+  "atlanta-2017": {
+    "rating": 1.21,
+    "version": "2.0",
+    "scope": "Suíço e playoffs · 13 mapas",
+    "source": "https://www.hltv.org/stats/players/events/8394/kjaerbye?endDate=2017-12-31&startDate=2017-01-01"
+  },
+  "krakow-2017": {
+    "rating": 1.26,
+    "version": "2.0",
+    "scope": "Suíço e playoffs · 11 mapas",
+    "source": "https://www.hltv.org/stats/players/events/334/adren?endDate=2017-12-31&startDate=2017-01-01"
+  },
+  "boston-2018": {
+    "rating": 1.22,
+    "version": "2.0",
+    "scope": "New Legends e playoffs · 13 mapas",
+    "source": "https://www.hltv.org/stats/players/events/8523/tarik?endDate=2018-12-31&startDate=2018-01-01"
+  },
+  "london-2018": {
+    "rating": 1.26,
+    "version": "2.0",
+    "scope": "New Legends e playoffs · 10 mapas",
+    "source": "https://www.hltv.org/stats/players/events/7592/device?endDate=2018-12-31&startDate=2018-01-01"
+  },
+  "katowice-2019": {
+    "rating": 1.28,
+    "version": "2.0",
+    "scope": "New Legends e playoffs · 11 mapas",
+    "source": "https://www.hltv.org/stats/players/events/9032/magisk?endDate=2019-12-31&startDate=2019-01-01"
+  },
+  "berlin-2019": {
+    "rating": 1.26,
+    "version": "2.0",
+    "scope": "New Legends e playoffs · 13 mapas",
+    "source": "https://www.hltv.org/stats/players/events/7592/device?endDate=2019-12-31&startDate=2019-01-01"
+  },
+  "stockholm-2021": {
+    "rating": 1.47,
+    "version": "2.0",
+    "scope": "Legends e playoffs · 10 mapas",
+    "source": "https://www.hltv.org/stats/players/events/7998/s1mple?endDate=2021-12-31&startDate=2021-01-01"
+  },
+  "antwerp-2022": {
+    "rating": 1.24,
+    "version": "2.0",
+    "scope": "Legends e playoffs · 13 mapas",
+    "source": "https://www.hltv.org/stats/players/events/8183/rain?endDate=2022-12-31&startDate=2022-01-01"
+  },
+  "rio-2022": {
+    "rating": 1.31,
+    "version": "2.0",
+    "scope": "Legends e playoffs · 12 mapas",
+    "source": "https://www.hltv.org/stats/players/events/13776/jame?endDate=2022-12-31&startDate=2022-01-01"
+  },
+  "paris-2023": {
+    "rating": 1.39,
+    "version": "2.0",
+    "scope": "Legends e playoffs · 10 mapas",
+    "source": "https://www.hltv.org/stats/players/events/11893/zywoo?endDate=2023-12-31&startDate=2023-01-01"
+  },
+  "copenhagen-2024": {
+    "rating": 1.24,
+    "version": "3.0",
+    "scope": "Elimination e playoffs · 18 mapas",
+    "source": "https://www.hltv.org/stats/players/events/19206/jl?endDate=2024-12-31&startDate=2024-01-01"
+  },
+  "shanghai-2024": {
+    "rating": 1.48,
+    "version": "3.0",
+    "scope": "Elimination e playoffs · 14 mapas",
+    "source": "https://www.hltv.org/stats/players/events/21167/donk"
+  },
+  "austin-2025": {
+    "rating": 1.41,
+    "version": "3.0",
+    "scope": "Stage 3 e playoffs · 13 mapas",
+    "source": "https://www.hltv.org/stats/players/events/11893/zywoo?endDate=2025-12-31&startDate=2025-01-01"
+  },
+  "budapest-2025": {
+    "rating": 1.4,
+    "version": "3.0",
+    "scope": "Stage 3 e playoffs · 13 mapas",
+    "source": "https://www.hltv.org/stats/players/events/11893/zywoo?endDate=2025-12-31&startDate=2025-01-01"
+  },
+  "cologne-2026": {
+    "rating": 1.27,
+    "version": "3.0",
+    "scope": "Stage 3 e playoffs · 20 mapas",
+    "source": "https://www.hltv.org/stats/players/events/19230/m0nesy?endDate=2026-12-31&startDate=2026-01-01"
+  },
+  "singapore-2026": {
+    "rating": 1.44,
+    "version": "3.0",
+    "scope": "Stage 3 e playoffs · 16 mapas",
+    "source": "https://www.hltv.org/stats/players/events/24144/molodoy?endDate=2026-12-31&startDate=2026-01-01"
+  }
+}
