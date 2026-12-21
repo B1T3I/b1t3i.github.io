@@ -1,0 +1,318 @@
+{
+  "jonkoping-2013": {
+    "photo": "/images/historical/jonkoping-2013/stage.webp",
+    "caption": "Área de competição da DreamHack Winter",
+    "position": "50% 47%",
+    "portraits": {
+      "Devilwalk": "/images/players/archive/devilwalk.webp",
+      "flusha": "/images/players/archive/flusha.webp",
+      "JW": "/images/players/archive/jw.webp",
+      "pronax": "/images/players/archive/pronax.webp",
+      "znajder": "/images/players/archive/znajder.webp"
+    }
+  },
+  "katowice-2014": {
+    "photo": "/images/historical/katowice-2014/stage.webp",
+    "caption": "TaZ, da Virtus.pro, ao lado da taça no Spodek",
+    "position": "50% 50%",
+    "portraits": {
+      "pashaBiceps": "/images/historical/katowice-2014/pashabiceps.webp",
+      "TaZ": "/images/historical/katowice-2014/taz.webp",
+      "byali": "/images/players/archive/byali.webp",
+      "NEO": "/images/players/archive/neo.webp",
+      "Snax": "/images/players/archive/snax.webp"
+    },
+    "teamPhoto": "/images/historical/katowice-2014/team.webp"
+  },
+  "cologne-2014": {
+    "photo": "/images/historical/cologne-2014/stage.webp",
+    "caption": "Abraço entre os jogadores da NIP em Colônia",
+    "position": "50% 50%",
+    "portraits": {
+      "f0rest": "/images/players/archive/f0rest.webp",
+      "Fifflaren": "/images/players/archive/fifflaren.webp",
+      "friberg": "/images/players/archive/friberg.webp",
+      "GeT_RiGhT": "/images/players/get-right-cologne-2016.webp",
+      "Xizt": "/images/players/archive/xizt.webp"
+    },
+    "teamPhoto": "/images/historical/cologne-2014/team.webp"
+  },
+  "jonkoping-2014": {
+    "photo": "/images/historical/jonkoping-2014/stage.webp",
+    "caption": "O quinteto da LDLC ergue a taça",
+    "position": "50% 50%",
+    "portraits": {
+      "shox": "/images/historical/jonkoping-2014/shox.webp",
+      "Happy": "/images/players/archive/happy.webp",
+      "kioShiMa": "/images/players/archive/kioshima.webp",
+      "NBK-": "/images/players/archive/nbk.webp",
+      "SmithZz": "/images/players/archive/smithzz.webp"
+    },
+    "teamPhoto": "/images/historical/jonkoping-2014/team.webp"
+  },
+  "katowice-2015": {
+    "photo": "/images/historical/katowice-2015/stage.webp",
+    "caption": "A Fnatic posa com o troféu de Katowice",
+    "position": "50% 50%",
+    "portraits": {
+      "flusha": "/images/players/archive/flusha.webp",
+      "JW": "/images/players/archive/jw.webp",
+      "KRIMZ": "/images/players/archive/krimz.webp",
+      "olofmeister": "/images/players/archive/olofmeister.webp",
+      "pronax": "/images/players/archive/pronax.webp"
+    },
+    "teamPhoto": "/images/historical/katowice-2015/team.webp"
+  },
+  "cologne-2015": {
+    "photo": "/images/historical/cologne-2015/stage.webp",
+    "caption": "Confetes e festa no palco da ESL One Cologne",
+    "position": "50% 50%",
+    "portraits": {
+      "flusha": "/images/players/archive/flusha.webp",
+      "JW": "/images/players/archive/jw.webp",
+      "KRIMZ": "/images/players/archive/krimz.webp",
+      "olofmeister": "/images/players/archive/olofmeister.webp",
+      "pronax": "/images/players/archive/pronax.webp"
+    },
+    "teamPhoto": "/images/historical/cologne-2015/team.webp"
+  },
+  "cluj-napoca-2015": {
+    "photo": "/images/historical/cluj-napoca-2015/stage.webp",
+    "caption": "O palco da DreamHack em Cluj-Napoca",
+    "position": "50% 50%",
+    "portraits": {
+      "apEX": "/images/historical/paris-2023/apex.webp",
+      "Happy": "/images/players/archive/happy.webp",
+      "kennyS": "/images/players/archive/kennys.webp",
+      "kioShiMa": "/images/players/archive/kioshima.webp",
+      "NBK-": "/images/players/archive/nbk.webp"
+    },
+    "teamPhoto": "/images/historical/cluj-napoca-2015/team.webp"
+  },
+  "columbus-2016": {
+    "photo": "/images/historical/columbus-2016/stage.webp",
+    "caption": "O palco da final entre Luminosity e Natus Vincere",
+    "position": "50% 50%",
+    "portraits": {
+      "coldzera": "/images/players/coldzera.webp",
+      "FalleN": "/images/historical/cologne-2016/fallen.webp",
+      "fer": "/images/players/archive/fer.webp",
+      "fnx": "/images/players/archive/fnx.webp",
+      "TACO": "/images/historical/cologne-2016/taco.webp"
+    }
+  },
+  "cologne-2016": {
+    "photo": "/images/historical/cologne-2016/stage.webp",
+    "caption": "FalleN ergue a taça pela SK Gaming",
+    "position": "48% 60%",
+    "portraits": {
+      "FalleN": "/images/historical/cologne-2016/fallen.webp",
+      "TACO": "/images/historical/cologne-2016/taco.webp",
+      "coldzera": "/images/players/coldzera.webp",
+      "fer": "/images/players/archive/fer.webp",
+      "fnx": "/images/players/archive/fnx.webp"
+    }
+  },
+  "atlanta-2017": {
+    "photo": "/images/historical/atlanta-2017/stage.webp",
+    "caption": "Astralis comemora seu primeiro título de Major",
+    "position": "50% 50%",
+    "portraits": {
+      "dev1ce": "/images/players/device.webp",
+      "dupreeh": "/images/historical/paris-2023/dupreeh.webp",
+      "gla1ve": "/images/historical/katowice-2019/gla1ve.webp",
+      "Kjaerbye": "/images/players/archive/kjaerbye.webp",
+      "Xyp9x": "/images/historical/katowice-2019/xyp9x.webp"
+    },
+    "teamPhoto": "/images/historical/atlanta-2017/team.webp"
+  },
+  "krakow-2017": {
+    "photo": "/images/historical/krakow-2017/stage.webp",
+    "caption": "A Gambit no palco em Cracóvia",
+    "position": "50% 50%",
+    "portraits": {
+      "mou": "/images/historical/krakow-2017/mou.webp",
+      "AdreN": "/images/players/archive/adren.webp",
+      "Dosia": "/images/players/archive/dosia.webp",
+      "HObbit": "/images/players/archive/hobbit.webp",
+      "Zeus": "/images/players/archive/zeus.webp"
+    },
+    "teamPhoto": "/images/historical/krakow-2017/team.webp"
+  },
+  "boston-2018": {
+    "photo": "/images/historical/boston-2018/stage.webp",
+    "caption": "Cloud9 e Sprout na primeira fase em Atlanta",
+    "position": "50% 50%",
+    "portraits": {
+      "autimatic": "/images/players/archive/autimatic.webp",
+      "RUSH": "/images/players/archive/rush.webp",
+      "Skadoodle": "/images/players/archive/skadoodle.webp",
+      "Stewie2K": "/images/players/archive/stewie2k.webp",
+      "tarik": "/images/players/archive/tarik.webp"
+    },
+    "teamPhoto": "/images/historical/boston-2018/team.webp"
+  },
+  "london-2018": {
+    "photo": "/images/historical/london-2018/stage.webp",
+    "caption": "Astralis com a bandeira da equipe após a vitória em Londres",
+    "position": "50% 50%",
+    "portraits": {
+      "dev1ce": "/images/players/device.webp",
+      "dupreeh": "/images/historical/paris-2023/dupreeh.webp",
+      "gla1ve": "/images/historical/katowice-2019/gla1ve.webp",
+      "Magisk": "/images/historical/katowice-2019/magisk.webp",
+      "Xyp9x": "/images/historical/katowice-2019/xyp9x.webp"
+    },
+    "teamPhoto": "/images/historical/london-2018/team.webp"
+  },
+  "katowice-2019": {
+    "photo": "/images/banners/astralis-katowice-2019.webp",
+    "caption": "A Astralis celebra o título no Spodek",
+    "position": "50% 50%",
+    "portraits": {
+      "gla1ve": "/images/historical/katowice-2019/gla1ve.webp",
+      "Xyp9x": "/images/historical/katowice-2019/xyp9x.webp",
+      "Magisk": "/images/historical/katowice-2019/magisk.webp",
+      "dev1ce": "/images/players/device.webp",
+      "dupreeh": "/images/historical/paris-2023/dupreeh.webp"
+    },
+    "teamPhoto": "/images/historical/katowice-2019/team.webp"
+  },
+  "berlin-2019": {
+    "photo": "/images/historical/berlin-2019/stage.webp",
+    "caption": "Detalhe da taça da StarLadder em Berlim",
+    "position": "50% 50%",
+    "portraits": {
+      "dev1ce": "/images/players/device.webp",
+      "dupreeh": "/images/historical/paris-2023/dupreeh.webp",
+      "gla1ve": "/images/historical/katowice-2019/gla1ve.webp",
+      "Magisk": "/images/historical/katowice-2019/magisk.webp",
+      "Xyp9x": "/images/historical/katowice-2019/xyp9x.webp"
+    },
+    "teamPhoto": "/images/historical/berlin-2019/team.webp"
+  },
+  "stockholm-2021": {
+    "photo": "/images/historical/stockholm-2021/stage.webp",
+    "caption": "A NAVI se reúne ao lado da taça em Estocolmo",
+    "position": "50% 50%",
+    "portraits": {
+      "b1t": "/images/historical/stockholm-2021/b1t.webp",
+      "Boombl4": "/images/historical/stockholm-2021/boombl4.webp",
+      "electroNic": "/images/players/archive/electronic.webp",
+      "Perfecto": "/images/players/archive/perfecto.webp",
+      "s1mple": "/images/players/s1mple.webp"
+    },
+    "teamPhoto": "/images/historical/stockholm-2021/team.webp"
+  },
+  "antwerp-2022": {
+    "photo": "/images/historical/antwerp-2022/stage.webp",
+    "caption": "A FaZe Clan ergue a taça na Antuérpia",
+    "position": "50% 50%",
+    "portraits": {
+      "broky": "/images/players/archive/broky.webp",
+      "karrigan": "/images/players/archive/karrigan.webp",
+      "rain": "/images/players/archive/rain.webp",
+      "ropz": "/images/players/archive/ropz.webp",
+      "Twistzz": "/images/players/archive/twistzz.webp"
+    },
+    "teamPhoto": "/images/historical/antwerp-2022/team.webp"
+  },
+  "rio-2022": {
+    "photo": "/images/brazil/torcida.webp",
+    "caption": "Torcida na fase Legends do IEM Rio Major",
+    "position": "50% 65%",
+    "portraits": {
+      "fame": "/images/players/archive/fame.webp",
+      "FL1T": "/images/players/archive/fl1t.webp",
+      "Jame": "/images/players/archive/jame.webp",
+      "n0rb3r7": "/images/players/archive/n0rb3r7.webp",
+      "Qikert": "/images/players/archive/qikert.webp"
+    }
+  },
+  "paris-2023": {
+    "photo": "/images/teams/vitality-paris-2023.webp",
+    "caption": "Vitality levanta o último troféu de Major do CS:GO",
+    "position": "50% 50%",
+    "portraits": {
+      "apEX": "/images/historical/paris-2023/apex.webp",
+      "dupreeh": "/images/historical/paris-2023/dupreeh.webp",
+      "Magisk": "/images/historical/paris-2023/magisk.webp",
+      "Spinx": "/images/historical/paris-2023/spinx.webp",
+      "ZywOo": "/images/historical/paris-2023/zywoo.webp"
+    },
+    "teamPhoto": "/images/historical/paris-2023/team.webp"
+  },
+  "copenhagen-2024": {
+    "photo": "/images/historical/copenhagen-2024/stage.webp",
+    "caption": "Natus Vincere celebra o primeiro Major do CS2 em Copenhague",
+    "position": "50% 50%",
+    "portraits": {
+      "Aleksib": "/images/historical/copenhagen-2024/aleksib.webp",
+      "iM": "/images/historical/copenhagen-2024/im.webp",
+      "b1t": "/images/historical/copenhagen-2024/b1t.webp",
+      "jL": "/images/historical/copenhagen-2024/jl.webp",
+      "w0nderful": "/images/players/archive/w0nderful.webp"
+    },
+    "teamPhoto": "/images/historical/copenhagen-2024/team.webp"
+  },
+  "shanghai-2024": {
+    "photo": null,
+    "caption": "Vista de Shanghai, sede da edição",
+    "position": "50% 50%",
+    "portraits": {
+      "chopper": "/images/players/archive/chopper.webp",
+      "donk": "/images/players/donk-spirit-2025.webp",
+      "magixx": "/images/players/archive/magixx.webp",
+      "sh1ro": "/images/players/archive/sh1ro.webp",
+      "zont1x": "/images/players/archive/zont1x.webp"
+    }
+  },
+  "austin-2025": {
+    "photo": null,
+    "caption": "Vista de Austin, sede da edição",
+    "position": "50% 50%",
+    "portraits": {
+      "apEX": "/images/historical/paris-2023/apex.webp",
+      "flameZ": "/images/players/archive/flamez.webp",
+      "mezii": "/images/players/archive/mezii.webp",
+      "ropz": "/images/players/archive/ropz.webp",
+      "ZywOo": "/images/historical/paris-2023/zywoo.webp"
+    }
+  },
+  "budapest-2025": {
+    "photo": "/images/teams/vitality.webp",
+    "caption": "A Vitality ergue a taça do Major de Budapeste",
+    "position": "50% 40%",
+    "portraits": {
+      "apEX": "/images/historical/paris-2023/apex.webp",
+      "flameZ": "/images/players/archive/flamez.webp",
+      "mezii": "/images/players/archive/mezii.webp",
+      "ropz": "/images/players/archive/ropz.webp",
+      "ZywOo": "/images/historical/paris-2023/zywoo.webp"
+    }
+  },
+  "cologne-2026": {
+    "photo": null,
+    "caption": "Vista de Cologne, sede da edição",
+    "position": "50% 50%",
+    "portraits": {
+      "karrigan": "/images/players/archive/karrigan.webp",
+      "kyousuke": "/images/players/archive/kyousuke.webp",
+      "m0NESY": "/images/players/archive/m0nesy.webp",
+      "NiKo": "/images/players/archive/niko.webp",
+      "TeSeS": "/images/players/archive/teses.webp"
+    }
+  },
+  "singapore-2026": {
+    "photo": null,
+    "caption": "Vista de Singapura, sede da edição",
+    "position": "50% 50%",
+    "portraits": {
+      "FalleN": "/images/players/archive/fallen.webp",
+      "KSCERATO": "/images/players/archive/kscerato.webp",
+      "molodoy": "/images/players/archive/molodoy.webp",
+      "YEKINDAR": "/images/players/archive/yekindar.webp",
+      "yuurih": "/images/players/archive/yuurih.webp"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "Dust2": "/images/maps/dust2.webp",
+  "Nuke": "/images/maps/nuke.webp",
+  "Overpass": "/images/maps/overpass.webp",
+  "Inferno": "/images/maps/inferno.webp",
+  "Ancient": "/images/maps/ancient.webp",
+  "Dust2-cs2": "/images/maps/dust2-cs2.webp",
+  "Nuke-cs2": "/images/maps/nuke-cs2.webp",
+  "Overpass-cs2": "/images/maps/overpass-cs2.webp",
+  "Train": "/images/maps/train.webp",
+  "Cobblestone": "/images/maps/cobblestone.webp",
+  "Mirage": "/images/maps/mirage.webp",
+  "Cache": "/images/maps/cache.webp",
+  "Anubis": "/images/maps/anubis.webp",
+  "Train-cs2": "/images/maps/train-cs2.webp",
+  "Inferno-cs2": "/images/maps/inferno-cs2.webp",
+  "Ancient-cs2": "/images/maps/ancient-cs2.webp"
+}

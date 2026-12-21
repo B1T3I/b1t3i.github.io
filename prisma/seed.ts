@@ -1,3 +1,4 @@
+import { seedRecords } from './seed-records'
 import { createHash } from 'node:crypto'
 import type { Prisma } from '@prisma/client'
 import { client, requireDevelopment } from '../src/repositories/client'
@@ -80,7 +81,7 @@ async function assets(db: Prisma.TransactionClient) {
     await db.mediaAsset.upsert({
       ...insert(id),
       update:
-        m && m.id === digest(path)
+        m && (m.id === digest(path) || path.startsWith('/images/historical/'))
           ? {
               title: m.title,
               credit: m,
@@ -500,6 +501,7 @@ async function main() {
         await tournaments(tx)
         await matches(tx)
         await editorial(tx)
+        await seedRecords(tx)
       },
       { timeout: 120000 },
     )

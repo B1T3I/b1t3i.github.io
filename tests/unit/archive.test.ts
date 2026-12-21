@@ -3,6 +3,8 @@ import { expect, test } from 'vitest'
 import { matches } from '@/validations/search'
 import { archive } from '@/repositories/local'
 import { photoCredits, homeData, searchIndex, collectionEntries } from '@/services/archive'
+import art from '../../src/data/edition-art.json'
+import mapArt from '../../src/data/map-art.json'
 import { existsSync } from 'node:fs'
 test('normaliza acentos e rejeita consultas longas', () => {
   expect(matches('Nikola Kovač', '  koVac  ')).toBe(true)
@@ -55,6 +57,12 @@ test('cada evento corresponde a um artigo e a uma fonte', async () => {
 test('as fotografias licenciadas têm crédito, termos e uso no acervo', async () => {
   const data = await homeData()
   const paths = [
+    ...Object.values(art).flatMap((item) => [
+      item.photo,
+      ...('teamPhoto' in item ? [item.teamPhoto] : []),
+      ...Object.values(item.portraits),
+    ]),
+    ...Object.values(mapArt),
     ...data.categories.map((c) => c.image),
     ...localEditions().map((m) => m.art),
     ...data.players.map((p) => p.image),
@@ -62,12 +70,27 @@ test('as fotografias licenciadas têm crédito, termos e uso no acervo', async (
   ]
   const credits = await photoCredits()
   expect(new Set(credits.map((c) => c.id)).size).toBe(credits.length)
+  const credited = new Set(credits.map((c) => c.path))
+  for (const path of paths) {
+    if (path?.startsWith('/images/historical/') || path?.startsWith('/images/players/archive/'))
+      expect(credited.has(path), path).toBe(true)
+  }
   for (const c of credits) {
     expect(paths).toContain(c.path)
     expect(existsSync('public' + c.path)).toBe(true)
     expect(c.author).toBeTruthy()
-    expect(new URL(c.terms).hostname).toBe('creativecommons.org')
-    expect(new URL(c.page).hostname).toBe('commons.wikimedia.org')
+    expect(new URL(c.page).protocol).toBe('https:')
+    if (c.status === 'autorizada pela direção') {
+      expect(c.path).toMatch(/^\/images\/players\/archive\//)
+      expect(c.license).toBe('Direitos reservados')
+      expect(c.terms).toBe(c.page)
+      expect(['blast.tv', 'www.cybersport.ru']).toContain(new URL(c.page).hostname)
+      expect(['assets.blast.tv', 'images.cybersport.ru']).toContain(new URL(c.file).hostname)
+    } else {
+      expect(c.status).toBe('autorizada')
+      expect(new URL(c.terms).hostname).toBe('creativecommons.org')
+      expect(['commons.wikimedia.org', 'www.flickr.com']).toContain(new URL(c.page).hostname)
+    }
   }
 })
 

@@ -181,6 +181,7 @@ model TournamentSeries {
 }
 
 model TournamentEdition {
+  feature                Json?
   eventLogo              String?
   id                     String                  @id
   createdAt              DateTime                @default(now())
@@ -224,6 +225,11 @@ model TournamentEdition {
 }
 
 model TournamentParticipant {
+  record         Source?  @relation("RegistrationRecord", fields: [eventSource], references: [url], onUpdate: NoAction, onDelete: NoAction)
+  eventName      String?
+  finish         String?
+  coach          String?
+  eventSource    String?
   representation String?
   badge          String?
   id             String   @id
@@ -250,9 +256,12 @@ model TournamentParticipant {
 }
 
 model Registration {
-  id        String   @id
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  displayNick    String?
+  nationality    String?
+  registeredName String?
+  id             String   @id
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   participantId String
   editionId     String
@@ -270,9 +279,13 @@ model Registration {
 }
 
 model Match {
-  id        String   @id
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  record     Source?  @relation("MatchRecord", fields: [report], references: [url], onUpdate: NoAction, onDelete: NoAction)
+  roundLabel String?
+  report     String?
+  note       String?
+  id         String   @id
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
   editionId              String
   gameId                 String
@@ -341,6 +354,7 @@ model MatchMap {
 }
 
 model PlayerStat {
+  headshots Int?
   id        String   @id
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -469,9 +483,11 @@ model MediaAsset {
 }
 
 model Source {
-  id        String   @id
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  recordedTeams   TournamentParticipant[] @relation("RegistrationRecord")
+  reportedMatches Match[]                 @relation("MatchRecord")
+  id              String                  @id
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
 
   url                      String                  @unique
   name                     String
